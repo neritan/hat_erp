@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt
+from frappe.utils import flt, today
 
 from hat.hospitality_and_tourism_academy.doctype.hat_partnership.hat_partnership import (
 	get_active_partnership,
@@ -52,7 +52,7 @@ class HATOrderRequest(Document):
 	def validate(self):
 		validate_party_group("Customer", self.hotel, "Hotel")
 		validate_party_group("Supplier", self.distributor, "Distributor")
-		if self.status == "Draft":
+		if self.status == "Draft" or (self.status == "Sent" and self.has_value_changed("status")):
 			self.validate_listings()
 		self.calculate_totals()
 		self.set_partnership_and_commission()
@@ -73,21 +73,49 @@ class HATOrderRequest(Document):
 		"""Marketplace lines: listing must belong to the distributor and meet its minimum quantity.
 
 		A request made only of listings is an Order, or a Request for Quotation if any is priced on request.
-		Price on Quantity lines are re-priced from their quantity."""
-		from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import get_listing_rate
+		Lines are re-priced from the listing while Draft and once more when sent: the quantity range,
+		the partnership, and the listing's discount if it still runs and has units left."""
+		from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import (
+			DISCOUNT_FIELDS,
+			get_rate_details,
+		)
 
-		price_types = set()
+		price_types, in_this_order, discount_ended = set(), {}, []
 		for item in self.items:
 			if not item.listing:
 				continue
 			listing = frappe.db.get_value(
 				"HAT Listing",
 				item.listing,
-				["name", "title", "distributor", "minimum_qty", "price_type", "price", "item_group"],
+				[
+					"name",
+					"title",
+					"distributor",
+					"minimum_qty",
+					"price_type",
+					"price",
+					"item_group",
+					*DISCOUNT_FIELDS,
+				],
 				as_dict=True,
 			)
-			if listing.price_type == "Price on Quantity":
-				item.rate = get_listing_rate(listing, self.hotel, self.transaction_date, flt(item.qty))
+			if listing.price_type == "Price on Request":
+				item.listing_discount = 0
+			else:
+				rate, discount = get_rate_details(
+					listing,
+					self.hotel,
+					self.transaction_date,
+					flt(item.qty),
+					order=self.name,
+					also_ordered=in_this_order.get(listing.name, 0),
+					discount_on=today(),
+				)
+				if flt(item.listing_discount) and not discount:
+					discount_ended.append(listing.title)
+				item.rate, item.listing_discount = rate, discount
+				if discount:
+					in_this_order[listing.name] = in_this_order.get(listing.name, 0) + flt(item.qty)
 			if listing.distributor != self.distributor:
 				frappe.throw(
 					_("Row {0}: {1} is not a listing of {2}").format(
@@ -103,6 +131,14 @@ class HATOrderRequest(Document):
 					)
 				)
 			price_types.add(listing.price_type)
+		if discount_ended:
+			frappe.msgprint(
+				_("The discount on {0} has ended or has too few units left, so the price is updated.").format(
+					", ".join(frappe.bold(t) for t in discount_ended)
+				),
+				indicator="orange",
+				alert=True,
+			)
 		if price_types and all(item.listing for item in self.items):
 			self.request_type = "Request for Quotation" if "Price on Request" in price_types else "Order"
 

@@ -16,8 +16,9 @@
   "item_group",
   "availability",
   "published",
-  "image",
-  "price_section",
+  "description_section",
+  "description",
+  "price_tab",
   "price_type",
   "price",
   "currency",
@@ -27,8 +28,51 @@
   "lead_time_days",
   "price_tiers_section",
   "price_tiers",
-  "description_section",
-  "description"
+  "discount_section",
+  "discount_percentage",
+  "discount_from",
+  "discount_column",
+  "discount_until",
+  "discount_units",
+  "discount_status",
+  "variant_tab",
+  "brand",
+  "attributes_section",
+  "attribute_help",
+  "attribute_values",
+  "gallery_tab",
+  "image",
+  "gallery_section",
+  "gallery",
+  "certifications_tab",
+  "certifications",
+  "facts_tab",
+  "pieces_per_unit",
+  "country_of_origin",
+  "facts_column",
+  "barcode",
+  "product_kind",
+  "food_section",
+  "storage",
+  "shelf_life_days",
+  "food_column",
+  "dietary_tags",
+  "allergens_section",
+  "allergens",
+  "may_contain",
+  "allergens_column",
+  "no_allergens",
+  "documents_section",
+  "data_sheet",
+  "documents_column",
+  "safety_data_sheet",
+  "profile_tab",
+  "profile_html",
+  "insights_tab",
+  "completeness",
+  "completeness_html",
+  "insights_section",
+  "insights_html"
  ],
  "fields": [
   {
@@ -55,7 +99,7 @@
    "label": "Title",
    "reqd": 1,
    "in_list_view": 0,
-   "description": "Your offer as hotels see it, e.g. pack size or brand details",
+   "description": "Your offer as hotels see it, e.g. pack size or brand details. For a variant, left as it is, it becomes the product name with the attribute values, e.g. Brioche Burger Plus 92 g.",
    "fetch_from": "item.item_name",
    "fetch_if_empty": 1
   },
@@ -117,17 +161,19 @@
    "description": "Visible to hotels. Only distributors verified by Hatix can publish."
   },
   {
-   "fieldname": "image",
-   "fieldtype": "Attach Image",
-   "label": "Image",
-   "hidden": 1,
-   "fetch_from": "item.image",
-   "fetch_if_empty": 1
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
   },
   {
-   "fieldname": "price_section",
-   "fieldtype": "Section Break",
-   "label": "Price & Ordering"
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "price_tab",
+   "fieldtype": "Tab Break",
+   "label": "Price"
   },
   {
    "fieldname": "price_type",
@@ -168,7 +214,8 @@
    "options": "UOM",
    "reqd": 1,
    "fetch_from": "item.stock_uom",
-   "read_only": 1
+   "fetch_if_empty": 1,
+   "description": "Copied from the product. Change it if you sell in another unit: your unit is used on orders."
   },
   {
    "fieldname": "minimum_qty",
@@ -198,19 +245,275 @@
    "description": "One row per quantity range: the price applies from its From Quantity up to the next row's. The whole ordered quantity gets the price of its range."
   },
   {
-   "fieldname": "description_section",
+   "fieldname": "discount_section",
    "fieldtype": "Section Break",
-   "label": "Description"
+   "label": "Discount",
+   "depends_on": "eval:doc.price_type!='Price on Request'",
+   "description": "A discount for every hotel, e.g. a promotion. It ends on the end date or after the number of units, whichever comes first. A hotel with a partnership gets the bigger of the two discounts."
   },
   {
-   "fieldname": "description",
-   "fieldtype": "Text Editor",
-   "label": "Description"
+   "fieldname": "discount_percentage",
+   "fieldtype": "Percent",
+   "label": "Discount %"
+  },
+  {
+   "fieldname": "discount_from",
+   "fieldtype": "Date",
+   "label": "Starts On",
+   "description": "Today if left empty."
+  },
+  {
+   "fieldname": "discount_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "discount_until",
+   "fieldtype": "Date",
+   "label": "Ends On",
+   "depends_on": "eval:doc.discount_percentage",
+   "description": "The last day of the discount. Leave empty to end it by units only."
+  },
+  {
+   "fieldname": "discount_units",
+   "fieldtype": "Float",
+   "label": "For the First … Units",
+   "depends_on": "eval:doc.discount_percentage",
+   "description": "The discount ends once this many units are ordered with it (orders sent to you). Leave empty to end it by date only."
+  },
+  {
+   "fieldname": "discount_status",
+   "fieldtype": "HTML",
+   "depends_on": "eval:doc.discount_percentage"
+  },
+  {
+   "fieldname": "variant_tab",
+   "fieldtype": "Tab Break",
+   "label": "Variant"
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Link",
+   "label": "Brand",
+   "options": "Brand",
+   "in_standard_filter": 1,
+   "in_list_view": 0,
+   "description": "The producer, e.g. Ronnefeldt or Nurellari (not you, the distributor). Missing? Create it from the field."
+  },
+  {
+   "fieldname": "attributes_section",
+   "fieldtype": "Section Break",
+   "label": "Attributes",
+   "description": "What makes this offer one variant of the product, e.g. Type = Burger Plus, Weight = 92 g. Leave empty if the listing is the product itself."
+  },
+  {
+   "fieldname": "attribute_help",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "attribute_values",
+   "fieldtype": "Table",
+   "label": "Attribute Values",
+   "options": "HAT Listing Attribute",
+   "description": "Pick an attribute and type its value. Use the spelling other distributors use (shown above), so hotels can compare your offer with theirs."
+  },
+  {
+   "fieldname": "gallery_tab",
+   "fieldtype": "Tab Break",
+   "label": "Gallery"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Main Picture",
+   "fetch_from": "item.image",
+   "fetch_if_empty": 1,
+   "description": "Shown on the marketplace. Copied from the product while empty."
+  },
+  {
+   "fieldname": "gallery_section",
+   "fieldtype": "Section Break",
+   "label": "More Pictures"
+  },
+  {
+   "fieldname": "gallery",
+   "fieldtype": "Table",
+   "label": "Pictures",
+   "options": "HAT Listing Image",
+   "description": "Up to 10 more pictures, shown on the product page: other angles, the pack, the label."
+  },
+  {
+   "fieldname": "certifications_tab",
+   "fieldtype": "Tab Break",
+   "label": "Certifications"
+  },
+  {
+   "fieldname": "certifications",
+   "fieldtype": "Table",
+   "label": "Certificates",
+   "options": "HAT Listing Certification",
+   "description": "Certificates of this product (organic, HACCP, Halal, CE…). Attach the document: hotels can open it, and Hatix verifies it. Missing a certification in the list? Ask Hatix."
+  },
+  {
+   "fieldname": "profile_tab",
+   "fieldtype": "Tab Break",
+   "label": "Profile"
+  },
+  {
+   "fieldname": "profile_html",
+   "fieldtype": "HTML",
+   "label": "Profile",
+   "options": ""
+  },
+  {
+   "fieldname": "facts_tab",
+   "fieldtype": "Tab Break",
+   "label": "Facts"
+  },
+  {
+   "fieldname": "pieces_per_unit",
+   "fieldtype": "Int",
+   "label": "Pieces per Unit",
+   "non_negative": 1,
+   "description": "How many pieces one unit holds, e.g. 48 in a box. Hotels see the price per piece."
+  },
+  {
+   "fieldname": "country_of_origin",
+   "fieldtype": "Link",
+   "label": "Country of Origin",
+   "options": "Country"
+  },
+  {
+   "fieldname": "facts_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "barcode",
+   "fieldtype": "Data",
+   "label": "Barcode (EAN / GTIN)",
+   "description": "8, 12, 13 or 14 digits, as printed under the barcode."
+  },
+  {
+   "fieldname": "product_kind",
+   "fieldtype": "Select",
+   "label": "Product Kind",
+   "options": "\nFood\nChemical",
+   "read_only": 1,
+   "hidden": 1,
+   "description": "From the category (Item Group > HAT Product Kind)."
+  },
+  {
+   "fieldname": "food_section",
+   "fieldtype": "Section Break",
+   "label": "Food",
+   "depends_on": "eval:doc.product_kind=='Food'"
+  },
+  {
+   "fieldname": "storage",
+   "fieldtype": "Select",
+   "label": "Storage",
+   "options": "\nFrozen\nChilled\nAmbient"
+  },
+  {
+   "fieldname": "shelf_life_days",
+   "fieldtype": "Int",
+   "label": "Shelf Life (Days)",
+   "non_negative": 1,
+   "description": "From production, as on the label."
+  },
+  {
+   "fieldname": "food_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dietary_tags",
+   "fieldtype": "Table MultiSelect",
+   "label": "Dietary",
+   "options": "HAT Listing Dietary Tag"
+  },
+  {
+   "fieldname": "allergens_section",
+   "fieldtype": "Section Break",
+   "label": "Allergens",
+   "depends_on": "eval:doc.product_kind=='Food'",
+   "description": "The 14 allergens food labels must show. Declare them so chefs can filter on them."
+  },
+  {
+   "fieldname": "allergens",
+   "fieldtype": "Table MultiSelect",
+   "label": "Contains",
+   "options": "HAT Listing Allergen",
+   "depends_on": "eval:!doc.no_allergens"
+  },
+  {
+   "fieldname": "may_contain",
+   "fieldtype": "Table MultiSelect",
+   "label": "May Contain Traces",
+   "options": "HAT Listing Allergen"
+  },
+  {
+   "fieldname": "allergens_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "no_allergens",
+   "fieldtype": "Check",
+   "label": "Contains None of the 14 Allergens"
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Documents",
+   "description": "PDF or picture. Hotels open them from the listing."
+  },
+  {
+   "fieldname": "data_sheet",
+   "fieldtype": "Attach",
+   "label": "Technical Data Sheet"
+  },
+  {
+   "fieldname": "documents_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "safety_data_sheet",
+   "fieldtype": "Attach",
+   "label": "Safety Data Sheet",
+   "depends_on": "eval:doc.product_kind=='Chemical'",
+   "description": "Required for chemicals (REACH)."
+  },
+  {
+   "fieldname": "insights_tab",
+   "fieldtype": "Tab Break",
+   "label": "Insights"
+  },
+  {
+   "fieldname": "completeness",
+   "fieldtype": "Percent",
+   "label": "Completeness",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "description": "How complete the listing is for hotels. Complete listings come first on the marketplace."
+  },
+  {
+   "fieldname": "completeness_html",
+   "fieldtype": "HTML",
+   "label": "What's Missing"
+  },
+  {
+   "fieldname": "insights_section",
+   "fieldtype": "Section Break",
+   "label": "Last 30 Days"
+  },
+  {
+   "fieldname": "insights_html",
+   "fieldtype": "HTML",
+   "label": "Insights"
   }
  ],
  "image_field": "image",
  "links": [],
- "modified": "2026-11-19 12:00:00.000000",
+ "modified": "2026-11-28 17:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hospitality and Tourism Academy",
  "name": "HAT Listing",
@@ -256,10 +559,32 @@
    "print": 1,
    "read": 1,
    "report": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "HAT Staff",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Distributor",
+   "permlevel": 1,
+   "read": 1
+  },
+  {
+   "role": "Hotel",
+   "permlevel": 1,
+   "read": 1
   }
  ],
  "row_format": "Dynamic",
- "search_fields": "item_name,distributor_name,item_group",
+ "search_fields": "item_name,brand,distributor_name,item_group",
  "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",

@@ -41,6 +41,11 @@ def setup():
 	create_territories()
 	set_role_permissions()
 	create_workflows()
+	create_certifications()
+	create_attributes()
+	set_product_kinds()
+	create_masters("HAT Allergen", "allergen_name", ALLERGENS)
+	create_masters("HAT Dietary Tag", "tag_name", [(t, None) for t in DIETARY_TAGS])
 
 
 def create_roles():
@@ -249,6 +254,16 @@ def get_custom_fields():
 				description="The distributor this user works for. A distributor user belongs to exactly one distributor.",
 			),
 		],
+		"Item Group": [
+			dict(
+				fieldname="hat_product_kind",
+				fieldtype="Select",
+				label="HAT Product Kind",
+				options="\nFood\nChemical",
+				insert_after="parent_item_group",
+				description="Food listings declare storage, shelf life and allergens; chemicals a safety data sheet. Empty: as the parent category.",
+			),
+		],
 	}
 
 
@@ -323,6 +338,18 @@ ERPNEXT_PERMISSIONS = {
 		"HAT Staff": ("read", "write", "create"),
 	},
 	"UOM": {"Hotel": ("read",), "Distributor": ("read",), "HAT Staff": ("read",)},
+	# Listing variants pick their attribute values from these
+	"Item Attribute": {
+		"Hotel": ("read",),
+		"Distributor": ("read",),
+		"HAT Staff": ("read", "write", "create"),
+	},
+	# Listings name the producer; distributors may add a missing one, as they add missing products
+	"Brand": {
+		"Hotel": ("read",),
+		"Distributor": ("read", "create"),
+		"HAT Staff": ("read", "write", "create"),
+	},
 }
 
 
@@ -472,3 +499,135 @@ def set_if_empty(doctype, values):
 	if changed:
 		doc.flags.ignore_mandatory = True
 		doc.save(ignore_permissions=True)
+
+
+# Starter list of HAT Certification: (name, issued by, what it proves). Hatix staff add more in the desk.
+CERTIFICATIONS = (
+	("EU Organic", "EU Regulation 2018/848", "Produced and processed under the EU organic farming rules."),
+	("HACCP", "Codex Alimentarius", "The producer controls food safety hazards at every step of production."),
+	("ISO 22000", "ISO", "Certified food safety management system."),
+	("FSSC 22000", "Foundation FSSC", "Food safety system certification recognised by the GFSI."),
+	("BRCGS Food Safety", "BRCGS", "Global food safety standard, often required by hotel and retail chains."),
+	("IFS Food", "IFS", "International Featured Standard for food safety and quality."),
+	("ISO 9001", "ISO", "Certified quality management system."),
+	("ISO 14001", "ISO", "Certified environmental management system."),
+	("Halal", "Halal certification body", "Prepared according to Islamic dietary law."),
+	("Kosher", "Kosher certification agency", "Prepared according to Jewish dietary law."),
+	("Vegan", "V-Label or similar", "Contains no animal ingredients."),
+	("Gluten Free", "AOECS Crossed Grain", "Safe for people with coeliac disease (under 20 mg/kg gluten)."),
+	(
+		"PDO / DOP",
+		"European Union",
+		"Protected Designation of Origin: made in its region by the traditional method.",
+	),
+	("PGI / IGP", "European Union", "Protected Geographical Indication: linked to its region of origin."),
+	("Fairtrade", "Fairtrade International", "Farmers and workers received fair prices and conditions."),
+	(
+		"Rainforest Alliance",
+		"Rainforest Alliance",
+		"Grown on farms meeting environmental and social standards.",
+	),
+	("MSC", "Marine Stewardship Council", "Fish and seafood from sustainable fisheries."),
+	("CE Marking", "European Union", "The equipment meets EU safety, health and environmental requirements."),
+	(
+		"EU Ecolabel",
+		"European Union",
+		"Lower environmental impact over its life cycle, e.g. cleaning products.",
+	),
+	("FSC", "Forest Stewardship Council", "Wood or paper from responsibly managed forests."),
+	(
+		"OEKO-TEX Standard 100",
+		"OEKO-TEX",
+		"Textiles tested for harmful substances, e.g. bed linen and towels.",
+	),
+)
+
+
+def create_certifications():
+	"""Add the starter certifications that are missing; never overwrite Hatix's edits."""
+	for name, issuer, description in CERTIFICATIONS:
+		if not frappe.db.exists("HAT Certification", name):
+			frappe.get_doc(
+				{
+					"doctype": "HAT Certification",
+					"certification_name": name,
+					"issuer": issuer,
+					"description": description,
+				}
+			).insert(ignore_permissions=True)
+
+
+# Attribute names distributors pick on a listing variant; the values are typed on the listing.
+ATTRIBUTES = (
+	"Type",
+	"Line",
+	"Label",
+	"Model",
+	"Weight",
+	"Size",
+	"Length",
+	"Portions",
+	"Packaging",
+	"Kit",
+	"Colour",
+	"Flavour",
+	"Filling",
+	"Fruit",
+	"Scent",
+	"Shape",
+	"Material",
+	"Prongs",
+	"Connection",
+)
+
+
+def create_attributes():
+	"""Add the attribute names that are missing (ERPNext already ships Colour and Size)."""
+	for name in ATTRIBUTES:
+		if not frappe.db.exists("Item Attribute", name):
+			frappe.get_doc({"doctype": "Item Attribute", "attribute_name": name}).insert(
+				ignore_permissions=True
+			)
+
+
+# Categories whose listings are food or chemicals (docs/specs/listing-facts-insights.md); the
+# categories under them inherit it. Set only while empty, so Hatix can change it.
+PRODUCT_KINDS = {"Ushqim & Pije": "Food", "Kimikate & Detergjente": "Chemical"}
+
+# The 14 allergens food labels must show (EU Regulation 1169/2011, Annex II)
+ALLERGENS = (
+	("Gluten", "Cereals containing gluten: wheat, rye, barley, oats, spelt, kamut"),
+	("Crustaceans", "Prawns, crabs, lobster, crayfish"),
+	("Eggs", None),
+	("Fish", None),
+	("Peanuts", None),
+	("Soybeans", None),
+	("Milk", "Including lactose"),
+	("Nuts", "Almonds, hazelnuts, walnuts, cashews, pecans, Brazil nuts, pistachios, macadamia"),
+	("Celery", None),
+	("Mustard", None),
+	("Sesame", None),
+	("Sulphites", "Sulphur dioxide and sulphites above 10 mg/kg or 10 mg/l"),
+	("Lupin", None),
+	("Molluscs", "Mussels, oysters, squid, snails"),
+)
+
+DIETARY_TAGS = ("Vegan", "Vegetarian", "Gluten-free", "Lactose-free", "Halal", "Kosher", "Sugar-free")
+
+
+def set_product_kinds():
+	for group, kind in PRODUCT_KINDS.items():
+		if frappe.db.exists("Item Group", group) and not frappe.db.get_value(
+			"Item Group", group, "hat_product_kind"
+		):
+			frappe.db.set_value("Item Group", group, "hat_product_kind", kind, update_modified=False)
+
+
+def create_masters(doctype, fieldname, rows):
+	"""Add the starter records that are missing; never overwrite Hatix's edits."""
+	for name, description in rows:
+		if not frappe.db.exists(doctype, name):
+			doc = {"doctype": doctype, fieldname: name}
+			if description:
+				doc["description"] = description
+			frappe.get_doc(doc).insert(ignore_permissions=True)

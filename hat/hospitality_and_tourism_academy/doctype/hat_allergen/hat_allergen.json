@@ -1,0 +1,80 @@
+{
+ "actions": [],
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality and Tourism Academy",
+ "name": "HAT Allergen",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:allergen_name",
+ "naming_rule": "By fieldname",
+ "title_field": "allergen_name",
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "allergen_name",
+   "fieldtype": "Data",
+   "label": "Allergen",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "One of the 14 allergens food labels must show (EU Regulation 1169/2011), e.g. Milk, Peanuts."
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Includes",
+   "in_list_view": 1,
+   "description": "What it covers, shown to hotels on hover, e.g. wheat, rye, barley, oats."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "HAT Staff",
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Distributor",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "Hotel",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  }
+ ],
+ "field_order": [
+  "allergen_name",
+  "description"
+ ]
+}

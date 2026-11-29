@@ -46,8 +46,7 @@ class TestPartnershipPrivacy(IntegrationTestCase):
 		self.assertEqual((price["rate"], price["public_price"]), (900, 900))
 		offer = next(
 			o
-			for p in marketplace.get_marketplace(search=f"{PREFIX} Water")["products"]
-			for o in p["offers"]
+			for o in marketplace.get_marketplace(search=f"{PREFIX} Water")["listings"]
 			if o.name == self.listing
 		)
 		self.assertEqual((offer.rate, offer.price), (900, 900))
@@ -61,7 +60,9 @@ class TestPartnershipPrivacy(IntegrationTestCase):
 		order = marketplace.add_to_order(self.listing, 1)
 		part = next(p for p in cart.get_cart()["parts"] if p["order"] == order)
 		self.assertIsNone(part["partnership"])
-		self.assertFalse(frappe.get_doc("HAT Order Request", order).has_permlevel_access_to("commission_amount"))
+		self.assertFalse(
+			frappe.get_doc("HAT Order Request", order).has_permlevel_access_to("commission_amount")
+		)
 
 	def test_hotel_does_not_get_partnership_or_commission_cards(self):
 		frappe.set_user(self.hotel_user)
@@ -72,6 +73,8 @@ class TestPartnershipPrivacy(IntegrationTestCase):
 
 	def test_sales_report_has_no_commission_for_hotels(self):
 		frappe.set_user(self.hotel_user)
-		result = run("Hatix Sales by Distributor", filters={"from_date": add_days(today(), -7), "to_date": today()})
+		result = run(
+			"Hatix Sales by Distributor", filters={"from_date": add_days(today(), -7), "to_date": today()}
+		)
 		self.assertNotIn("commission", [c.get("fieldname") for c in result["columns"]])
 		self.assertNotIn("Commission", [s.get("label") for s in result.get("report_summary") or []])

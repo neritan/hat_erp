@@ -91,8 +91,7 @@ class TestQuantityPricing(IntegrationTestCase):
 		frappe.set_user(self.chef)
 		offer = next(
 			o
-			for p in marketplace.get_marketplace(search=f"{PREFIX} Towel")["products"]
-			for o in p["offers"]
+			for o in marketplace.get_marketplace(search=f"{PREFIX} Towel")["listings"]
 			if o.name == self.listing
 		)
 		self.assertEqual(offer.rate, 1200)
@@ -152,11 +151,12 @@ class TestMarketplaceFilters(IntegrationTestCase):
 		cls.beta_only = make_tier_listing(cls.beta, f"{PREFIX} Slippers", [(1, 300)])
 
 	def products(self, **kwargs):
-		return {
-			p["item_name"]: sorted(o.distributor for o in p["offers"])
-			for p in marketplace.get_marketplace(page_length=500, **kwargs)["products"]
-			if p["item_name"].startswith(PREFIX)
-		}
+		"""{item name: its listings' distributors} on the marketplace (one card per listing)."""
+		products = {}
+		for o in marketplace.get_marketplace(page_length=500, **kwargs)["listings"]:
+			if o.item_name.startswith(PREFIX):
+				products.setdefault(o.item_name, []).append(o.distributor)
+		return {name: sorted(distributors) for name, distributors in products.items()}
 
 	def test_search_matches_products_not_distributors(self):
 		self.assertEqual(self.products(search="Alpha Towels"), {})

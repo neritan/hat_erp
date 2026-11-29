@@ -8,6 +8,8 @@
 | Quote Requests: hotels ask, distributors send sealed quotes, award per line | [quote-requests.md](quote-requests.md) | built — awaiting HAT review |
 | Hotel Cart: review marketplace orders by distributor, place them in one go | [hotel-cart.md](hotel-cart.md) | built — awaiting HAT review |
 | Price on Quantity: volume price ranges on listings | [quantity-pricing.md](quantity-pricing.md) | specified — building on `feat/quantity-pricing` |
+| Listing tabs: Price, Variant, Gallery, Certifications | [listing-variants.md](listing-variants.md) | built on `review_product_variant` — awaiting HAT review |
+| Listing facts, documents, listing marketplace, insights, completeness | [listing-facts-insights.md](listing-facts-insights.md) | built on `review_product_variant` — awaiting HAT review |
 
 ## Decisions log
 | Date | Decision |
@@ -28,3 +30,11 @@
 | 2026-10-23 | Hotel cart: shared per hotel; distributor minimum order only warns; Place Order sends to all distributors at once (plus *Order only this*) |
 | 2026-11-16 | Listings get a third price type, Price on Quantity: rows of From quantity + price per unit; the whole quantity gets the price of its range; partnership discount on top |
 | 2026-11-16 | Marketplace: filter by distributor; search matches products only (name or code), not distributor names |
+| 2026-11-28 | Version C: the item is the product family, the distributor's listing is the variant (its code and title, unit, attribute values); variants are defined on the listing, not on the Item; attribute names from a shared English list kept by Hatix, values typed by distributors |
+| 2026-11-28 | Listing unit has priority over the item's unit |
+| 2026-11-28 | Certifications: Hatix keeps the list (HAT Certification); distributors attach certificates to listings; only Hatix verifies; hotels see valid ones |
+| 2026-11-28 | Brand is a field of the listing (ERPNext Brand), not an attribute; it is part of the variant; distributors may add a missing brand |
+| 2026-11-28 | Listing discount for every hotel: ends on a date or after N units ordered (sent orders), whichever first; a partner hotel gets the better of partnership and listing discount |
+| 2026-11-29 | The distributor does their marketing on the HAT Listing: product facts (pack, origin, barcode; for food storage, shelf life, 14 EU allergens, dietary tags) and documents (technical data sheet; safety data sheet for chemicals) |
+| 2026-11-29 | The marketplace shows listings, not items: one card per listing, most complete first; the listing page compares the other listings of the same item |
+| 2026-11-29 | Listing insights (views by hotels, carts, orders, units, 30 days) for distributors and Hatix, counts only; listing completeness score, used for marketplace order |

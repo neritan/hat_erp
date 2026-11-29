@@ -144,6 +144,410 @@ hat.marketplace.price_html = (price, qty, uom) => {
 
 hat.marketplace.can_order = () => frappe.model.can_create("HAT Order Request");
 
+// A listing's running discount as a pill, e.g. "10% off · until 31-12-2026 · 120 left"
+hat.marketplace.discount_html = (discount) => {
+	if (!discount) return "";
+	const parts = [
+		__("{0}% off", [discount.percentage]),
+		discount.until && __("until {0}", [frappe.datetime.str_to_user(discount.until)]),
+		discount.units_left !== null &&
+			discount.units_left !== undefined &&
+			__("{0} left", [format_number(discount.units_left, null, 0)]),
+	];
+	return `<span class="indicator-pill orange">${parts.filter(Boolean).join(" · ")}</span>`;
+};
+
+// Valid certificates as badges; a badge opens the document when there is one
+hat.marketplace.certifications_html = (certifications) => {
+	if (!certifications?.length) return "";
+	const esc = frappe.utils.escape_html;
+	const badges = certifications.map((c) => {
+		const logo = c.logo ? `<img src="${encodeURI(c.logo)}" alt="">` : "";
+		const tick = c.verified
+			? ` <span class="hat-cert-verified" title="${__("Verified by Hatix")}">✓</span>`
+			: "";
+		const title = [
+			c.description,
+			c.issuer && __("Issued by {0}", [c.issuer]),
+			c.certificate_number && __("No. {0}", [c.certificate_number]),
+			c.valid_until && __("Valid until {0}", [frappe.datetime.str_to_user(c.valid_until)]),
+			c.verified ? __("Verified by Hatix") : __("Declared by the distributor"),
+		]
+			.filter(Boolean)
+			.join("\n");
+		const label = `${logo}${esc(c.certification)}${tick}`;
+		return c.document
+			? `<a class="hat-cert" href="${encodeURI(
+					c.document
+			  )}" target="_blank" rel="noopener" title="${esc(title)}">${label}</a>`
+			: `<span class="hat-cert" title="${esc(title)}">${label}</span>`;
+	});
+	return `<div class="hat-certs">${badges.join("")}</div>`;
+};
+
+// A distributor as hotels see it before ordering (product page, listing profile)
+hat.marketplace.distributor_card_html = (d) => {
+	const esc = frappe.utils.escape_html;
+	const rating = d.hat_average_rating
+		? `<span class="hat-pp-rating">★ ${(d.hat_average_rating * 5).toFixed(1)}</span> ${__(
+				"from hotels"
+		  )}`
+		: __("No ratings yet");
+	const region =
+		d.delivers_to_hotel === true
+			? `<span class="indicator-pill green">${__("Delivers to your region")}</span>`
+			: d.delivers_to_hotel === false
+			? `<span class="indicator-pill orange">${__("Not in your region")}</span>`
+			: "";
+	const contact = [
+		d.email_id
+			? `<a href="mailto:${esc(d.email_id)}">${frappe.utils.icon("mail", "xs")} ${esc(
+					d.email_id
+			  )}</a>`
+			: "",
+		d.mobile_no
+			? `<a href="tel:${esc(d.mobile_no)}">${frappe.utils.icon("phone", "xs")} ${esc(
+					d.mobile_no
+			  )}</a>`
+			: "",
+		d.website && /^https?:\/\//i.test(d.website)
+			? `<a href="${esc(d.website)}" target="_blank" rel="noopener noreferrer">${esc(
+					d.website
+			  )}</a>`
+			: "",
+	]
+		.filter(Boolean)
+		.join("");
+	const facts = [
+		[__("Rating"), rating],
+		[
+			__("Delivers to"),
+			d.coverage?.length ? d.coverage.map((t) => esc(t)).join(", ") : __("All regions"),
+		],
+		[
+			__("Minimum order value"),
+			d.hat_minimum_order ? format_currency(d.hat_minimum_order, "ALL", 0) : __("None"),
+		],
+	]
+		.map(
+			([label, value]) =>
+				`<div class="hat-pp-fact"><span class="text-muted">${label}</span><span>${value}</span></div>`
+		)
+		.join("");
+	return `
+		<div class="hat-pp-card hat-pp-distributor" data-distributor="${esc(d.name)}">
+			<div class="hat-pp-distributor-head">
+				<b>${esc(d.supplier_name)}</b>
+				${d.hat_verified ? `<span class="indicator-pill green">${__("Verified by Hatix")}</span>` : ""}
+				${region}
+			</div>
+			${facts}
+			${contact ? `<div class="hat-pp-contact">${contact}</div>` : ""}
+			<a class="small" href="/desk/hat-distributor/${encodeURIComponent(d.name)}">${__(
+		"About this distributor and reviews"
+	)}</a>
+			<a class="small" href="#" data-distributor-products="${esc(d.name)}">${__(
+		"All products from this distributor"
+	)}</a>
+		</div>`;
+};
+
+// "All products from this distributor": the marketplace, filtered on that distributor
+$(document).on("click", "[data-distributor-products]", (e) => {
+	e.preventDefault();
+	frappe.route_options = { distributor: $(e.currentTarget).attr("data-distributor-products") };
+	frappe.set_route("hat-marketplace");
+});
+
+// Pack, origin, barcode and, for food, storage, shelf life, dietary tags and allergens
+hat.marketplace.listing_facts_html = (offer) => {
+	const esc = frappe.utils.escape_html;
+	const list = (values) => values.map((v) => esc(__(v))).join(", ");
+	const rows = [
+		offer.pieces_per_unit > 0 && [
+			__("Pieces per unit"),
+			`${format_number(offer.pieces_per_unit, null, 0)} / ${esc(__(offer.uom || ""))}`,
+		],
+		offer.country_of_origin && [__("Origin"), esc(__(offer.country_of_origin))],
+		offer.barcode && [
+			__("Barcode"),
+			`<span class="text-monospace">${esc(offer.barcode)}</span>`,
+		],
+		offer.storage && [__("Storage"), esc(__(offer.storage))],
+		offer.shelf_life_days > 0 && [__("Shelf life"), __("{0} days", [offer.shelf_life_days])],
+	].filter(Boolean);
+	if (offer.product_kind === "Food") {
+		if (offer.no_allergens) {
+			rows.push([__("Allergens"), __("None of the 14 allergens")]);
+		} else if (offer.allergens?.length) {
+			rows.push([__("Contains"), `<b>${list(offer.allergens)}</b>`]);
+		} else {
+			rows.push([
+				__("Allergens"),
+				`<span class="text-muted">${__("Not declared: ask the distributor")}</span>`,
+			]);
+		}
+		if (offer.may_contain?.length) {
+			rows.push([__("May contain traces"), list(offer.may_contain)]);
+		}
+	}
+	const tags = (offer.dietary_tags || [])
+		.map((t) => `<span class="indicator-pill green">${esc(__(t))}</span>`)
+		.join(" ");
+	if (!rows.length && !tags) return "";
+	return `${
+		tags ? `<div class="hat-pp-pills">${tags}</div>` : ""
+	}<div class="hat-lp-facts">${rows
+		.map(
+			([label, value]) =>
+				`<div class="hat-pp-fact"><span class="text-muted">${label}</span><span>${value}</span></div>`
+		)
+		.join("")}</div>`;
+};
+
+// The read-only profile of one listing, as hotels see it, in the look of the product page: the
+// listing form's Profile tab and the product page's listing pop-up. `offer` comes from
+// get_listing_profile or get_product (priced for the hotel); `distributor` is its distributor
+// card. With `can_add`, an "Add to cart" button (data-lp-add) that the caller handles.
+hat.marketplace.listing_profile_html = (offer, distributor, { hotel, can_add } = {}) => {
+	const esc = frappe.utils.escape_html;
+	const seen = new Set();
+	const pictures = [{ image: offer.image }, ...(offer.gallery || [])].filter(
+		(p) => p.image && !seen.has(p.image) && seen.add(p.image)
+	);
+	const image = pictures.length
+		? `<img src="${encodeURI(pictures[0].image)}" alt="${esc(offer.title)}">`
+		: `<span>${esc(frappe.get_abbr(offer.title || ""))}</span>`;
+	const thumbs =
+		pictures.length > 1
+			? `<div class="hat-pp-thumbs">${pictures
+					.map(
+						(p, i) =>
+							`<button type="button" class="hat-pp-thumb${
+								i ? "" : " active"
+							}" data-lp-image="${esc(encodeURI(p.image))}" title="${esc(
+								p.caption || ""
+							)}"><img src="${encodeURI(p.image)}" alt="" loading="lazy"></button>`
+					)
+					.join("")}</div>`
+			: "";
+
+	const unit = esc(__(offer.uom || ""));
+	let price;
+	if (offer.rate === null || offer.rate === undefined) {
+		price = `<div class="hat-pp-price text-muted">${__("Price on request")}</div>`;
+	} else if (offer.tiers?.length) {
+		const lowest = Math.min(...offer.tiers.map((t) => t.rate));
+		price = `<div class="hat-pp-price"><span class="hat-pp-from">${__(
+			"from"
+		)}</span> ${format_currency(
+			lowest,
+			"ALL",
+			0
+		)}<span class="hat-pp-unit"> / ${unit}</span></div>
+			${hat.marketplace.tiers_html(offer.tiers, offer.uom)}`;
+	} else {
+		const was =
+			offer.rate < offer.price
+				? ` <s class="hat-pp-unit">${format_currency(offer.price, "ALL", 0)}</s>`
+				: "";
+		price = `<div class="hat-pp-price">${format_currency(
+			offer.rate,
+			"ALL",
+			0
+		)}<span class="hat-pp-unit"> / ${unit}</span>${was}</div>`;
+	}
+	const pills = [
+		offer.availability === "Available"
+			? `<span class="indicator-pill green">${__("In stock")}</span>`
+			: `<span class="indicator-pill red">${__("Out of stock")}</span>`,
+		offer.best_price ? `<span class="indicator-pill green">${__("Best price")}</span>` : "",
+		hat.marketplace.discount_html(offer.discount),
+	]
+		.filter(Boolean)
+		.join(" ");
+	const variant = [
+		...(offer.brand ? [`${__("Brand")}: ${esc(offer.brand)}`] : []),
+		...(offer.attributes || []).map((a) => `${esc(__(a.attribute))}: ${esc(a.value)}`),
+	];
+	const ordering = [
+		esc(offer.name),
+		`${__("Unit")}: ${unit}`,
+		`${__("Minimum order")}: ${esc(format_number(offer.minimum_qty || 1, null, 0))} ${unit}`,
+		offer.lead_time_days && `${__("Lead time")}: ${__("{0} days", [offer.lead_time_days])}`,
+	].filter(Boolean);
+	const per_piece =
+		offer.pieces_per_unit > 1 && offer.rate !== null && offer.rate !== undefined
+			? `<div class="text-muted small">${__("{0} pieces per {1} · {2} per piece", [
+					format_number(offer.pieces_per_unit, null, 0),
+					unit,
+					format_currency(
+						(offer.tiers?.length
+							? Math.min(...offer.tiers.map((t) => t.rate))
+							: offer.rate) / offer.pieces_per_unit,
+						"ALL",
+						2
+					),
+			  ])}</div>`
+			: "";
+	const note = hotel ? __("Prices for {0}.", [esc(hotel)]) : __("Public prices.");
+	const actions =
+		can_add && offer.availability === "Available" && hat.marketplace.can_order()
+			? `<div class="hat-pp-actions"><button class="btn btn-primary" data-lp-add="${esc(
+					offer.name
+			  )}">${__("Add to cart")}</button></div>`
+			: "";
+	const facts = hat.marketplace.listing_facts_html(offer);
+	const documents = [
+		[offer.data_sheet, __("Technical data sheet")],
+		[offer.safety_data_sheet, __("Safety data sheet")],
+	]
+		.filter(([url]) => url)
+		.map(
+			([url, label]) =>
+				`<a class="hat-cert" href="${encodeURI(
+					url
+				)}" target="_blank" rel="noopener">${frappe.utils.icon("file", "xs")} ${label}</a>`
+		)
+		.join("");
+	const block = (label, body) =>
+		body
+			? `<div class="hat-pp-description"><div class="hat-pp-label">${label}</div>${body}</div>`
+			: "";
+
+	return `
+		<div class="hat-lp">
+			<div class="hat-pp-card hat-pp-summary">
+				<div class="hat-pp-photo">
+					<div class="hat-pp-photo-main">${image}</div>
+					${thumbs}
+				</div>
+				<div class="hat-pp-info">
+					<div class="text-muted small">
+						<a href="/desk/hat-marketplace">${__("Marketplace")}</a> › ${esc(__(offer.item_group || ""))}
+					</div>
+					<h2 class="hat-pp-title">${esc(offer.title)}</h2>
+					<div class="text-muted small">${ordering.join(" · ")}</div>
+					${variant.length ? `<div class="text-muted small">${variant.join(" · ")}</div>` : ""}
+					<div class="hat-pp-pills">${pills}</div>
+					${price}
+					${per_piece}
+					<div class="text-muted small">${note}</div>
+					${actions}
+					${block(__("Product facts"), facts)}
+					${block(__("Certifications"), hat.marketplace.certifications_html(offer.certifications))}
+					${block(__("Documents"), documents ? `<div class="hat-certs">${documents}</div>` : "")}
+					${block(
+						__("Description"),
+						offer.description
+							? `<div class="hat-pp-text">${offer.description}</div>`
+							: ""
+					)}
+				</div>
+			</div>
+			${
+				distributor
+					? `<div class="hat-pp-section">
+						<h4>${__("Distributor")}</h4>
+						<div class="hat-pp-distributors">${hat.marketplace.distributor_card_html(distributor)}</div>
+					</div>`
+					: ""
+			}
+		</div>`;
+};
+
+// Gallery thumbnails of a listing profile swap its main picture
+$(document).on("click", ".hat-lp [data-lp-image]", (e) => {
+	const $thumb = $(e.currentTarget);
+	const $lp = $thumb.closest(".hat-lp");
+	$lp.find(".hat-pp-photo-main img").attr("src", $thumb.attr("data-lp-image"));
+	$lp.find(".hat-pp-thumb").removeClass("active");
+	$thumb.addClass("active");
+});
+
+frappe.dom.set_style(`
+	.hat-certs { display: flex; flex-wrap: wrap; gap: var(--padding-xs); margin-top: var(--padding-xs); }
+	.hat-cert {
+		display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; font-size: var(--text-xs);
+		border: 1px solid var(--border-color); border-radius: var(--border-radius-full, 999px); color: var(--text-color);
+	}
+	.hat-cert img { height: 14px; width: auto; }
+	a.hat-cert:hover { border-color: var(--gray-500); text-decoration: none; }
+	.hat-cert-verified { color: var(--green-600, #16a34a); font-weight: 600; }
+
+	/* Product page and listing profile */
+	.hat-pp-card {
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: var(--border-radius-lg);
+		overflow: hidden;
+	}
+	.hat-pp-section h4 { margin-bottom: var(--margin-sm); }
+	.hat-pp-rating { color: var(--yellow-600, #d97706); }
+
+	.hat-pp-summary { display: grid; grid-template-columns: minmax(220px, 360px) minmax(0, 1fr); }
+	.hat-pp-photo {
+		background: #fff; display: flex; align-items: center; justify-content: center;
+		padding: var(--padding-lg); border-right: 1px solid var(--border-color); min-height: 300px;
+		color: var(--text-muted); font-size: 2rem; font-weight: 600;
+	}
+	.hat-pp-photo { flex-direction: column; gap: var(--padding-sm); }
+	.hat-pp-photo-main { display: flex; align-items: center; justify-content: center; flex: 1; }
+	.hat-pp-photo img { max-width: 100%; max-height: 340px; object-fit: contain; }
+	.hat-pp-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--padding-xs); }
+	.hat-pp-thumb { width: 52px; height: 52px; padding: 2px; background: #fff; border: 1px solid var(--border-color); border-radius: var(--border-radius); }
+	.hat-pp-thumb.active { border-color: var(--primary); }
+	.hat-pp-thumb img { width: 100%; height: 100%; object-fit: contain; }
+	.hat-pp-info { padding: var(--padding-lg); display: flex; flex-direction: column; gap: var(--padding-xs); }
+	.hat-pp-title { margin: 0; font-size: var(--text-2xl); }
+	.hat-pp-pills { display: flex; flex-wrap: wrap; gap: var(--padding-xs); margin: var(--margin-xs) 0; }
+	.hat-pp-price { font-size: var(--text-2xl); font-weight: 600; color: var(--heading-color); }
+	.hat-pp-price.text-muted { font-size: var(--text-lg); color: var(--text-muted); }
+	.hat-pp-from, .hat-pp-unit { font-size: var(--text-base); font-weight: 400; color: var(--text-muted); }
+	.hat-pp-actions { display: flex; flex-wrap: wrap; gap: var(--padding-sm); margin-top: var(--margin-sm); }
+	.hat-pp-description { margin-top: var(--margin-md); padding-top: var(--padding-md); border-top: 1px solid var(--border-color); }
+	.hat-pp-label { font-weight: 600; margin-bottom: var(--margin-xs); }
+	.hat-pp-text { color: var(--text-color); line-height: 1.6; max-width: 70ch; }
+
+
+	.hat-pp-distributors { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: var(--margin-md); }
+	.hat-pp-distributor { padding: var(--padding-md); display: flex; flex-direction: column; gap: var(--padding-xs); }
+	.hat-pp-distributor-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--padding-xs); margin-bottom: var(--margin-xs); }
+	.hat-pp-fact { display: flex; justify-content: space-between; gap: var(--padding-md); font-size: var(--text-sm); }
+	.hat-pp-fact span:last-child { text-align: right; }
+	.hat-pp-contact { display: flex; flex-direction: column; gap: 2px; font-size: var(--text-sm); padding-top: var(--padding-xs); border-top: 1px solid var(--border-color); }
+
+
+	@media (max-width: 768px) {
+		.hat-pp-summary { grid-template-columns: 1fr; }
+		.hat-pp-photo { border-right: 0; border-bottom: 1px solid var(--border-color); min-height: 200px; }
+	}
+
+	.hat-lp { display: flex; flex-direction: column; gap: var(--margin-lg); }
+	.hat-lp .hat-tiers { max-width: 360px; }
+	.hat-lp-facts { max-width: 420px; display: flex; flex-direction: column; gap: 2px; }
+`);
+
+// The profile of one listing in a pop-up (the product page, from the offers table)
+hat.marketplace.show_listing_profile = (offer, distributor, hotel) => {
+	const dialog = new frappe.ui.Dialog({
+		title: offer.title,
+		size: "extra-large",
+		fields: [{ fieldname: "profile", fieldtype: "HTML" }],
+	});
+	dialog.fields_dict.profile.$wrapper
+		.html(hat.marketplace.listing_profile_html(offer, distributor, { hotel, can_add: true }))
+		.on("click", "[data-lp-add]", () => {
+			dialog.hide();
+			hat.marketplace.add_to_order(offer, hotel);
+		})
+		.on("click", "a", (e) => {
+			// Links leave the pop-up
+			if (!$(e.currentTarget).is("[data-lp-add]")) dialog.hide();
+		});
+	dialog.show();
+};
+
 frappe.dom.set_style(`
 	.hat-tiers { margin-bottom: var(--margin-sm); }
 	.hat-tiers td, .hat-tiers th { padding: 2px 6px; }

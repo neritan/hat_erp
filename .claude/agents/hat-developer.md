@@ -63,6 +63,24 @@ actors and the product catalogue are owned by the `hat-functional-analyst` agent
     requests re-price these lines on save. JS helpers `hat.marketplace.tier_for` / `tier_label` /
     `tiers_html` in `hat.bundle.js`. Tests: `hat/tests/test_quantity_pricing.py`.
   - Rating changes also update `HAT Listing.distributor_rating`.
+  - **Listing tabs** (`docs/specs/listing-variants.md`): Details, Price, Variant, Gallery,
+    Certifications. Variants live on the listing, not the Item (no `has_variants`): child
+    `HAT Listing Attribute` (attribute = ERPNext Item Attribute, names seeded by `ATTRIBUTES` in
+    `install.py`; value free text, spelled like other listings of the product via
+    `get_used_values` / `attribute_value`). Its `name` and `title` are the variant's code and name
+    (`set_variant_title`, brand first); `brand` (Link ERPNext Brand, distributors may create) is
+    part of the variant; one listing per distributor, product, brand and set of values. `uom` is editable
+    (`fetch_if_empty`) and wins on orders. Child `HAT Listing Image` (max 10). Master
+    `HAT Certification` (starter list `CERTIFICATIONS` in `install.py`) and child
+    `HAT Listing Certification`; `verified` is permlevel 1 and also reset in
+    `validate_certifications` (Frappe doesn't reset child permlevels on new docs). Offers carry
+    `attributes`, `gallery`, valid `certifications` (`add_listing_details`), shown on `hat-product`.
+    Tests: `hat/tests/test_listing_variants.py`.
+  - **Listing discount**: `discount_percentage` / `discount_from` / `discount_until` /
+    `discount_units` on HAT Listing; `get_rate_details` (best of partnership and listing discount),
+    `get_listing_discount`, `get_discounted_units` (lines with `HAT Order Request Item.listing_discount`
+    in `ORDERED_STATES` orders). `HAT Order Request.validate_listings` re-prices every priced line
+    while Draft and on Draft → Sent. Tests: `hat/tests/test_listing_discount.py`.
   - `hat/public/js/hat.bundle.js` (`app_include_js`) — `hat.marketplace.add_to_order` dialog and
     `price_html`, shared by the listing form and list view (`hat_listing_list.js`). `hat` is an
     eslint global in `.eslintrc`. Run `bench build --app hat` after changing it.
@@ -178,3 +196,4 @@ actors and the product catalogue are owned by the `hat-functional-analyst` agent
 - Ask before destructive or site-wide actions: dropping/reinstalling sites, `uninstall-app`,
   deleting records, `--force` reinstall, changing `site_config.json`/`common_site_config.json`.
 - Never print or commit secrets from site config.
+- **Listing facts and insights** (docs/specs/listing-facts-insights.md): Food/Chemical comes from Item Group `hat_product_kind` (nearest ancestor), stored on the listing as `product_kind`. `completeness` is recomputed in validate (`get_completeness`) and orders the marketplace. `get_marketplace` returns `listings` (one card each, with `item_name`, `other_offers`); `get_product` takes a listing (or an item code → best listing). Views: `record_listing_view` (POST, hotel users only) → HAT Listing View; `get_listing_insights` refuses hotels and returns counts only.
