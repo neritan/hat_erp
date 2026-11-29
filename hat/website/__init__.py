@@ -38,6 +38,30 @@ def get_lang():
 	return DEFAULT_LANGUAGE
 
 
+def home_page(user):
+	"""get_website_user_home_page hook: guests get the website. Logged-in users get None, so
+	Frappe's own default applies (the desk, or their default workspace) after logging in."""
+	return "index" if user == "Guest" else None
+
+
+def resolve_path(path):
+	"""website_path_resolver hook: "/" is the website for everyone; other paths as Frappe does."""
+	from frappe.website.path_resolver import resolve_path as frappe_resolve_path
+	from werkzeug.routing.exceptions import RequestRedirect
+
+	if path.strip("/") in ("", "index", "index.html"):
+		frappe.local.path = "index"
+		return "index"
+	try:
+		return frappe_resolve_path(path)
+	except RequestRedirect as e:
+		# Frappe handles this itself when no app sets the hook; here it becomes a Frappe redirect.
+		frappe.flags.redirect_location = e.new_url
+		redirect = frappe.Redirect()
+		redirect.http_status_code = e.code
+		raise redirect from e
+
+
 def page_context(context, page):
 	"""Fill the context every website page needs; `page` is its key in CONTENT."""
 	lang = get_lang()

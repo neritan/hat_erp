@@ -72,8 +72,11 @@ app_include_js = "hat.bundle.js"
 # ----------
 
 # application home page (will override Website Settings)
-# Guests get the Hatix website (hat/www/index.html); logged-in users still land on their workspace.
-home_page = "index"
+
+# "/" always shows the Hatix website (hat/www/index.html), logged in or not. The home page Frappe
+# sends users to after logging in or setting a password stays the desk; only guests get the website.
+get_website_user_home_page = "hat.website.home_page"
+website_path_resolver = "hat.website.resolve_path"
 
 # website user home page (by Role)
 # role_home_page = {
