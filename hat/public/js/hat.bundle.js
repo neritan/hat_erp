@@ -309,6 +309,33 @@ hat.marketplace.listing_facts_html = (offer) => {
 // listing form's Profile tab and the product page's listing pop-up. `offer` comes from
 // get_listing_profile or get_product (priced for the hotel); `distributor` is its distributor
 // card. With `can_add`, an "Add to cart" button (data-lp-add) that the caller handles.
+// The profile pages of a listing (/desk/hat-product/<listing>) and of a product, i.e. an item
+// (/desk/hat-product/<item>): hotels see listings and products only there
+hat.marketplace.product_url = (code) => `/desk/hat-product/${encodeURIComponent(code)}`;
+
+// Marketplace › Category › Product; the category opens the marketplace filtered on it
+hat.marketplace.breadcrumb_html = (item_group, item, item_name) => {
+	const esc = frappe.utils.escape_html;
+	const parts = [`<a href="/desk/hat-marketplace">${__("Marketplace")}</a>`];
+	if (item_group) {
+		parts.push(
+			`<a href="/desk/hat-marketplace" data-category="${esc(item_group)}">${esc(
+				__(item_group)
+			)}</a>`
+		);
+	}
+	if (item) {
+		parts.push(`<a href="${hat.marketplace.product_url(item)}">${esc(item_name || item)}</a>`);
+	}
+	return `<div class="text-muted small hat-pp-breadcrumb">${parts.join(" › ")}</div>`;
+};
+
+$(document).on("click", ".hat-pp-breadcrumb [data-category]", (e) => {
+	e.preventDefault();
+	frappe.route_options = { item_group: $(e.currentTarget).attr("data-category") };
+	frappe.set_route("hat-marketplace");
+});
+
 hat.marketplace.listing_profile_html = (offer, distributor, { hotel, can_add } = {}) => {
 	const esc = frappe.utils.escape_html;
 	const seen = new Set();
@@ -423,9 +450,7 @@ hat.marketplace.listing_profile_html = (offer, distributor, { hotel, can_add } =
 					${thumbs}
 				</div>
 				<div class="hat-pp-info">
-					<div class="text-muted small">
-						<a href="/desk/hat-marketplace">${__("Marketplace")}</a> › ${esc(__(offer.item_group || ""))}
-					</div>
+					${hat.marketplace.breadcrumb_html(offer.item_group, offer.item, offer.item_name)}
 					<h2 class="hat-pp-title">${esc(offer.title)}</h2>
 					<div class="text-muted small">${ordering.join(" · ")}</div>
 					${variant.length ? `<div class="text-muted small">${variant.join(" · ")}</div>` : ""}
@@ -810,28 +835,52 @@ hat.profile.status_color = (status) =>
 	}[status] || "gray");
 
 // Hotels open a distributor, and distributors a hotel, as the read-only page instead of the form.
-// The history entry is replaced so Back does not bounce into the form again.
-frappe.router?.on?.("change", () => {
-	const [view, doctype, name] = frappe.get_route();
-	if (view !== "Form" || !name || name.startsWith("new-")) return;
-	let page = null;
-	if (
-		doctype === "Supplier" &&
-		hat.profile.is_only("Hotel") &&
-		!frappe.user.has_role("Distributor")
-	) {
-		page = "hat-distributor";
-	} else if (
-		doctype === "Customer" &&
-		hat.profile.is_only("Distributor") &&
-		!frappe.user.has_role("Hotel")
-	) {
-		page = "hat-hotel";
-	}
-	if (!page) return;
-	frappe.route_flags.replace_route = true;
-	frappe.set_route(page, name);
-});
+// Hotels also open listings and products (items) only as their profiles; their lists stay, and a
+// row opens the profile (docs/specs/hotel-navigation.md).
+const HOTEL_PROFILES = ["HAT Listing", "Item"];
+hat.profile.redirect_for = (route) => {
+	const [view, doctype, name] = route || [];
+	const hotel = hat.profile.is_only("Hotel") && !frappe.user.has_role("Distributor");
+	const distributor = hat.profile.is_only("Distributor") && !frappe.user.has_role("Hotel");
+	if (view !== "Form" || !name || name.startsWith("new-")) return null;
+	if (hotel && HOTEL_PROFILES.includes(doctype)) return ["hat-product", name];
+	if (hotel && doctype === "Supplier") return ["hat-distributor", name];
+	if (distributor && doctype === "Customer") return ["hat-hotel", name];
+	return null;
+};
+
+// Hotels and distributors work only in the Hatix workspace. Frappe 16 picks the sidebar from the
+// page opened (a workspace that links to it, a remembered choice, or the page's module), so opening
+// a product profile, a notification or a hotel would switch to another workspace. For them it
+// always stays on Hatix. Frappe 17 keeps the workspace in the URL (/desk/hatix/...) instead and has
+// no `resolve_sidebar`, so it is left alone there.
+const HATIX_SIDEBAR = "Hatix";
+hat.profile.stays_in_hatix = () =>
+	["Hotel", "Distributor"].some((role) => frappe.user.has_role(role)) &&
+	!hat.profile.STAFF_ROLES.some((role) => frappe.user.has_role(role));
+const Sidebar = frappe.ui.Sidebar;
+if (Sidebar?.prototype.resolve_sidebar && Sidebar.prototype.set_workspace_sidebar) {
+	const set_workspace_sidebar = Sidebar.prototype.set_workspace_sidebar;
+	Sidebar.prototype.set_workspace_sidebar = function (...args) {
+		const hatix = frappe.boot.workspace_sidebar_item?.[HATIX_SIDEBAR.toLowerCase()];
+		if (!hatix || !hat.profile.stays_in_hatix())
+			return set_workspace_sidebar.apply(this, args);
+		if (this.sidebar_title !== HATIX_SIDEBAR) this.setup(HATIX_SIDEBAR);
+		this.set_active_workspace_item?.();
+	};
+}
+
+// Checked before the desk renders the route: redirecting after the form started loading would let
+// the form paint over the page. The history entry is replaced, so Back skips the form.
+if (frappe.router?.render) {
+	const render = frappe.router.render;
+	frappe.router.render = function () {
+		const target = frappe.boot?.user && hat.profile.redirect_for(this.current_route);
+		if (!target) return render.call(this);
+		frappe.route_flags.replace_route = true;
+		frappe.set_route(...target);
+	};
+}
 
 // Read-only hotel and distributor views, shared by the hat-hotel / hat-distributor pages and the
 // "Hotel Profile" / "Distributor Profile" tabs of the Customer / Supplier forms.

@@ -96,6 +96,9 @@ jobs:
           docker logout
           if [ "$code" != "0" ]; then echo "create-site failed (exit $code)"; exit 1; fi
           docker compose restart backend queue-short queue-long scheduler websocket
+          # nginx (frontend) looks up backend and websocket only when it starts. A restart can give
+          # them new addresses, so nginx is restarted after them, or it answers 502 until restarted.
+          docker compose restart frontend
           # Compose does not recreate a container when only its `configs` content changes, so the
           # HTTPS proxy is recreated to pick up Caddyfile edits (certificates live in a volume).
           if docker compose config --services | grep -qx https; then

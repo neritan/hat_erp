@@ -61,8 +61,8 @@ frappe.ui.form.on("HAT Listing", {
 	},
 });
 
-// Profile tab: the listing as hotels see it, read-only and priced for the user's hotel. Hotels open
-// the listing on this tab; for distributors and HAT staff it previews the saved listing.
+// Profile tab: the listing as hotels see it, read-only and priced for the user's hotel. Hotels never
+// open the form (they land on /desk/hat-product/<listing>); distributors and HAT staff get a preview.
 async function show_profile(frm) {
 	const wrapper = frm.get_field("profile_html").$wrapper;
 	if (frm.is_new()) {
@@ -70,10 +70,6 @@ async function show_profile(frm) {
 			`<div class="text-muted">${__("Save the listing to see its profile.")}</div>`
 		);
 		return;
-	}
-	if (hat.profile.is_only("Hotel") && !frm.__hat_profile_opened) {
-		frm.__hat_profile_opened = true;
-		frm.get_field("profile_tab")?.tab?.set_active();
 	}
 	let message;
 	try {

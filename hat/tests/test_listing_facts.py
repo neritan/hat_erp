@@ -140,8 +140,34 @@ class TestListingFacts(IntegrationTestCase):
 		insights = marketplace.get_listing_insights(doc.name)
 		self.assertEqual((insights["orders"], insights["units"], insights["conversion"]), (1, 6, 100))
 
-	def test_item_code_opens_its_best_listing(self):
+	def test_listing_and_product_profiles(self):
+		"""docs/specs/hotel-navigation.md: a listing code opens the listing profile, an item code the
+		product profile with all its offers, and a hidden listing its product profile."""
 		doc = self.listing("Ciabatta")
+		other = frappe.get_doc("HAT Listing", make_listing(self.distributor, f"{PREFIX} Other", FOOD, 90))
+		other.update(
+			{
+				"item": doc.item,
+				"published": 1,
+				"attribute_values": [{"attribute": "Weight", "attribute_value": "90 g"}],
+			}
+		)
+		other.save(ignore_permissions=True)
 		frappe.set_user(self.chef)
-		self.assertEqual(marketplace.get_product(doc.item)["listing"].name, doc.name)
-		self.assertEqual(marketplace.get_product(doc.name)["listing"].name, doc.name)
+		page = marketplace.get_product(doc.name)
+		self.assertEqual((page["listing"].name, page["unavailable"]), (doc.name, False))
+		self.assertEqual(page["listing"].item_name, page["product"].item_name)
+		product = marketplace.get_product(doc.item)
+		self.assertIsNone(product["listing"])
+		self.assertEqual({o.name for o in product["offers"]}, {doc.name, other.name})
+		frappe.set_user("Administrator")
+		doc.db_set("published", 0)
+		frappe.set_user(self.chef)
+		hidden = marketplace.get_product(doc.name)
+		self.assertEqual((hidden["listing"], hidden["unavailable"]), (None, True))
+		self.assertEqual([o.name for o in hidden["offers"]], [other.name])
+		frappe.set_user("Administrator")
+		other.db_set("published", 0)
+		frappe.set_user(self.chef)
+		with self.assertRaises(frappe.DoesNotExistError):
+			marketplace.get_product(doc.name)

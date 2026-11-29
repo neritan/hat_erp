@@ -1,6 +1,8 @@
-// One listing as a hotel sees it before buying: its profile, the other listings of the same item
-// side by side, and more listings of the same category (docs/specs/listing-facts-insights.md).
-// Route: /desk/hat-product/<listing>; an item code (older links) opens the item's best listing.
+// The hotel's two read-only pages (docs/specs/hotel-navigation.md):
+// - /desk/hat-product/<listing>: the listing profile, the other listings of the same product side
+//   by side, and more listings of the same category;
+// - /desk/hat-product/<item>: the product profile, i.e. the product (item) with all its offers,
+//   narrowed by variant chips (Brand, Type, Weight...).
 
 frappe.pages["hat-product"].on_page_load = (wrapper) => {
 	const page = frappe.ui.make_app_page({
@@ -49,6 +51,16 @@ class HATProductPage {
 		this.$body.on("click", "[data-request-quotes]", () => {
 			hat.marketplace.request_quotes(this.data.product, this.hotel || undefined);
 		});
+		// Variant chips narrow the product's offers; choosing a chip again clears it
+		this.$body.on("click", "[data-chip-attribute]", (e) => {
+			const $chip = $(e.currentTarget);
+			const attribute = $chip.attr("data-chip-attribute");
+			const value = $chip.attr("data-chip-value");
+			if (this.selected[attribute] === value) delete this.selected[attribute];
+			else this.selected[attribute] = value;
+			this.$body.find(".hat-pp-chips").replaceWith(this.chips_html());
+			this.$body.find("#offers").replaceWith(this.product_offers_html());
+		});
 	}
 
 	async load(route) {
@@ -75,8 +87,17 @@ class HATProductPage {
 		this.data = message;
 		this.hotel = message.hotel;
 		this.offers = {};
+		this.selected = {};
 		message.offers.forEach((offer) => (this.offers[offer.name] = offer));
 		const listing = message.listing;
+		if (!listing) {
+			// The product profile: the product with all its offers
+			this.page.set_title(message.product.item_name);
+			this.$body.html(
+				[this.product_html(), this.product_offers_html(), this.related_html()].join("")
+			);
+			return;
+		}
 		this.page.set_title(listing.title);
 		const distributor = message.distributors.find((d) => d.name === listing.distributor);
 		this.$body.html(
@@ -101,6 +122,130 @@ class HATProductPage {
 				type: "POST",
 			});
 		}
+	}
+
+	// Brand and attribute values of an offer, as [attribute, value] pairs
+	variant_of(offer) {
+		return [
+			...(offer.brand ? [["Brand", offer.brand]] : []),
+			...(offer.attributes || []).map((a) => [a.attribute, a.value]),
+		];
+	}
+
+	// The product profile's head: picture, name, category, offers, lowest price, description
+	product_html() {
+		const esc = frappe.utils.escape_html;
+		const { product, offers, unavailable } = this.data;
+		const picture = product.image || offers.find((o) => o.image)?.image;
+		const image = picture
+			? `<img src="${encodeURI(picture)}" alt="${esc(product.item_name)}">`
+			: `<span>${esc(frappe.get_abbr(product.item_name || ""))}</span>`;
+		const rates = offers
+			.filter((o) => o.availability === "Available")
+			.flatMap((o) => (o.tiers?.length ? o.tiers.map((t) => t.rate) : [o.rate]))
+			.filter((r) => r !== null && r !== undefined);
+		const lowest = rates.length
+			? `<div class="hat-pp-price"><span class="hat-pp-from">${__(
+					"from"
+			  )}</span> ${format_currency(Math.min(...rates), "ALL", 0)}</div>`
+			: `<div class="hat-pp-price text-muted">${__("Price on request")}</div>`;
+		const distributors = new Set(offers.map((o) => o.distributor)).size;
+		const quote = frappe.model.can_create("HAT Quote Request")
+			? `<div class="hat-pp-actions"><button class="btn btn-default" data-request-quotes
+				title="${__("Ask all distributors of this category for a price")}">${__(
+					"Request quote"
+			  )}</button></div>`
+			: "";
+		const note = unavailable
+			? `<div class="alert alert-warning small">${__(
+					"This offer is no longer on the marketplace. Here are the other offers for {0}.",
+					[esc(product.item_name)]
+			  )}</div>`
+			: "";
+		return `
+			${note}
+			<div class="hat-pp-card hat-pp-summary">
+				<div class="hat-pp-photo"><div class="hat-pp-photo-main">${image}</div></div>
+				<div class="hat-pp-info">
+					${hat.marketplace.breadcrumb_html(product.item_group)}
+					<h2 class="hat-pp-title">${esc(product.item_name)}</h2>
+					<div class="text-muted small">${[
+						offers.length === 1 ? __("1 offer") : __("{0} offers", [offers.length]),
+						distributors === 1
+							? __("1 distributor")
+							: __("{0} distributors", [distributors]),
+						this.hotel
+							? __("Prices for {0}.", [esc(this.hotel)])
+							: __("Public prices."),
+					].join(" · ")}</div>
+					${lowest}
+					${this.chips_html()}
+					${quote}
+					${
+						product.description
+							? `<div class="hat-pp-description"><div class="hat-pp-label">${__(
+									"Description"
+							  )}</div><div class="hat-pp-text">${product.description}</div></div>`
+							: ""
+					}
+				</div>
+			</div>`;
+	}
+
+	// One row of chips per attribute whose values differ between the offers
+	chips_html() {
+		const esc = frappe.utils.escape_html;
+		const values = {};
+		this.data.offers.forEach((offer) =>
+			this.variant_of(offer).forEach(([attribute, value]) => {
+				(values[attribute] ||= new Set()).add(value);
+			})
+		);
+		const rows = Object.entries(values)
+			.filter(([, set]) => set.size > 1)
+			.map(
+				([attribute, set]) => `
+				<div class="hat-pp-chip-row">
+					<span class="text-muted small">${esc(__(attribute))}</span>
+					${[...set]
+						.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+						.map(
+							(value) =>
+								`<button type="button" class="hat-pp-chip${
+									this.selected[attribute] === value ? " active" : ""
+								}" data-chip-attribute="${esc(attribute)}" data-chip-value="${esc(
+									value
+								)}">${esc(value)}</button>`
+						)
+						.join("")}
+				</div>`
+			)
+			.join("");
+		return `<div class="hat-pp-chips">${rows}</div>`;
+	}
+
+	// All the product's offers, narrowed by the chosen chips
+	product_offers_html() {
+		const esc = frappe.utils.escape_html;
+		const offers = this.data.offers.filter((offer) => {
+			const variant = Object.fromEntries(this.variant_of(offer));
+			return Object.entries(this.selected).every(([a, v]) => variant[a] === v);
+		});
+		const title =
+			offers.length === this.data.offers.length
+				? __("All offers for {0}", [esc(this.data.product.item_name)])
+				: __("{0} of {1} offers", [offers.length, this.data.offers.length]);
+		return `
+			<div class="hat-pp-section" id="offers">
+				<div class="hat-pp-section-head"><h4>${title}</h4></div>
+				${
+					offers.length
+						? this.offers_table(offers)
+						: `<div class="text-muted small">${__(
+								"No offer has all the chosen values."
+						  )}</div>`
+				}
+			</div>`;
 	}
 
 	price_cell(offer) {
@@ -158,7 +303,24 @@ class HATProductPage {
 				  )} ${quote}</div></div>`
 				: "";
 		}
-		const rows = others
+		return `
+			<div class="hat-pp-section" id="offers">
+				<div class="hat-pp-section-head">
+					<h4>${__("Other offers for {0}", [
+						`<a href="${hat.marketplace.product_url(product.name)}">${esc(
+							product.item_name
+						)}</a>`,
+					])}</h4>
+					${quote}
+				</div>
+				${this.offers_table(others)}
+			</div>`;
+	}
+
+	// Offers side by side; each listing name opens its listing profile
+	offers_table(offers) {
+		const esc = frappe.utils.escape_html;
+		const rows = offers
 			.map((offer) => {
 				const rating = offer.distributor_rating
 					? `<span class="hat-pp-rating">★ ${(offer.distributor_rating * 5).toFixed(
@@ -181,10 +343,18 @@ class HATProductPage {
 				]
 					.filter(Boolean)
 					.join(" ");
+				const variant = this.variant_of(offer)
+					.map(([a, v]) => `${esc(__(a))}: ${esc(v)}`)
+					.join(" · ");
+				const thumb = offer.image
+					? `<img src="${encodeURI(offer.image)}" alt="" loading="lazy">`
+					: `<span>${esc(frappe.get_abbr(offer.title || ""))}</span>`;
 				return `
 					<tr>
+						<td class="hat-pp-offer-thumb"><a href="${listing_url(offer.name)}" tabindex="-1">${thumb}</a></td>
 						<td>
 							<a class="hat-pp-offer-title" href="${listing_url(offer.name)}">${esc(offer.title)}</a>
+							${variant ? `<div class="text-muted small">${variant}</div>` : ""}
 							${pills ? `<div>${pills}</div>` : ""}
 							<div class="text-muted small"><a href="/desk/hat-distributor/${encodeURIComponent(
 								offer.distributor
@@ -199,30 +369,26 @@ class HATProductPage {
 			})
 			.join("");
 		return `
-			<div class="hat-pp-section" id="offers">
-				<div class="hat-pp-section-head">
-					<h4>${__("Other offers for {0}", [esc(product.item_name)])}</h4>
-					${quote}
-				</div>
-				<div class="hat-pp-card hat-pp-table-wrap">
-					<table class="table hat-pp-table">
-						<thead><tr>
-							<th>${__("Listing")}</th>
-							<th>${__("Rating")}</th>
-							<th>${__("Price")}</th>
-							<th>${__("Minimum order")}</th>
-							<th>${__("Lead time")}</th>
-							<th></th>
-						</tr></thead>
-						<tbody>${rows}</tbody>
-					</table>
-				</div>
+			<div class="hat-pp-card hat-pp-table-wrap">
+				<table class="table hat-pp-table">
+					<thead><tr>
+						<th></th>
+						<th>${__("Listing")}</th>
+						<th>${__("Rating")}</th>
+						<th>${__("Price")}</th>
+						<th>${__("Minimum order")}</th>
+						<th>${__("Lead time")}</th>
+						<th></th>
+					</tr></thead>
+					<tbody>${rows}</tbody>
+				</table>
 			</div>`;
 	}
 
 	related_html() {
 		const esc = frappe.utils.escape_html;
-		const { related, listing } = this.data;
+		const { related } = this.data;
+		const item_group = (this.data.listing || this.data.product).item_group;
 		if (!related.length) return "";
 		const cards = related
 			.map((item) => {
@@ -244,7 +410,7 @@ class HATProductPage {
 			.join("");
 		return `
 			<div class="hat-pp-section">
-				<h4>${__("More in {0}", [esc(__(listing.item_group))])}</h4>
+				<h4>${__("More in {0}", [esc(__(item_group))])}</h4>
 				<div class="hat-pp-related">${cards}</div>
 			</div>`;
 	}
@@ -260,6 +426,15 @@ frappe.dom.set_style(`
 	.hat-pp-table { margin: 0; min-width: 640px; }
 	.hat-pp-table th { font-weight: 500; color: var(--text-muted); font-size: var(--text-sm); white-space: nowrap; }
 	.hat-pp-table td, .hat-pp-table th { padding: var(--padding-sm) var(--padding-md); vertical-align: middle; }
+	.hat-pp-offer-thumb { width: 64px; }
+	.hat-pp-offer-thumb a { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: var(--border-radius); color: var(--text-muted); font-weight: 600; }
+	.hat-pp-offer-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+	.hat-pp-chips { display: flex; flex-direction: column; gap: var(--padding-xs); margin: var(--margin-sm) 0; }
+	.hat-pp-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--padding-xs); }
+	.hat-pp-chip-row > span { min-width: 80px; }
+	.hat-pp-chip { border: 1px solid var(--border-color); background: var(--card-bg); border-radius: 999px; padding: 2px 10px; font-size: var(--text-sm); color: var(--text-color); }
+	.hat-pp-chip:hover { border-color: var(--gray-500); }
+	.hat-pp-chip.active { background: var(--primary); border-color: var(--primary); color: var(--white, #fff); }
 
 	.hat-pp-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--margin-md); }
 	.hat-pp-related-card { padding: var(--padding-sm); display: flex; flex-direction: column; gap: 2px; color: inherit; text-decoration: none; }

@@ -1,6 +1,6 @@
 // Listings on the HAT marketplace: one card per distributor's listing, most complete first
-// (docs/specs/listing-facts-insights.md). A card opens the listing page, which compares the other
-// listings of the same item.
+// (docs/specs/listing-facts-insights.md). A card opens the listing profile; its product name and
+// "N other offers" open the product profile (docs/specs/hotel-navigation.md).
 
 frappe.pages["hat-marketplace"].on_page_load = (wrapper) => {
 	const page = frappe.ui.make_app_page({
@@ -12,11 +12,12 @@ frappe.pages["hat-marketplace"].on_page_load = (wrapper) => {
 };
 
 frappe.pages["hat-marketplace"].on_page_show = (wrapper) => {
-	// e.g. "All products from this distributor" on a product page
-	if (frappe.route_options?.distributor) {
-		const { distributor } = frappe.route_options;
+	// e.g. "All products from this distributor", or a category in a profile's breadcrumb
+	const { distributor, item_group } = frappe.route_options || {};
+	if (distributor || item_group) {
 		frappe.route_options = null;
-		wrapper.marketplace.distributor.set_value(distributor);
+		const field = distributor ? "distributor" : "item_group";
+		wrapper.marketplace[field].set_value(distributor || item_group);
 		wrapper.marketplace.update_cart_count();
 		return; // setting the filter refreshes the list
 	}
@@ -268,20 +269,23 @@ class HATMarketplace {
 	// The listing's name; above it, the item it is an offer of when the names differ
 	name_html(listing) {
 		const esc = frappe.utils.escape_html;
+		// the product (item) opens its profile with all its offers
 		const item =
 			listing.item_name && listing.item_name !== listing.title
-				? `<div class="hat-mp-item">${esc(listing.item_name)}</div>`
+				? `<a class="hat-mp-item" href="${hat.marketplace.product_url(
+						listing.item
+				  )}">${esc(listing.item_name)}</a>`
 				: "";
 		return `${item}<a class="hat-mp-name" href="${listing_url(listing.name)}">${esc(
 			listing.title
 		)}</a>`;
 	}
 
-	// "2 other offers": the listing page compares them
+	// "2 other offers": the product profile compares them all
 	others_html(listing) {
 		const count = listing.other_offers;
 		if (!count) return "";
-		return `<a class="hat-mp-others" href="${listing_url(listing.name)}#offers">${
+		return `<a class="hat-mp-others" href="${hat.marketplace.product_url(listing.item)}">${
 			count === 1 ? __("1 other offer") : __("{0} other offers", [count])
 		}</a>`;
 	}
@@ -523,7 +527,8 @@ frappe.dom.set_style(`
 	.hat-mp-pills { display: flex; flex-wrap: wrap; gap: var(--padding-xs); }
 	/* long pills (a discount with its end date and units left) wrap inside the pill */
 	.hat-mp-pills .indicator-pill { height: auto; white-space: normal; line-height: 1.4; padding-top: 2px; padding-bottom: 2px; }
-	.hat-mp-item { font-size: var(--text-sm); color: var(--text-muted); }
+	.hat-mp-item { display: block; font-size: var(--text-sm); color: var(--text-muted); }
+	.hat-mp-item:hover { color: var(--text-color); text-decoration: underline; }
 	.hat-mp-others { font-size: var(--text-sm); }
 
 	/* A: grid */
