@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+	<meta charset="utf-8">
+	<script>document.documentElement.classList.add("hx-js")</script>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{% block title %}{{ title }}{% endblock %}</title>
+	<meta name="description" content="{{ description }}">
+	<meta property="og:title" content="{{ title }}">
+	<meta property="og:description" content="{{ description }}">
+	<meta property="og:type" content="website">
+	<meta property="og:image" content="{{ frappe.utils.get_url('/assets/hat/images/hatix-app-icon-512.png') }}">
+	<meta name="theme-color" content="#f8fafc">
+	<link rel="icon" href="/assets/hat/images/hatix-favicon-32.png" sizes="32x32">
+	<link rel="icon" href="/assets/hat/images/hatix-favicon-16.png" sizes="16x16">
+	<link rel="apple-touch-icon" href="/assets/hat/images/hatix-apple-touch-icon-180.png">
+	<link rel="preload" href="/assets/hat/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/assets/hat/css/hatix-web.css?v={{ build_version or '' }}">
+</head>
+<body class="hx hx-page-{{ page }}">
+	<a class="hx-skip" href="#main">{{ "Skip to content" if lang == "en" else "Kalo te përmbajtja" }}</a>
+
+	<header class="hx-nav" data-nav>
+		<div class="hx-container hx-nav-inner">
+			<a class="hx-logo" href="/" aria-label="Hatix">
+				<img src="/assets/hat/images/hatix-logo-horizontal-dark.png" alt="Hatix" height="36">
+			</a>
+			<button class="hx-nav-toggle" type="button" aria-expanded="false" aria-controls="hx-menu" data-nav-toggle>
+				{{ icon("menu", 22) }}<span class="hx-sr">{{ t.nav.menu }}</span>
+			</button>
+			<nav class="hx-menu" id="hx-menu" aria-label="{{ t.nav.menu }}">
+				<ul class="hx-links">
+					{% for label, path in nav %}
+					<li><a href="{{ path }}" {% if path == "/" ~ page %}class="active" aria-current="page"{% endif %}>{{ label }}</a></li>
+					{% endfor %}
+				</ul>
+				<div class="hx-nav-actions">
+					{% if logged_in %}
+					<a class="hx-btn hx-btn-primary" href="/desk/hatix">{{ t.nav.open }} {{ icon("arrow-right", 16) }}</a>
+					{% else %}
+					<a class="hx-btn hx-btn-ghost" href="/login">{{ t.nav.login }}</a>
+					<a class="hx-btn hx-btn-primary" href="/join">{{ t.nav.join }}</a>
+					{% endif %}
+				</div>
+			</nav>
+		</div>
+		<div class="hx-rainbow" aria-hidden="true"></div>
+	</header>
+
+	<main id="main">
+		{% block content %}{% endblock %}
+	</main>
+
+	<footer class="hx-footer">
+		<div class="hx-container hx-footer-grid">
+			<div>
+				<img src="/assets/hat/images/hatix-logo-horizontal-dark.png" alt="Hatix" height="32">
+				<p class="hx-muted">{{ t.footer.tagline }}</p>
+			</div>
+			<div>
+				<h2 class="hx-footer-title">{{ t.footer.pages }}</h2>
+				<ul>
+					{% for label, path in nav %}<li><a href="{{ path }}">{{ label }}</a></li>{% endfor %}
+					<li><a href="/join">{{ t.nav.join }}</a></li>
+					<li><a href="/login">{{ t.nav.login }}</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2 class="hx-footer-title">{{ t.footer.legal }}</h2>
+				<ul>{% for label, path in legal %}<li><a href="{{ path }}">{{ label }}</a></li>{% endfor %}</ul>
+			</div>
+			<div>
+				<h2 class="hx-footer-title">{{ t.footer.contact }}</h2>
+				<ul>
+					{% if contact.email %}<li><a href="mailto:{{ contact.email | e }}">{{ contact.email | e }}</a></li>{% endif %}
+					{% if contact.phone %}<li><a href="tel:{{ contact.phone | replace(' ', '') | e }}">{{ contact.phone | e }}</a></li>{% endif %}
+					<li><a href="/contact">{{ t.contact.form_heading }}</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="hx-container hx-footer-bottom">
+			<span>© {{ year }} {{ entity | e }}. {{ t.footer.rights }}</span>
+		</div>
+	</footer>
+
+	<div class="hx-lang" role="group" aria-label="Language / Gjuha">
+		<button type="button" data-lang="en" {% if lang == "en" %}class="active" aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>EN</button>
+		<button type="button" data-lang="sq" {% if lang == "sq" %}class="active" aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>AL</button>
+	</div>
+
+	<script>
+		window.hatix = { lang: {{ lang | tojson }}, csrf: {{ frappe.session.csrf_token | tojson }}, forms: {{ t.forms | tojson }} };
+	</script>
+	<script src="/assets/hat/js/hatix-web.js?v={{ build_version or '' }}" defer></script>
+</body>
+</html>

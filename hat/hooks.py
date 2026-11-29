@@ -72,7 +72,8 @@ app_include_js = "hat.bundle.js"
 # ----------
 
 # application home page (will override Website Settings)
-# home_page = "login"
+# Guests get the Hatix website (hat/www/index.html); logged-in users still land on their workspace.
+home_page = "index"
 
 # website user home page (by Role)
 # role_home_page = {
@@ -131,6 +132,7 @@ scheduler_events = {
 	"hourly": [
 		"hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.close_expired_requests"
 	],
+	"daily": ["hat.website.delete_old_messages"],
 }
 
 override_doctype_dashboards = {

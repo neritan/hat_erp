@@ -14,6 +14,10 @@ class HATSettings(Document):
 		from frappe.types import DF
 
 		default_commission_rate: DF.Percent
+		legal_entity: DF.Data | None
+		website_address: DF.SmallText | None
+		website_email: DF.Data | None
+		website_phone: DF.Data | None
 	# end: auto-generated types
 
 	_DOCTYPE_NAME = "HAT Settings"

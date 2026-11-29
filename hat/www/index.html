@@ -1,0 +1,106 @@
+{% extends "templates/hatix_web/base.html" %}
+{% from "templates/hatix_web/macros.html" import section_head, cards, cta %}
+
+{% block content %}
+<section class="hx-hero">
+	<div class="hx-blob hx-blob-blue" style="width:200px;height:200px;top:24px;right:4%" aria-hidden="true"></div>
+	<div class="hx-blob hx-blob-purple" style="width:120px;height:120px;bottom:40px;left:2%" aria-hidden="true"></div>
+	<div class="hx-container hx-hero-grid">
+		<div>
+			<span class="hx-kicker">{{ p.kicker }}</span>
+			<h1>{{ p.heading }}</h1>
+			<p class="hx-hero-intro">{{ p.intro }}</p>
+			<div class="hx-hero-actions">
+				<a class="hx-btn hx-btn-primary hx-btn-lg" href="/join?as=hotel">{{ icon("hotel", 18) }} {{ p.cta_hotel }}</a>
+				<a class="hx-btn hx-btn-outline hx-btn-lg" href="/join?as=distributor">{{ icon("truck", 18) }} {{ p.cta_distributor }}</a>
+			</div>
+		</div>
+
+		{# An illustration of the marketplace: one product, several distributors' offers. #}
+		<div class="hx-visual" aria-hidden="true">
+			<div class="hx-ring"></div>
+			<div class="hx-mock">
+				<div class="hx-mock-head">
+					<span class="hx-tile hx-tile-gradient">{{ icon("package", 20) }}</span>
+					<div>
+						<div class="hx-mock-title">{{ "Olive oil, extra virgin" if lang == "en" else "Vaj ulliri ekstra i virgjër" }}</div>
+						<div class="hx-mock-sub">{{ "3 offers · 5 L" if lang == "en" else "3 oferta · 5 L" }}</div>
+					</div>
+				</div>
+				{% for width, best in [(62, True), (74, False), (86, False)] %}
+				<div class="hx-mock-row">
+					<span class="hx-tile" style="width:32px;height:32px;border-radius:8px;background:{{ ['#0f172a','#334155','#64748b'][loop.index0] }}">{{ icon("store", 16) }}</span>
+					<div style="flex:1">
+						<div class="hx-mock-bar" style="width:{{ 100 - loop.index0 * 18 }}%"></div>
+						<div class="hx-mock-bar" style="width:{{ 60 - loop.index0 * 10 }}%;margin-top:6px;opacity:.6"></div>
+					</div>
+					{% if best %}<span class="hx-mock-best">{{ "Best price" if lang == "en" else "Çmimi më i mirë" }}</span>
+					{% else %}<span class="hx-mock-bar" style="width:{{ width - 20 }}px"></span>{% endif %}
+				</div>
+				{% endfor %}
+				<div class="hx-mock-chips">
+					<span class="hx-chip">HACCP</span>
+					<span class="hx-chip">{{ "Origin: Albania" if lang == "en" else "Origjina: Shqipëri" }}</span>
+					<span class="hx-chip">{{ "Data sheet" if lang == "en" else "Fletë teknike" }}</span>
+				</div>
+				<div class="hx-mock-cart">
+					<span class="hx-btn hx-btn-dark" style="padding:8px 16px">{{ icon("shopping-cart", 16) }} {{ "Add to cart" if lang == "en" else "Shto në shportë" }}</span>
+				</div>
+			</div>
+			<div class="hx-float hx-float-1">{{ icon("badge-check", 18) }} {{ t.home.trust[0].title }}</div>
+			<div class="hx-float hx-float-2">{{ icon("messages-square", 18) }} {{ t.hotels.features[3].title }}</div>
+		</div>
+	</div>
+</section>
+
+<section class="hx-section hx-section-white">
+	<div class="hx-container">
+		{{ section_head(p.problem_heading, p.problem_intro) }}
+		{{ cards(p.problems, icon) }}
+	</div>
+</section>
+
+<section class="hx-section">
+	<div class="hx-container">
+		{{ section_head(p.steps_heading) }}
+		<div class="hx-grid hx-grid-3 hx-steps">
+			{% for step in p.steps %}
+			<article class="hx-card hx-step hx-reveal" style="transition-delay: {{ loop.index0 * 80 }}ms">
+				<h3>{{ step.title }}</h3>
+				<p>{{ step.text }}</p>
+			</article>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+<section class="hx-section" style="padding-top:0">
+	<div class="hx-container hx-grid hx-grid-2">
+		<div class="hx-audience hx-reveal">
+			<span class="hx-tile">{{ icon("hotel", 22) }}</span>
+			<h3>{{ p.for_hotels }}</h3>
+			<ul class="hx-checks">
+				{% for point in p.hotels_points %}<li>{{ icon("circle-check", 18) }}<span>{{ point }}</span></li>{% endfor %}
+			</ul>
+			<a class="hx-btn hx-btn-outline" href="/hotels">{{ p.more }} {{ icon("arrow-right", 16) }}</a>
+		</div>
+		<div class="hx-audience hx-audience-dark hx-reveal" style="transition-delay:80ms">
+			<span class="hx-tile hx-tile-gradient">{{ icon("truck", 22) }}</span>
+			<h3>{{ p.for_distributors }}</h3>
+			<ul class="hx-checks">
+				{% for point in p.distributors_points %}<li>{{ icon("circle-check", 18) }}<span>{{ point }}</span></li>{% endfor %}
+			</ul>
+			<a class="hx-btn hx-btn-outline" href="/distributors">{{ p.more }} {{ icon("arrow-right", 16) }}</a>
+		</div>
+	</div>
+</section>
+
+<section class="hx-section hx-section-white">
+	<div class="hx-container">
+		{{ section_head(p.trust_heading) }}
+		{{ cards(p.trust, icon, gradient=True) }}
+	</div>
+</section>
+
+{{ cta(t, icon) }}
+{% endblock %}

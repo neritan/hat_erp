@@ -1,0 +1,79 @@
+{# Pieces shared by the Hatix website pages. Callers pass `icon` (from page_context). #}
+
+{% macro page_hero(p, icon, actions=None) -%}
+<section class="hx-page-hero">
+	<div class="hx-blob hx-blob-blue" style="width:180px;height:180px;top:40px;right:8%" aria-hidden="true"></div>
+	<div class="hx-blob hx-blob-purple" style="width:120px;height:120px;bottom:10px;left:6%" aria-hidden="true"></div>
+	<div class="hx-container">
+		{% if p.kicker %}<span class="hx-kicker">{{ p.kicker }}</span>{% endif %}
+		<h1>{{ p.heading }}</h1>
+		{% if p.intro %}<p>{{ p.intro }}</p>{% endif %}
+		{% if actions %}<div class="hx-hero-actions">{{ actions }}</div>{% endif %}
+	</div>
+</section>
+{%- endmacro %}
+
+{% macro section_head(title, intro=None) -%}
+<div class="hx-section-head hx-reveal">
+	<h2>{{ title }}</h2>
+	{% if intro %}<p>{{ intro }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro cards(items, icon, gradient=False) -%}
+<div class="hx-grid hx-grid-3">
+	{% for item in items %}
+	<article class="hx-card hx-reveal" style="transition-delay: {{ (loop.index0 % 3) * 80 }}ms">
+		<div class="hx-card-head">
+			<span class="hx-tile{% if gradient %} hx-tile-gradient{% endif %}">{{ icon(item.icon, 20) }}</span>
+			<h3>{{ item.title }}</h3>
+		</div>
+		<p>{{ item.text }}</p>
+	</article>
+	{% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro faq(items) -%}
+<div class="hx-faq">
+	{% for item in items %}
+	<details class="hx-reveal">
+		<summary>{{ item.q }}</summary>
+		<p>{{ item.a }}</p>
+	</details>
+	{% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro cta(t, icon) -%}
+<section class="hx-section" style="padding-bottom:0">
+	<div class="hx-container">
+		<div class="hx-cta hx-reveal">
+			<h2>{{ t.home.cta_heading }}</h2>
+			<p>{{ t.home.cta_text }}</p>
+			<div class="hx-hero-actions">
+				<a class="hx-btn hx-btn-primary hx-btn-lg" href="/join?as=hotel">{{ icon("hotel", 18) }} {{ t.home.cta_hotel }}</a>
+				<a class="hx-btn hx-btn-outline hx-btn-lg" href="/join?as=distributor">{{ icon("truck", 18) }} {{ t.home.cta_distributor }}</a>
+			</div>
+		</div>
+	</div>
+</section>
+{%- endmacro %}
+
+{% macro legal_page(p, entity, icon) -%}
+<section class="hx-page-hero">
+	<div class="hx-container">
+		<h1>{{ p.title }}</h1>
+		<p>{{ p.updated }}</p>
+	</div>
+</section>
+<section class="hx-container">
+	<div class="hx-prose">
+		{% if p.draft %}<div class="hx-draft">{{ icon("triangle-alert", 18) }} {{ p.draft }}</div>{% endif %}
+		{% for section in p.sections %}
+		<h2>{{ section.title }}</h2>
+		{% for text in section.text %}<p>{{ text | replace("{entity}", entity | e) }}</p>{% endfor %}
+		{% endfor %}
+	</div>
+</section>
+{%- endmacro %}
