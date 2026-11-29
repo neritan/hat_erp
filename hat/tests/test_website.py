@@ -234,13 +234,24 @@ class TestWebsite(IntegrationTestCase):
 		with self.assertRaises(frappe.PermissionError):
 			frappe.get_list("HAT Join Request")
 
-	def test_logged_in_users_land_in_the_desk(self):
+	def test_home_page(self):
 		from frappe.website.serve import get_response
+		from frappe.website.utils import get_home_page
 
+		# "/" is the website for logged-in users too ...
 		response = get_response("/")
-		self.assertEqual(
-			(response.status_code, response.headers["Location"].rsplit("/", 1)[-1]), (302, "desk")
-		)
+		self.assertEqual(response.status_code, 200)
+		self.assertIn("/desk/hatix", response.get_data(as_text=True))
+		# ... but logging in still lands in the desk, and only guests get the website as home.
+		frappe.local.flags.home_page = None
+		self.assertNotEqual(get_home_page(), "index")
+		frappe.set_user("Guest")
+		frappe.local.flags.home_page = None
+		self.assertEqual(get_home_page(), "index")
+		self.assertEqual(get_response("/").status_code, 200)
+		# Other pages resolve as before.
+		self.assertEqual(get_response("hotels").status_code, 200)
+		self.assertEqual(get_response("no-such-page-here").status_code, 404)
 
 	def test_old_messages_are_deleted(self):
 		self.join()

@@ -35,7 +35,7 @@ Every page has the navigation (logo, Hotels, Distributors, About, Contact, *Log 
 
 **Language:** Albanian unless the visitor chose English. The toggle saves the choice in the `preferred_language` cookie and reloads; `?_lang=en` or `?_lang=sq` also works (for links). The pages are never cached server-side, since the same URL serves both languages. All website text lives in `hat/website/content.py`, one block per language.
 
-**Home page:** guests opening `/` get the website. Logged-in users opening `/` go to `/desk` (a temporary redirect, so it isn't remembered after logout), which opens their workspace as before.
+**Home page:** `/` always shows the website, for guests and logged-in users alike (they see *Open Hatix*). Logging in, setting a password, or opening `/login` while logged in still lands in the desk.
 
 ## Join requests
 
@@ -89,7 +89,7 @@ The website sets no analytics or tracking cookies and loads nothing from other s
 3. Sending the join form creates a HAT Join Request and notifies HAT staff; the visitor sees the thank-you message.
 4. Approving a hotel request creates the Customer and a Hotel user linked to it; the person gets the welcome email and, after setting a password, lands in Hatix as that hotel. The same for a distributor (not verified).
 5. Sending the contact form creates a HAT Contact Message and notifies HAT staff.
-6. A logged-in user sees *Open Hatix*; logging in still lands on the workspace.
+6. A logged-in user opening `/` sees the website with *Open Hatix*; logging in still lands in the desk.
 7. No public page shows prices, listings or distributor names.
 
 ## Open questions for HAT
