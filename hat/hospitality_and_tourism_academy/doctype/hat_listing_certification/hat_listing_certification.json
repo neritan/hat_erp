@@ -1,0 +1,69 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality and Tourism Academy",
+ "name": "HAT Listing Certification",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "fields": [
+  {
+   "fieldname": "certification",
+   "fieldtype": "Link",
+   "label": "Certification",
+   "options": "HAT Certification",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "certificate_number",
+   "fieldtype": "Data",
+   "label": "Certificate Number",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "valid_until",
+   "fieldtype": "Date",
+   "label": "Valid Until",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Leave empty if the certificate doesn't expire. Expired certificates are not shown to hotels."
+  },
+  {
+   "fieldname": "document",
+   "fieldtype": "Attach",
+   "label": "Document",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "The certificate (PDF or picture). Hotels who can see the listing can open it."
+  },
+  {
+   "fieldname": "verified",
+   "fieldtype": "Check",
+   "label": "Verified by Hatix",
+   "permlevel": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Ticked by Hatix after checking the document. Cleared when the number, date or document changes."
+  }
+ ],
+ "field_order": [
+  "certification",
+  "certificate_number",
+  "valid_until",
+  "document",
+  "verified"
+ ]
+}

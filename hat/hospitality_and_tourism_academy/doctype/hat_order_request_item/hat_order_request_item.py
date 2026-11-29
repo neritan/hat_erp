@@ -18,6 +18,8 @@ class HATOrderRequestItem(Document):
 		description: DF.SmallText
 		item: DF.Link | None
 		item_group: DF.Link
+		listing: DF.Link | None
+		listing_discount: DF.Percent
 		parent: DF.Data
 		parentfield: DF.Data
 		parenttype: DF.Data
