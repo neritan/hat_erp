@@ -1,0 +1,288 @@
+{
+ "actions": [],
+ "creation": "2026-11-29 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality and Tourism Academy",
+ "name": "HAT Join Request",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "join_as",
+   "fieldtype": "Select",
+   "label": "Join As",
+   "options": "Hotel\nDistributor",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "business_name",
+   "fieldtype": "Data",
+   "label": "Business Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nipt",
+   "fieldtype": "Data",
+   "label": "NIPT",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Albanian tax number (NUIS) as typed on the website. Check it is active before approving. On approval it becomes the Tax ID of the hotel or distributor."
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "default": "Albania"
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "New\nApproved\nRejected",
+   "default": "New",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Select",
+   "label": "Language",
+   "options": "sq\nen",
+   "default": "sq",
+   "description": "Website language the request was sent in."
+  },
+  {
+   "fieldname": "accepted_terms_on",
+   "fieldtype": "Datetime",
+   "label": "Accepted Terms On",
+   "read_only": 1,
+   "description": "When the visitor accepted the terms and the privacy policy."
+  },
+  {
+   "fieldname": "contact_section",
+   "fieldtype": "Section Break",
+   "label": "Contact"
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name"
+  },
+  {
+   "fieldname": "job_title",
+   "fieldtype": "Data",
+   "label": "Role in the Business"
+  },
+  {
+   "fieldname": "column_break_contact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "hotel_section",
+   "fieldtype": "Section Break",
+   "label": "Hotel",
+   "depends_on": "eval:doc.join_as==\"Hotel\""
+  },
+  {
+   "fieldname": "star_rating",
+   "fieldtype": "Select",
+   "label": "Stars",
+   "options": "\n1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "hotel_type",
+   "fieldtype": "Select",
+   "label": "Property Type",
+   "options": "\nHotel\nResort\nBoutique Hotel\nApartments\nRestaurant\nBar"
+  },
+  {
+   "fieldname": "column_break_hotel",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "number_of_rooms",
+   "fieldtype": "Int",
+   "label": "Number of Rooms"
+  },
+  {
+   "fieldname": "distributor_section",
+   "fieldtype": "Section Break",
+   "label": "Distributor",
+   "depends_on": "eval:doc.join_as==\"Distributor\""
+  },
+  {
+   "fieldname": "supplies",
+   "fieldtype": "Small Text",
+   "label": "What They Supply"
+  },
+  {
+   "fieldname": "column_break_distributor",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivery_regions",
+   "fieldtype": "Small Text",
+   "label": "Regions They Deliver To"
+  },
+  {
+   "fieldname": "message_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Text",
+   "label": "Message"
+  },
+  {
+   "fieldname": "outcome_section",
+   "fieldtype": "Section Break",
+   "label": "Outcome",
+   "depends_on": "eval:doc.status!=\"New\""
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Hotel",
+   "options": "Customer",
+   "read_only": 1,
+   "depends_on": "eval:doc.join_as==\"Hotel\""
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Distributor",
+   "options": "Supplier",
+   "read_only": 1,
+   "depends_on": "eval:doc.join_as==\"Distributor\""
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_outcome",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason",
+   "read_only": 1,
+   "depends_on": "eval:doc.status==\"Rejected\""
+  }
+ ],
+ "field_order": [
+  "join_as",
+  "business_name",
+  "nipt",
+  "city",
+  "country",
+  "column_break_status",
+  "status",
+  "language",
+  "accepted_terms_on",
+  "contact_section",
+  "first_name",
+  "last_name",
+  "job_title",
+  "column_break_contact",
+  "email",
+  "phone",
+  "hotel_section",
+  "star_rating",
+  "hotel_type",
+  "column_break_hotel",
+  "number_of_rooms",
+  "distributor_section",
+  "supplies",
+  "column_break_distributor",
+  "delivery_regions",
+  "message_section",
+  "message",
+  "outcome_section",
+  "customer",
+  "supplier",
+  "user",
+  "column_break_outcome",
+  "rejection_reason"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "HAT Staff",
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "autoname": "JOIN-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "business_name",
+ "search_fields": "nipt,email,city",
+ "show_title_field_in_link": 1
+}

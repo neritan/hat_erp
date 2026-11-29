@@ -1,0 +1,130 @@
+{% extends "templates/hatix_web/base.html" %}
+{% from "templates/hatix_web/macros.html" import page_hero %}
+
+{% block content %}
+{{ page_hero(p, icon) }}
+
+<section class="hx-container hx-layout-form">
+	<div class="hx-form-card">
+		<form data-method="hat.website.join" data-done="#join-done" data-join novalidate>
+			<div class="hx-form">
+				<div class="hx-field hx-field-full">
+					<span class="hx-label" id="j-as">{{ p.as }}</span>
+					<div class="hx-segment" role="radiogroup" aria-labelledby="j-as">
+						<input type="radio" id="j-hotel" name="join_as" value="Hotel" {% if join_as == "hotel" %}checked{% endif %}>
+						<label for="j-hotel">{{ icon("hotel", 18) }} {{ p.hotel }}</label>
+						<input type="radio" id="j-distributor" name="join_as" value="Distributor" {% if join_as == "distributor" %}checked{% endif %}>
+						<label for="j-distributor">{{ icon("truck", 18) }} {{ p.distributor }}</label>
+					</div>
+				</div>
+
+				<div class="hx-field">
+					<label for="j-business"><span data-business-label data-hotel="{{ p.business_hotel }}" data-distributor="{{ p.business_distributor }}">{{ p.business_hotel if join_as == "hotel" else p.business_distributor }}</span> <span class="hx-req">*</span></label>
+					<input id="j-business" name="business_name" autocomplete="organization" required maxlength="140">
+				</div>
+				<div class="hx-field">
+					<label for="j-nipt">{{ p.nipt }} <span class="hx-req">*</span></label>
+					<input id="j-nipt" name="nipt" required maxlength="14" autocapitalize="characters" spellcheck="false"
+						pattern="\s*[A-Za-z]\s*([0-9]\s*){8}[A-Za-z]\s*" title="{{ p.nipt_hint }}" aria-describedby="j-nipt-hint">
+					<span class="hx-hint" id="j-nipt-hint">{{ p.nipt_hint }}</span>
+				</div>
+				<div class="hx-field hx-field-full">
+					<label for="j-city">{{ p.city }}</label>
+					<input id="j-city" name="city" autocomplete="address-level2" maxlength="140">
+				</div>
+
+				<div data-for="Hotel" {% if join_as != "hotel" %}hidden{% endif %}>
+					<div class="hx-field">
+						<label for="j-type">{{ p.hotel_type }}</label>
+						<select id="j-type" name="hotel_type">
+							<option value=""></option>
+							{% for value, label in p.hotel_types.items() %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+						</select>
+					</div>
+					<div class="hx-field" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+						<div class="hx-field">
+							<label for="j-stars">{{ p.stars }}</label>
+							<select id="j-stars" name="star_rating">
+								<option value=""></option>
+								{% for n in range(1, 6) %}<option value="{{ n }}">{{ "★" * n }}</option>{% endfor %}
+							</select>
+						</div>
+						<div class="hx-field">
+							<label for="j-rooms">{{ p.rooms }}</label>
+							<input id="j-rooms" name="number_of_rooms" type="number" min="0" max="5000" inputmode="numeric">
+						</div>
+					</div>
+				</div>
+
+				<div data-for="Distributor" {% if join_as != "distributor" %}hidden{% endif %}>
+					<div class="hx-field">
+						<label for="j-supplies">{{ p.supplies }}</label>
+						<textarea id="j-supplies" name="supplies" rows="3" style="min-height:84px" placeholder="{{ p.supplies_hint }}" maxlength="2000"></textarea>
+					</div>
+					<div class="hx-field">
+						<label for="j-regions">{{ p.regions }}</label>
+						<textarea id="j-regions" name="delivery_regions" rows="3" style="min-height:84px" placeholder="{{ p.regions_hint }}" maxlength="2000"></textarea>
+					</div>
+				</div>
+
+				<div class="hx-field">
+					<label for="j-first">{{ p.first_name }} <span class="hx-req">*</span></label>
+					<input id="j-first" name="first_name" autocomplete="given-name" required maxlength="140">
+				</div>
+				<div class="hx-field">
+					<label for="j-last">{{ p.last_name }}</label>
+					<input id="j-last" name="last_name" autocomplete="family-name" maxlength="140">
+				</div>
+				<div class="hx-field">
+					<label for="j-email">{{ p.email }} <span class="hx-req">*</span></label>
+					<input id="j-email" name="email" type="email" autocomplete="email" required maxlength="140">
+				</div>
+				<div class="hx-field">
+					<label for="j-phone">{{ p.phone }}</label>
+					<input id="j-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+				</div>
+				<div class="hx-field hx-field-full">
+					<label for="j-role">{{ p.job_title }}</label>
+					<input id="j-role" name="job_title" autocomplete="organization-title" maxlength="140">
+				</div>
+				<div class="hx-field hx-field-full">
+					<label for="j-message">{{ p.message }}</label>
+					<textarea id="j-message" name="message" rows="3" style="min-height:96px" maxlength="5000"></textarea>
+				</div>
+
+				<div class="hx-honeypot" aria-hidden="true">
+					<label for="j-website">Website</label>
+					<input id="j-website" name="website" tabindex="-1" autocomplete="off">
+				</div>
+
+				<label class="hx-check hx-field-full">
+					<input type="checkbox" name="accept_terms" value="1" required>
+					<span>{{ p.accept }}</span>
+				</label>
+
+				<div class="hx-form-error" data-error role="alert" hidden></div>
+				<div class="hx-form-actions">
+					<span class="hx-muted" style="font-size:14px">{{ p.have_account }} <a href="/login">{{ t.nav.login }}</a></span>
+					<button class="hx-btn hx-btn-primary hx-btn-lg" type="submit">{{ p.send }} {{ icon("arrow-right", 16) }}</button>
+				</div>
+			</div>
+		</form>
+		<div class="hx-done" id="join-done" hidden>
+			<span class="hx-tile hx-tile-gradient">{{ icon("check", 26) }}</span>
+			<h2 tabindex="-1">{{ p.thanks_heading }}</h2>
+			<p>{{ p.thanks }}</p>
+		</div>
+	</div>
+
+	<aside class="hx-side">
+		<div class="hx-card">
+			<h3>{{ p.next_heading }}</h3>
+			<ol class="hx-next">{% for step in p.next %}<li>{{ step }}</li>{% endfor %}</ol>
+		</div>
+		<div class="hx-card">
+			<div class="hx-card-head"><span class="hx-tile">{{ icon("badge-check", 20) }}</span><h3>{{ t.home.trust[0].title }}</h3></div>
+			<p>{{ t.home.trust[0].text }}</p>
+		</div>
+	</aside>
+</section>
+{% endblock %}

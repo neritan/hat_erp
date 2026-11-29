@@ -1,0 +1,71 @@
+{% extends "templates/hatix_web/base.html" %}
+{% from "templates/hatix_web/macros.html" import page_hero %}
+
+{% block content %}
+{{ page_hero(p, icon) }}
+
+<section class="hx-container hx-layout-form">
+	<div class="hx-form-card">
+		<form data-method="hat.website.contact" data-done="#contact-done" novalidate>
+			<h2 style="display:flex;align-items:center;gap:10px;font-size:22px;font-weight:600;margin-bottom:24px">{{ icon("mail", 22) }} {{ p.form_heading }}</h2>
+			<div class="hx-form">
+				<div class="hx-field">
+					<label for="c-name">{{ p.name }} <span class="hx-req">*</span></label>
+					<input id="c-name" name="full_name" autocomplete="name" required maxlength="140">
+				</div>
+				<div class="hx-field">
+					<label for="c-email">{{ p.email }} <span class="hx-req">*</span></label>
+					<input id="c-email" name="email" type="email" autocomplete="email" required maxlength="140">
+				</div>
+				<div class="hx-field hx-field-full">
+					<label for="c-subject">{{ p.subject }}</label>
+					<input id="c-subject" name="subject" maxlength="140">
+				</div>
+				<div class="hx-field hx-field-full">
+					<label for="c-message">{{ p.message }} <span class="hx-req">*</span></label>
+					<textarea id="c-message" name="message" required maxlength="5000"></textarea>
+				</div>
+				<div class="hx-honeypot" aria-hidden="true">
+					<label for="c-website">Website</label>
+					<input id="c-website" name="website" tabindex="-1" autocomplete="off">
+				</div>
+				<div class="hx-form-error" data-error role="alert" hidden></div>
+				<div class="hx-form-actions">
+					<span></span>
+					<button class="hx-btn hx-btn-primary hx-btn-lg" type="submit">{{ icon("send", 16) }} {{ p.send }}</button>
+				</div>
+			</div>
+		</form>
+		<div class="hx-done" id="contact-done" hidden>
+			<span class="hx-tile hx-tile-gradient">{{ icon("check", 26) }}</span>
+			<h2 tabindex="-1">{{ p.sent_heading }}</h2>
+			<p>{{ p.sent }}</p>
+		</div>
+	</div>
+
+	<aside class="hx-side">
+		{% if contact.email or contact.phone or contact.address %}
+		<div class="hx-card">
+			<h3 style="margin-bottom:20px">{{ p.details_heading }}</h3>
+			{% if contact.email %}
+			<div class="hx-contact-line"><span class="hx-tile">{{ icon("mail", 18) }}</span>
+				<div><small>{{ p.email_label }}</small><a href="mailto:{{ contact.email | e }}">{{ contact.email | e }}</a></div></div>
+			{% endif %}
+			{% if contact.phone %}
+			<div class="hx-contact-line"><span class="hx-tile">{{ icon("phone", 18) }}</span>
+				<div><small>{{ p.phone_label }}</small><a href="tel:{{ contact.phone | replace(' ', '') | e }}">{{ contact.phone | e }}</a></div></div>
+			{% endif %}
+			{% if contact.address %}
+			<div class="hx-contact-line"><span class="hx-tile">{{ icon("map-pin", 18) }}</span>
+				<div><small>{{ p.address_label }}</small><span>{{ contact.address | e }}</span></div></div>
+			{% endif %}
+		</div>
+		{% endif %}
+		<div class="hx-card">
+			<div class="hx-card-head"><span class="hx-tile hx-tile-gradient">{{ icon("user-plus", 20) }}</span><h3>{{ p.join_heading }}</h3></div>
+			<p>{{ p.join_text }}</p>
+			<a class="hx-btn hx-btn-outline" style="margin-top:20px" href="/join">{{ t.nav.join }} {{ icon("arrow-right", 16) }}</a>
+		</div>
+	</aside>
+</section>
+{% endblock %}
