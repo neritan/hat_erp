@@ -693,6 +693,7 @@ FACT_FIELDS = [
 OFFER_FIELDS = [
 	"name",
 	"item",
+	"item_name",
 	"title",
 	"brand",
 	"image",
@@ -772,17 +773,11 @@ def get_marketplace(
 	# Every published listing of these items, so the card knows its competitors and the best price
 	offers = get_offers(list(items), [["published", "=", 1]], hotel)
 	by_name = {o.name: o for item_offers in offers.values() for o in item_offers}
-	item_names = dict(
-		frappe.get_all(
-			"Item", filters={"name": ("in", list(items))}, fields=["name", "item_name"], as_list=True
-		)
-	)
 	listings = []
 	for name in names:
 		offer = by_name.get(name)
 		if not offer:
 			continue
-		offer.item_name = item_names.get(offer.item)
 		offer.other_offers = len(offers[offer.item]) - 1
 		listings.append(offer)
 	return {"hotel": hotel, "listings": listings, "has_more": has_more}
@@ -858,19 +853,23 @@ RELATED_PRODUCTS = 6
 
 @frappe.whitelist()
 def get_product(item: str, hotel: str | None = None) -> dict:
-	"""The listing page (/desk/hat-product/<listing>): the listing, the other listings of its item
-	to compare, their distributors, and more listings of the same category.
+	"""The hotel's two read-only pages on /desk/hat-product/<code> (docs/specs/hotel-navigation.md).
 
-	`item` is a listing code; an item code (older links) opens that item's best listing. Only
-	published listings the user may see are shown, so the page never reveals one that is not on
-	the marketplace."""
+	- A listing code opens the **listing profile**: the listing, the other listings of its item to
+	  compare, their distributors, and more listings of the same category.
+	- An item code opens the **product profile** (`listing` is None): the item with all its offers.
+	- A listing the user can't see opens its item's product profile with `unavailable` set.
+
+	Only published listings the user may see are shown, so the page never reveals one that is not
+	on the marketplace."""
 	hotel = resolve_hotel(hotel)
 	filters = [["published", "=", 1]]
 	listing = item if frappe.db.exists("HAT Listing", item) else None
 	code = frappe.db.get_value("HAT Listing", listing, "item") if listing else item
 	offers = get_offers([code], filters, hotel).get(code) if code else None
-	main = next((o for o in offers or [] if o.name == listing), None) if listing else (offers or [None])[0]
-	if not main:
+	main = next((o for o in offers or [] if o.name == listing), None) if listing else None
+	unavailable = bool(listing and not main)
+	if not offers:
 		frappe.throw(_("This product is not on the marketplace"), frappe.DoesNotExistError)
 
 	product = frappe.get_all(
@@ -884,10 +883,11 @@ def get_product(item: str, hotel: str | None = None) -> dict:
 	return {
 		"hotel": hotel,
 		"listing": main,
+		"unavailable": unavailable,
 		"product": product,
 		"offers": offers,
 		"distributors": get_distributor_cards([o.distributor for o in offers], hotel),
-		"related": get_related_listings(main, filters, hotel),
+		"related": get_related_listings(main or offers[0], filters, hotel),
 	}
 
 
