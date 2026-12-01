@@ -840,6 +840,13 @@ hat.profile.status_color = (status) =>
 const HOTEL_PROFILES = ["HAT Listing", "Item"];
 hat.profile.redirect_for = (route) => {
 	const [view, doctype, name] = route || [];
+	// Hotels and distributors have no desktop or other workspaces: /desk, the logo and any other
+	// workspace open Hatix (docs/specs/hotel-navigation.md).
+	if (
+		hat.profile.stays_in_hatix() &&
+		(!view || view === "desktop" || (view === "Workspaces" && route.at(-1) !== HATIX_SIDEBAR))
+	)
+		return [HATIX_SIDEBAR.toLowerCase()];
 	const hotel = hat.profile.is_only("Hotel") && !frappe.user.has_role("Distributor");
 	const distributor = hat.profile.is_only("Distributor") && !frappe.user.has_role("Hotel");
 	if (view !== "Form" || !name || name.startsWith("new-")) return null;

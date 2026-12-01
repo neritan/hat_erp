@@ -129,6 +129,11 @@ has_permission = {
 	"HAT Quote Request": "hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.has_permission",
 	"HAT Quote": "hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.has_quote_permission",
 	"Number Card": "hat.hospitality_and_tourism_academy.doctype.hat_partnership.hat_partnership.number_card_permission",
+	# Hotels and distributors only see Hatix, and can't add workspaces (hat/navigation.py)
+	"Workspace": "hat.navigation.desk_layout_permission",
+	"Workspace Sidebar": "hat.navigation.desk_layout_permission",
+	"Desktop Icon": "hat.navigation.desk_layout_permission",
+	"Desktop Layout": "hat.navigation.desk_layout_permission",
 }
 
 scheduler_events = {
