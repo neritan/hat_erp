@@ -80,3 +80,24 @@ def apply_module_profile(doc, method=None):
 	elif doc.module_profile == MODULE_PROFILE:
 		doc.module_profile = None
 		doc.set("block_modules", [])
+
+
+# What a desk user may customise: workspaces, their sidebars, and the desktop's icons and layout.
+# Frappe gives every desk user ("Desk User") the right to create and edit these.
+DESK_LAYOUT_DOCTYPES = ("Workspace", "Workspace Sidebar", "Desktop Icon", "Desktop Layout")
+HATIX_SIDEBAR = "Hatix"
+
+
+def desk_layout_permission(doc, ptype=None, user=None, debug=False):
+	"""has_permission hook: hotels and distributors see only the Hatix workspace and sidebar, and
+	can't add, change or delete workspaces, sidebars or desktop icons. Must return True to allow:
+	Frappe treats any other answer as a refusal."""
+	if not is_marketplace_only(frappe.get_roles(user)):
+		return True
+	if ptype not in ("read", "select"):
+		return False
+	if doc.doctype == "Workspace":
+		return doc.get("module") == HAT_MODULE
+	if doc.doctype == "Workspace Sidebar":
+		return doc.name == HATIX_SIDEBAR
+	return True

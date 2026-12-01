@@ -41,6 +41,12 @@ Distributors and HAT staff keep the forms. Both profile pages and the listing fo
 
 **Workspace:** hotel and distributor users always stay in the Hatix workspace. On Frappe 16 (the dev server) the sidebar would otherwise switch to another workspace when a page isn't linked from Hatix (a product profile, a notification), so HAT keeps the Hatix sidebar for them. Frappe 17 keeps the workspace in the URL (`/desk/hatix/…`).
 
+**Only Hatix** (2026-12-01, branch `hatix_only_navigation`): hotel and distributor users (without HAT Staff or System Manager) see no other app or workspace.
+- `/desk`, the logo and the desktop open the Hatix workspace. On Frappe 16 the desktop used to show ERPNext's icons (Organization, Accounting, Buying, Selling, Stock…), because each of those sidebars links to something they may open, such as Customer or Item.
+- The desk is sent only the Hatix workspace, sidebar and icon. Another workspace's address (`/desk/selling`, `/desk/home`, `/desk/build`) opens Hatix, or *Page not found* once Frappe no longer knows the workspace. A private workspace opens Hatix too.
+- They can't add, change or delete workspaces (public or private), sidebars, desktop icons or the desktop layout, and they can't read any workspace or sidebar but Hatix. Frappe gives every desk user ("Desk User") these rights, so HAT refuses them on the server, not only in the desk. The desk doesn't offer the buttons either.
+- Otherwise this changes navigation only: their roles and HAT's permission rules decide what they may read and write.
+
 ## Acceptance criteria
 
 1. As a hotel, `/desk/hat-listing/<listing>` lands on `/desk/hat-product/<listing>`, and `/desk/item/<item>` lands on `/desk/hat-product/<item>`. The Listings and Items lists open, and a row opens its profile. Back goes to the page before.
@@ -49,3 +55,4 @@ Distributors and HAT staff keep the forms. Both profile pages and the listing fo
 4. The listing profile's breadcrumb opens the product profile and the category on the marketplace.
 5. An unpublished listing's old link shows its product profile with the note.
 6. A distributor or HAT staff user still opens the forms.
+7. As a hotel or a distributor, `/desk` opens the Hatix workspace and no other app, workspace or desktop icon is offered; `/desk/selling` doesn't show Selling. Creating a workspace (from the desk or the API) is refused. HAT staff still get the desktop and every workspace, and can still edit them.
