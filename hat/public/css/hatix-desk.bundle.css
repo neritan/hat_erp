@@ -1,0 +1,113 @@
+/* Hatix desk theme: the look of the Hatix website (hatix-web.css) inside the desk, for every user.
+   Colours come from HAT Settings → Theme as CSS variables (hat/theme.py adds them to the page); the
+   values after the commas are the defaults. Light mode only; dark mode keeps Frappe's colours.
+   It changes the look and never the layout. Spec: docs/specs/desk-theme.md */
+
+@font-face {
+	font-family: "Geist";
+	src: url("/assets/hat/fonts/geist/Geist-Variable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--hx-gradient: linear-gradient(to right, var(--hx-start, #4f46e5), var(--hx-end, #9333ea));
+	--hx-rainbow: linear-gradient(to right, #60a5fa, #a855f7, #f472b6);
+	--font-stack: "Geist", "InterVariable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+		Roboto, sans-serif;
+}
+
+:root:not([data-theme="dark"]),
+[data-theme="light"] {
+	--bg-color: #ffffff;
+	--fg-color: #ffffff;
+	--card-bg: #ffffff;
+	--navbar-bg: #ffffff;
+	--ink-blue-link: var(--hx-accent, #4f46e5);
+	--focus-blue: 0 0 0 2px color-mix(in srgb, var(--hx-accent, #4f46e5) 45%, transparent);
+	--focus-default: 0 0 0 2px color-mix(in srgb, var(--hx-accent, #4f46e5) 30%, transparent);
+	--checkbox-focus-shadow: var(--focus-default);
+	--card-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+
+body {
+	font-family: var(--font-stack);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* The website's thin rainbow line, along the top of the screen. */
+body::before {
+	content: "";
+	display: var(--hx-rainbow-display, block);
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: var(--hx-rainbow);
+	z-index: 1040;
+	pointer-events: none;
+}
+
+/* Primary buttons: the website's gradient. Frappe 16: .btn-primary. Frappe 17 also draws the page's
+   main action as a solid .es-button. */
+:root:not([data-theme="dark"]) .btn-primary,
+:root:not([data-theme="dark"]) .es-button[data-variant="solid"]:not([data-theme]),
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .es-button[data-variant="solid"]:not([data-theme]) {
+	background-color: var(--hx-start, #4f46e5);
+	background-image: var(--hx-gradient);
+	border-color: transparent;
+	color: #fff;
+}
+
+:root:not([data-theme="dark"]) .btn-primary:hover,
+:root:not([data-theme="dark"]) .btn-primary:focus,
+:root:not([data-theme="dark"]) .btn-primary:active,
+:root:not([data-theme="dark"]) .es-button[data-variant="solid"]:not([data-theme]):hover,
+[data-theme="light"] .btn-primary:hover,
+[data-theme="light"] .btn-primary:focus,
+[data-theme="light"] .btn-primary:active,
+[data-theme="light"] .es-button[data-variant="solid"]:not([data-theme]):hover {
+	background-color: var(--hx-start, #4f46e5);
+	background-image: var(--hx-gradient);
+	border-color: transparent;
+	color: #fff;
+	filter: brightness(0.9);
+}
+
+/* Links in text. */
+:root:not([data-theme="dark"]) .ql-editor a,
+:root:not([data-theme="dark"]) .comment-content a,
+[data-theme="light"] .ql-editor a,
+[data-theme="light"] .comment-content a {
+	color: var(--hx-accent, #4f46e5);
+}
+
+/* Cards and workspace widgets: rounder corners, light border, soft shadow on hover. */
+.frappe-card,
+.widget,
+.number-card,
+.report-summary .summary-item {
+	border-radius: 12px;
+}
+
+:root:not([data-theme="dark"]) .widget,
+[data-theme="light"] .widget {
+	border-color: var(--border-color);
+	transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+:root:not([data-theme="dark"]) .widget:hover,
+[data-theme="light"] .widget:hover {
+	border-color: var(--dark-border-color, #cbd5e1);
+	box-shadow: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.06);
+}
+
+/* Headings a little tighter, like the website's. */
+.page-title .title-text,
+.widget-title,
+.ce-header {
+	letter-spacing: -0.01em;
+}

@@ -12,6 +12,7 @@
 | Listing facts, documents, listing marketplace, insights, completeness | [listing-facts-insights.md](listing-facts-insights.md) | built on `review_product_variant` — awaiting HAT review |
 | Hotel navigation: listing profile and product profile | [hotel-navigation.md](hotel-navigation.md) | built on `hotel_listing_navigation` — awaiting HAT review |
 | Website: public pages, join requests, contact | [website.md](website.md) | built on `hatix_website` — awaiting HAT review |
+| Desk theme: the website's look inside the app | [desk-theme.md](desk-theme.md) | building on `hatix_desk_theme` |
 
 ## Decisions log
 | Date | Decision |
@@ -42,3 +43,4 @@
 | 2026-11-29 | Listing insights (views by hotels, carts, orders, units, 30 days) for distributors and Hatix, counts only; listing completeness score, used for marketplace order |
 | 2026-11-29 | Hotels see only read-only profiles: the listing profile and the product profile (product = item, all its offers with variant chips); listing and item forms redirect hotels to them (the lists stay; a row opens the profile) |
 | 2026-11-29 | Website inside the HAT app: marketing pages + join requests approved by HAT staff; Albanian first with an English switch; style of neritan.tech; no prices or listings in public |
+| 2026-12-01 | Desk theme from the website for every user (light mode): Geist, slate greys, gradient primary buttons; dark mode stays Frappe's |

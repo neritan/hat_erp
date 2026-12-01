@@ -1,0 +1,106 @@
+/* Hatix look for Frappe's own web pages: login, set password and messages (the .page-card pages).
+   Colours come from HAT Settings → Theme as CSS variables (hat/theme.py); the values after the commas
+   are the defaults. The public website (hat/www) is its own document and doesn't load this.
+   Works with Frappe 16 (.btn-login) and Frappe 17 (.es-button). Spec: docs/specs/desk-theme.md */
+
+@font-face {
+	font-family: "Geist";
+	src: url("/assets/hat/fonts/geist/Geist-Variable.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+body[data-path] {
+	--hx-ink: #0f172a;
+	--hx-muted: #64748b;
+	--hx-line: #e2e8f0;
+	--hx-gradient: linear-gradient(to right, var(--hx-start, #4f46e5), var(--hx-end, #9333ea));
+	font-family: "Geist", "InterVariable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+		Roboto, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+body[data-path]:has(.page-card) {
+	background: #f8fafc;
+}
+
+/* The website's rainbow line along the top. */
+body[data-path]:has(.page-card)::before {
+	content: "";
+	display: var(--hx-rainbow-display, block);
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(to right, #60a5fa, #a855f7, #f472b6);
+	z-index: 10;
+}
+
+body[data-path] .page-card {
+	background: #fff;
+	border: 1px solid var(--hx-line);
+	border-radius: 16px;
+	box-shadow: 0 20px 40px -12px rgb(15 23 42 / 0.12);
+	padding: 32px;
+}
+
+body[data-path] .page-card-head h4,
+body[data-path] .page-card-head .page-card-title,
+body[data-path] .page-card-head h1,
+body[data-path] .page-card-head h2 {
+	color: var(--hx-ink);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+body[data-path] .page-card .form-control {
+	border-radius: 10px;
+	border: 1px solid var(--hx-line);
+	background: #f8fafc;
+	color: var(--hx-ink);
+}
+
+body[data-path] .page-card .form-control:focus {
+	background: #fff;
+	border-color: color-mix(in srgb, var(--hx-accent, #4f46e5) 45%, #fff);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--hx-accent, #4f46e5) 15%, transparent);
+}
+
+body[data-path] .page-card a {
+	color: var(--hx-accent, #4f46e5);
+}
+
+/* The main button: the website's gradient pill. Frappe 16: .btn-login. Frappe 17: solid .es-button. */
+body[data-path] .page-card .btn-login:not(.btn-login-option),
+body[data-path] .page-card .btn-primary,
+body[data-path] .page-card .es-button[data-variant="solid"]:not(.btn-login-option) {
+	background: var(--hx-ink) var(--hx-gradient);
+	border: 0;
+	border-radius: 999px;
+	color: #fff;
+	font-weight: 600;
+	min-height: 40px;
+	box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--hx-start, #4f46e5) 20%, transparent);
+}
+
+body[data-path] .page-card .btn-login:not(.btn-login-option):hover,
+body[data-path] .page-card .btn-primary:hover,
+body[data-path] .page-card .es-button[data-variant="solid"]:not(.btn-login-option):hover {
+	color: #fff;
+	filter: brightness(0.9);
+}
+
+/* Other sign-in options: the website's outline pill. */
+body[data-path] .page-card .btn-login-option {
+	background: #fff;
+	border: 1px solid #cbd5e1;
+	border-radius: 999px;
+	color: var(--hx-ink);
+	min-height: 40px;
+}
+
+body[data-path] .page-card .btn-login-option:hover {
+	background: #f1f5f9;
+}

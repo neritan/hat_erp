@@ -1,3 +1,23 @@
+// HAT Settings → Theme (hat/theme.py): the Hatix theme's colours, or no Hatix theme at all.
+frappe.provide("hat.theme");
+hat.theme.apply = (theme) => {
+	if (!theme) return;
+	document.getElementById("hat-theme")?.remove();
+	if (!theme.enabled) {
+		document
+			.querySelectorAll(
+				`link[rel="stylesheet"][href*="${theme.stylesheet.replace(".css", "")}"]`
+			)
+			.forEach((link) => link.remove());
+		return;
+	}
+	const style = document.createElement("style");
+	style.id = "hat-theme";
+	style.textContent = theme.css;
+	document.head.appendChild(style);
+};
+hat.theme.apply(frappe.boot?.hat_theme);
+
 frappe.provide("hat.marketplace");
 
 const LISTING_API = "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing";

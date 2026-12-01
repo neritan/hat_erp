@@ -1,11 +1,13 @@
 import frappe
 
 from hat.navigation import DESK_LAYOUT_DOCTYPES, HAT_MODULE, HATIX_SIDEBAR, is_marketplace_only
+from hat.theme import boot as boot_theme
 
 
 def boot_session(bootinfo):
 	keep_marketplace_users_in_hatix(bootinfo)
 	fix_erpnext_app_route(bootinfo)
+	boot_theme(bootinfo)
 
 
 def keep_marketplace_users_in_hatix(bootinfo):
