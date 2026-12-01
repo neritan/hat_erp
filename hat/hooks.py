@@ -39,7 +39,11 @@ add_to_apps_screen = [
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/hat/css/hat.css"
+# The Hatix look (from the website) for the desk and for Frappe's login pages. Its colours, and
+# whether it is on, are set in HAT Settings → Theme (hat/theme.py): docs/specs/desk-theme.md
+app_include_css = "hatix-desk.bundle.css"
+web_include_css = "hatix-login.bundle.css"
+update_website_context = "hat.theme.update_website_context"
 # app_include_js = "/assets/hat/js/hat.js"
 app_include_js = "hat.bundle.js"
 

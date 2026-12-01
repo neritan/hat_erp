@@ -21,3 +21,8 @@ class HATSettings(Document):
 	# end: auto-generated types
 
 	_DOCTYPE_NAME = "HAT Settings"
+
+	def on_update(self):
+		from hat.theme import on_settings_update
+
+		on_settings_update(self)

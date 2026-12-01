@@ -11,7 +11,15 @@
   "website_phone",
   "website_column",
   "website_address",
-  "legal_entity"
+  "legal_entity",
+  "theme_section",
+  "theme_enabled",
+  "theme_greys",
+  "theme_rainbow",
+  "theme_column",
+  "theme_gradient_start",
+  "theme_gradient_end",
+  "theme_accent"
  ],
  "fields": [
   {
@@ -53,10 +61,66 @@
    "fieldtype": "Data",
    "label": "Legal Entity",
    "description": "The company that runs Hatix, as named in the terms and the privacy policy."
+  },
+  {
+   "fieldname": "theme_section",
+   "fieldtype": "Section Break",
+   "label": "Theme",
+   "description": "The Hatix look in the desk and on the login page. Users see changes after they reload the page."
+  },
+  {
+   "fieldname": "theme_enabled",
+   "fieldtype": "Check",
+   "label": "Use the Hatix theme",
+   "default": "1",
+   "description": "Off: the desk and the login page look as Frappe's do."
+  },
+  {
+   "fieldname": "theme_greys",
+   "fieldtype": "Select",
+   "label": "Greys",
+   "options": "Slate\nNeutral",
+   "default": "Slate",
+   "depends_on": "eval:doc.theme_enabled",
+   "description": "Slate: the website's blue-tinted greys. Neutral: Frappe's."
+  },
+  {
+   "fieldname": "theme_rainbow",
+   "fieldtype": "Check",
+   "label": "Show the rainbow line",
+   "default": "1",
+   "depends_on": "eval:doc.theme_enabled",
+   "description": "The thin blue, purple and pink line along the top of the screen."
+  },
+  {
+   "fieldname": "theme_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "theme_gradient_start",
+   "fieldtype": "Color",
+   "label": "Button gradient: start",
+   "default": "#4f46e5",
+   "depends_on": "eval:doc.theme_enabled"
+  },
+  {
+   "fieldname": "theme_gradient_end",
+   "fieldtype": "Color",
+   "label": "Button gradient: end",
+   "default": "#9333ea",
+   "depends_on": "eval:doc.theme_enabled",
+   "description": "The same colour twice gives a plain button."
+  },
+  {
+   "fieldname": "theme_accent",
+   "fieldtype": "Color",
+   "label": "Links and focus",
+   "default": "#4f46e5",
+   "depends_on": "eval:doc.theme_enabled"
   }
  ],
  "links": [],
- "modified": "2026-11-29 12:00:00.000000",
+ "modified": "2026-12-01 12:31:44.911961",
  "modified_by": "Administrator",
  "module": "Hospitality and Tourism Academy",
  "name": "HAT Settings",
