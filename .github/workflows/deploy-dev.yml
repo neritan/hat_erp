@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ERPNEXT_VERSION: v16.37.0
+  ERPNEXT_VERSION: v16.61.0
   # Docker Hub repository. DOCKERHUB_USERNAME / DOCKERHUB_TOKEN are repository secrets.
   IMAGE: neritan/hat
 
