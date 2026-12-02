@@ -29,6 +29,17 @@ totals — and to place all its orders in one go (**Place Order**; there is no p
   on its own (e.g. a listing below its minimum quantity) and the result lists both.
 - Below a distributor's *Minimum Order*: orange warning on the cart card and when placing the order, and an
   alert when the order is sent from its own form.
+- **Cart badge** (`improve_marketplace`, 2026-12-02): while the hotel's cart has lines, the sidebar
+  *Cart* shows their number in a badge (a dot when the sidebar is collapsed). It updates when a line
+  is added, changed, removed or ordered, and when the user moves to another page. No badge for an
+  empty cart, or for HAT staff (they have no cart of their own).
+- **Unused carts** (`improve_marketplace`, 2026-12-02): a hotel's cart is emptied when nobody at
+  the hotel has changed it (added, changed or removed a line) for **14 days**, set in HAT Settings →
+  Cart (0 = never). It counts from the cart's last change, not each line's age, so a cart being
+  built over several days keeps all its lines. A daily job deletes the hotel's Draft order requests
+  (Deleted Documents keeps a copy); distributors never saw them. Drafts linked to a quote request
+  are left alone. The cart page says when the cart will be emptied. Prices are worked out again
+  when the order is sent, so a two-week-old cart is still sent at today's prices.
 
 ## Rules
 - Line quantity must still meet the listing's minimum quantity (existing rule).
@@ -46,6 +57,11 @@ totals — and to place all its orders in one go (**Place Order**; there is no p
   quantity and removal, minimum quantity and minimum order, partial failure, unexpected and database
   errors, single-distributor order, empty cart, unavailable lines, constant query count)
 - [ ] Checked in the browser as a Hotel user
+- [x] A cart nobody changed for the set days is emptied; one recent change keeps the whole cart;
+  0 keeps carts; drafts from quote requests are kept (`test_unused_carts_are_emptied`)
+- [ ] The cart page shows the day the cart will be emptied
+- [ ] The sidebar *Cart* shows the number of lines while the cart has any, right after adding to the
+  cart, and disappears when the cart is emptied or ordered
 
 ## Out of scope
 Saved carts / templates for repeat orders, scheduled (recurring) orders, payment / checkout.

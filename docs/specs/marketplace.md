@@ -91,6 +91,18 @@ commission and ratings work as today.
    code only), category (incl. sub-groups), distributor (verified ones; shows only that
    distributor's offers; clicking a distributor's name on a card sets it, the icon next to the name
    opens the offer), *Available only*, optional *Delivers to my region*. 24 products per page, *Load more*. HAT staff pick a hotel to see its prices.
+   - **Header, as on a Frappe list** (`improve_marketplace`, 2026-12-02): the title bar has the view
+     switcher (*Grid*, *Supplier cards*, *Compact list*, with its icon; remembered per browser), a
+     reload icon, the *⋯* menu and *Cart (n)*. Frappe hides the switcher and the reload icon on
+     medium and small screens, so the *⋯* menu also has the three views and *Reload*.
+   - **Filter area, as on the HAT Listing list:** the fields (search, category, distributor,
+     dietary, free from, *Prices for hotel* for HAT staff, *Available only*, *Delivers to my
+     region*) wrap on the left. On the right, Frappe's **Filter** button for HAT Listing, the same
+     as on the Listings list: any condition on a listing's fields or tables ("Filters 1" when one is
+     set); its × clears those conditions and the fields. Next to it, Frappe's sort selector: *Most
+     complete* (default), *Created On* or *Name*, ascending or descending. No price sort: hotels see
+     partner prices, which the query doesn't know. The server accepts conditions on HAT Listing and
+     its tables only, and applies them with `frappe.get_list`, so permissions are the list's.
 2. On a distributor's row the hotel clicks **Add to Cart** (also for offers priced on request,
    which go out as a request for quotation) and enters a quantity. The **Listings** list
    (`HAT Listing`) has the same button for distributors and HAT staff managing offers.
