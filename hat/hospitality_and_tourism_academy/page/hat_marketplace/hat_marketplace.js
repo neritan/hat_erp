@@ -28,8 +28,13 @@ frappe.pages["hat-marketplace"].on_page_show = (wrapper) => {
 const MARKETPLACE_API = "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing";
 const is_staff = () => frappe.user.has_role("HAT Staff") || frappe.user.has_role("System Manager");
 
-// How products are laid out; the choice is remembered per browser
+// How products are laid out; the choice is remembered per browser. Icons exist on Frappe 16 and 17.
 const VIEWS = ["grid", "supplier", "compact"];
+const VIEW_OPTIONS = {
+	grid: { label: () => __("Grid"), icon: "layout-grid" },
+	supplier: { label: () => __("Supplier cards"), icon: "store" },
+	compact: { label: () => __("Compact list"), icon: "list" },
+};
 const VIEW_KEY = "hat-marketplace-view";
 const listing_url = (name) => `/desk/hat-product/${encodeURIComponent(name)}`;
 const saved_view = () => {
@@ -82,7 +87,15 @@ class HATMarketplace {
 			);
 		});
 		this.$more.on("click", "button", () => this.refresh(true));
-		this.page.set_secondary_action(__("Refresh"), () => this.refresh(), "refresh");
+		// The title bar as on a Frappe list: the view switcher, then a reload icon
+		this.view_name = saved_view();
+		this.make_view_switcher();
+		this.page.add_action_icon("refresh-cw", () => this.refresh(), "", __("Reload"));
+		// Frappe hides the switcher and the icon on medium and small screens; the menu always shows
+		VIEWS.forEach((view) =>
+			this.page.add_menu_item(VIEW_OPTIONS[view].label(), () => this.set_view(view), true)
+		);
+		this.page.add_menu_item(__("Reload"), () => this.refresh(), true);
 		if (frappe.model.can_create("HAT Order Request")) {
 			// namespaced and unbound first, so a re-created page never stacks handlers
 			$(document)
@@ -103,27 +116,38 @@ class HATMarketplace {
 		);
 	}
 
+	// A dropdown button showing the current view, like the "List View" switcher of a Frappe list.
+	// Drawn again on a change so its icon follows the view.
+	make_view_switcher() {
+		this.$view_switcher?.remove();
+		const current = VIEW_OPTIONS[this.view_name];
+		const $menu = this.page.add_custom_button_group(current.label(), current.icon);
+		this.$view_switcher = $menu.closest(".custom-btn-group").addClass("hat-mp-view-switcher");
+		VIEWS.filter((view) => view !== this.view_name).forEach((view) => {
+			this.page.add_custom_menu_item(
+				$menu,
+				VIEW_OPTIONS[view].label(),
+				() => this.set_view(view),
+				true,
+				null,
+				VIEW_OPTIONS[view].icon
+			);
+		});
+	}
+
+	set_view(view) {
+		this.view_name = view;
+		try {
+			localStorage.setItem(VIEW_KEY, view);
+		} catch {
+			// private window or blocked storage: the choice just isn't remembered
+		}
+		this.make_view_switcher();
+		this.render();
+	}
+
 	make_filters() {
 		const refresh = frappe.utils.debounce(() => this.refresh(), 300);
-		this.view = this.page.add_field({
-			fieldname: "view",
-			fieldtype: "Select",
-			label: __("View"),
-			options: [
-				{ value: "grid", label: __("Grid") },
-				{ value: "supplier", label: __("Supplier cards") },
-				{ value: "compact", label: __("Compact list") },
-			],
-			default: saved_view(),
-			change: () => {
-				try {
-					localStorage.setItem(VIEW_KEY, this.get_view());
-				} catch {
-					// private window or blocked storage: the choice just isn't remembered
-				}
-				this.render();
-			},
-		});
 		this.search = this.page.add_field({
 			fieldname: "search",
 			fieldtype: "Data",
@@ -191,6 +215,80 @@ class HATMarketplace {
 				change: refresh,
 			});
 		}
+		this.make_filter_area(refresh);
+	}
+
+	// Right of the fields, as on the HAT Listing list: Frappe's Filter button (any condition on a
+	// listing's fields, with a × that clears every filter) and Frappe's sort selector.
+	make_filter_area(refresh) {
+		this.$filter_section = $(`<div class="filter-section flex hat-mp-filter-section">
+			<div class="filter-selector">
+				<div class="btn-group">
+					<button class="btn btn-default btn-sm filter-button">
+						<span class="filter-icon button-icon">${frappe.utils.icon("funnel")}</span>
+						<span class="button-label hidden-xs">${__("Filter")}</span>
+					</button>
+					<button class="btn btn-default btn-sm filter-x-button" title="${__("Clear all filters")}">
+						<span class="filter-icon button-icon">${frappe.utils.icon("x")}</span>
+					</button>
+				</div>
+			</div>
+		</div>`).appendTo(this.page.page_form);
+		// The fields in a wrapping block beside the buttons, as on a Frappe list
+		$('<div class="standard-filter-section flex hat-mp-fields"></div>')
+			.append(this.page.page_form.children(".frappe-control"))
+			.prependTo(this.page.page_form);
+		const $selector = this.$filter_section.find(".filter-selector");
+		// The filter needs the listing's fields, which a list view loads first
+		frappe.model.with_doctype("HAT Listing", () => {
+			this.filter_group = new frappe.ui.FilterGroup({
+				parent: $selector,
+				doctype: "HAT Listing",
+				filter_button: $selector.find(".filter-button"),
+				filter_x_button: $selector.find(".filter-x-button"),
+				default_filters: [],
+				on_change: refresh,
+			});
+			// The list's × also clears the fields beside the button. Bound after the FilterGroup's
+			// own handler, so the listing conditions are already gone when the page reloads.
+			$selector.find(".filter-x-button").on("click", () => this.clear_fields());
+		});
+
+		this.sort_by = "completeness";
+		this.sort_order = "desc";
+		this.sort_selector = new frappe.ui.SortSelector({
+			parent: this.$filter_section,
+			args: {
+				sort_by: this.sort_by,
+				sort_by_label: __("Most complete"),
+				sort_order: this.sort_order,
+				options: [
+					{ fieldname: "completeness", label: __("Most complete") },
+					{ fieldname: "creation", label: __("Created On") },
+					{ fieldname: "title", label: __("Name") },
+				],
+			},
+			onchange: (sort_by, sort_order) => {
+				this.sort_by = sort_by;
+				this.sort_order = sort_order;
+				this.refresh();
+			},
+		});
+	}
+
+	async clear_fields() {
+		const fields = [
+			this.search,
+			this.item_group,
+			this.distributor,
+			this.dietary_tag,
+			this.free_from,
+			this.available_only,
+			this.in_my_region,
+		].filter(Boolean);
+		for (const field of fields)
+			if (field.get_value()) await field.set_value(field.df.fieldtype === "Check" ? 0 : "");
+		this.refresh();
 	}
 
 	async refresh(append = false) {
@@ -206,6 +304,9 @@ class HATMarketplace {
 				hotel: this.hotel_field?.get_value() || null,
 				available_only: this.available_only.get_value() ? 1 : 0,
 				in_my_region: this.in_my_region?.get_value() ? 1 : 0,
+				sort_by: this.sort_by,
+				sort_order: this.sort_order,
+				filters: this.filter_group?.get_filters() || [],
 				start,
 				page_length: this.page_length,
 			},
@@ -233,8 +334,7 @@ class HATMarketplace {
 	}
 
 	get_view() {
-		const view = this.view.get_value();
-		return VIEWS.includes(view) ? view : "grid";
+		return VIEWS.includes(this.view_name) ? this.view_name : "grid";
 	}
 
 	// Draw the loaded listings in the chosen view; switching views needs no new request
@@ -497,7 +597,20 @@ class HATMarketplace {
 }
 
 frappe.dom.set_style(`
-	.hat-marketplace { padding: var(--padding-md) 0; }
+	/* The filter area as on a Frappe list: fields wrap on the left, Filter and sort stay on the right */
+	#page-hat-marketplace .page-form { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: var(--margin-sm); }
+	#page-hat-marketplace .hat-mp-fields { flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: var(--margin-sm) 0; min-width: 0; }
+	#page-hat-marketplace .hat-mp-fields > .frappe-control { flex: 1 1 130px; max-width: 200px; width: auto; }
+	#page-hat-marketplace .hat-mp-fields > .frappe-control[data-fieldname="search"] { flex-basis: 180px; max-width: 240px; }
+	#page-hat-marketplace .hat-mp-fields > .frappe-control[data-fieldtype="Check"] { flex: 0 0 auto; max-width: none; }
+	#page-hat-marketplace .hat-mp-fields > .frappe-control[data-fieldtype="Check"] .checkbox { margin: 0; white-space: nowrap; }
+	.hat-mp-filter-section { flex: 0 0 auto; gap: var(--margin-sm); align-items: center; }
+	@media (max-width: 767px) {
+		#page-hat-marketplace .page-form { flex-wrap: wrap; }
+		.hat-mp-filter-section { margin-left: auto; }
+	}
+
+	.hat-marketplace { padding: var(--padding-md); }
 	.hat-mp-summary { margin-bottom: var(--margin-md); }
 	.hat-mp-more { text-align: center; margin-top: var(--margin-md); }
 	.hat-mp-empty { padding: var(--padding-lg); }

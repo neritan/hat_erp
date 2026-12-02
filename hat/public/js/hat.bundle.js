@@ -18,6 +18,112 @@ hat.theme.apply = (theme) => {
 };
 hat.theme.apply(frappe.boot?.hat_theme);
 
+// The number of lines in the hotel's cart, as a badge on the sidebar's "Cart" (a dot when the
+// sidebar is collapsed). HAT staff have no cart of their own, so the count is 0 and nothing shows.
+// Spec: docs/specs/hotel-cart.md ("Cart badge").
+frappe.provide("hat.cart_badge");
+hat.cart_badge.count = 0;
+hat.cart_badge.SELECTOR = 'a.item-anchor[href$="/hat-cart"]';
+
+hat.cart_badge.render = () => {
+	document.querySelectorAll(hat.cart_badge.SELECTOR).forEach((anchor) => {
+		let badge = anchor.querySelector(".hat-cart-badge");
+		if (!hat.cart_badge.count) {
+			badge?.remove();
+			return;
+		}
+		if (!badge) {
+			badge = document.createElement("span");
+			badge.className = "hat-cart-badge";
+			anchor.querySelector(".sidebar-item-label")?.after(badge);
+		}
+		const text = hat.cart_badge.count > 99 ? "99+" : String(hat.cart_badge.count);
+		if (badge.textContent !== text) badge.textContent = text;
+		badge.title = __("{0} lines in the cart", [hat.cart_badge.count]);
+	});
+};
+
+hat.cart_badge.refresh = async () => {
+	if (!frappe.session.user || frappe.session.user === "Guest") return;
+	if (!frappe.model.can_create("HAT Order Request")) return;
+	hat.cart_badge.last_refresh = Date.now();
+	try {
+		const { message } = await frappe.call({
+			method: "hat.cart.get_cart_count",
+			type: "GET",
+			freeze: false,
+		});
+		hat.cart_badge.count = message || 0;
+	} catch {
+		return;
+	}
+	hat.cart_badge.render();
+};
+
+$(document).on("hat:cart-count", () => hat.cart_badge.refresh());
+
+// The sidebar is drawn again when the user moves between pages and workspaces: put the badge back,
+// and look the count up again at most every 30 seconds (it may have changed elsewhere).
+new MutationObserver(() => {
+	if (
+		hat.cart_badge.count &&
+		!document.querySelector(`${hat.cart_badge.SELECTOR} .hat-cart-badge`)
+	)
+		hat.cart_badge.render();
+}).observe(document.body, { childList: true, subtree: true });
+
+frappe.router?.on("change", () => {
+	if (Date.now() - (hat.cart_badge.last_refresh || 0) > 30000) hat.cart_badge.refresh();
+});
+
+$(() => hat.cart_badge.refresh());
+
+frappe.dom.set_style(`
+a.item-anchor[href$="/hat-cart"] { position: relative; }
+.hat-cart-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	margin-left: auto;
+	margin-right: 8px;
+	padding: 0 5px;
+	border-radius: 9px;
+	background: var(--hx-start, #4f46e5);
+	background-image: linear-gradient(to right, var(--hx-start, #4f46e5), var(--hx-end, #9333ea));
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	flex-shrink: 0;
+}
+.body-sidebar-container:not(.expanded) .hat-cart-badge {
+	position: absolute;
+	top: 4px;
+	left: 20px;
+	min-width: 8px;
+	width: 8px;
+	height: 8px;
+	margin: 0;
+	padding: 0;
+	font-size: 0;
+	box-shadow: 0 0 0 2px var(--sidebar-bg-color, #fff);
+}
+@media (max-width: 767px) {
+	.body-sidebar-container:not(.expanded) .hat-cart-badge {
+		position: static;
+		width: auto;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		font-size: 11px;
+		box-shadow: none;
+	}
+}
+`);
+
 frappe.provide("hat.marketplace");
 
 const LISTING_API = "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing";

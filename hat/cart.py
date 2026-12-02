@@ -3,14 +3,14 @@
 import frappe
 from frappe import _
 from frappe.model.workflow import apply_workflow
-from frappe.utils import flt
+from frappe.utils import add_days, cint, flt, get_datetime, getdate, now_datetime
 
 from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import resolve_hotel
-from hat.hospitality_and_tourism_academy.doctype.hat_partnership.hat_partnership import (
-	hidden_from as partnerships_hidden,
-)
 from hat.hospitality_and_tourism_academy.doctype.hat_order_request.hat_order_request import (
 	minimum_order_warning,
+)
+from hat.hospitality_and_tourism_academy.doctype.hat_partnership.hat_partnership import (
+	hidden_from as partnerships_hidden,
 )
 
 
@@ -117,6 +117,8 @@ def get_cart(hotel: str | None = None) -> dict:
 	return {
 		"hotel": hotel,
 		"hotel_name": frappe.db.get_value("Customer", hotel, "customer_name"),
+		"expiry_days": cart_expiry_days(),
+		"expires_on": cart_expires_on([o.name for o in orders]),
 		"parts": parts,
 		"total": sum(flt(p["total"]) for p in parts),
 		"count": sum(len(p["lines"]) for p in parts),
@@ -241,6 +243,55 @@ def is_database_failure(e):
 		| frappe.db.InternalError
 		| frappe.db.InterfaceError,
 	)
+
+
+# Unused carts are emptied (docs/specs/hotel-cart.md, "Unused carts"). The clock is the cart's last
+# change: adding, changing or removing a line saves that distributor's draft.
+DEFAULT_CART_EXPIRY_DAYS = 14
+
+
+def cart_expiry_days():
+	"""HAT Settings → Cart; 0 keeps carts forever. Unset (before the setting existed): 14."""
+	value = frappe.db.get_singles_dict("HAT Settings").get("cart_expiry_days")
+	return DEFAULT_CART_EXPIRY_DAYS if value in (None, "") else max(cint(value), 0)
+
+
+def cart_expires_on(orders):
+	"""The day these drafts (one hotel's cart) will be emptied if nobody changes them, or None."""
+	days = cart_expiry_days()
+	if not days or not orders:
+		return None
+	last = frappe.get_all(
+		"HAT Order Request",
+		filters={"name": ("in", orders)},
+		pluck="modified",
+		order_by="modified desc",
+		limit=1,
+	)
+	return getdate(add_days(get_datetime(last[0]), days)) if last else None
+
+
+def empty_unused_carts():
+	"""Daily: delete each hotel's cart (its Draft order requests) when nobody has changed it for
+	HAT Settings' days. Drafts are never seen by distributors. Deleted Documents keeps a copy."""
+	days = cart_expiry_days()
+	if not days:
+		return
+	cutoff = add_days(now_datetime(), -days)
+	drafts = frappe.get_all(
+		"HAT Order Request",
+		# orders from awarded quotes are sent at once; a draft linked to a quote request is left alone
+		filters={"status": "Draft", "quote_request": ("is", "not set")},
+		fields=["name", "hotel", "modified"],
+	)
+	carts = {}
+	for draft in drafts:
+		carts.setdefault(draft.hotel, []).append(draft)
+	for cart in carts.values():
+		if max(get_datetime(d.modified) for d in cart) >= cutoff:
+			continue
+		for draft in cart:
+			frappe.delete_doc("HAT Order Request", draft.name, ignore_permissions=True)
 
 
 def get_cart_order(name):

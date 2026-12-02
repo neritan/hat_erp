@@ -61,6 +61,57 @@ class TestCart(IntegrationTestCase):
 		self.assertEqual(cart.get_cart()["parts"], [])
 		self.assertEqual(cart.get_cart_count(), 0)
 
+	def test_unused_carts_are_emptied(self):
+		frappe.db.set_single_value("HAT Settings", "cart_expiry_days", 14)
+		frappe.set_user(self.chef)
+		beer = marketplace.add_to_order(self.beer, 2)
+		coffee = marketplace.add_to_order(self.coffee, 1)
+		frappe.set_user(self.other)
+		tea = marketplace.add_to_order(self.tea, 1)
+		frappe.set_user("Administrator")
+
+		def age(order, days):
+			frappe.db.set_value(
+				"HAT Order Request",
+				order,
+				"modified",
+				add_days(frappe.utils.now_datetime(), -days),
+				update_modified=False,
+			)
+
+		def exists(*orders):
+			return [bool(frappe.db.exists("HAT Order Request", o)) for o in orders]
+
+		# one line changed recently keeps the whole cart
+		age(beer, 20)
+		age(coffee, 2)
+		age(tea, 3)
+		cart.empty_unused_carts()
+		self.assertEqual(exists(beer, coffee, tea), [True, True, True])
+		frappe.set_user(self.chef)
+		self.assertEqual(str(cart.get_cart()["expires_on"]), add_days(today(), 12))
+		frappe.set_user("Administrator")
+
+		# nobody touched hotel A's cart for 15 days: emptied; hotel B's stays
+		age(coffee, 15)
+		cart.empty_unused_carts()
+		self.assertEqual(exists(beer, coffee, tea), [False, False, True])
+
+		# 0 keeps carts forever
+		frappe.db.set_single_value("HAT Settings", "cart_expiry_days", 0)
+		age(tea, 400)
+		cart.empty_unused_carts()
+		self.assertEqual(exists(tea), [True])
+		frappe.set_user(self.other)
+		self.assertIsNone(cart.get_cart()["expires_on"])
+		frappe.set_user("Administrator")
+
+		# a draft from a quote request is never touched
+		frappe.db.set_single_value("HAT Settings", "cart_expiry_days", 14)
+		frappe.db.set_value("HAT Order Request", tea, "quote_request", "QR-TEST", update_modified=False)
+		cart.empty_unused_carts()
+		self.assertEqual(exists(tea), [True])
+
 	def test_another_hotel_cannot_be_used(self):
 		frappe.set_user(self.chef)
 		marketplace.add_to_order(self.beer, 2)

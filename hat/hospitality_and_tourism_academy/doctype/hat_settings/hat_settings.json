@@ -6,6 +6,8 @@
  "issingle": 1,
  "field_order": [
   "default_commission_rate",
+  "cart_section",
+  "cart_expiry_days",
   "website_section",
   "website_email",
   "website_phone",
@@ -28,6 +30,19 @@
    "label": "Default Commission Rate",
    "default": "0",
    "description": "Hatix commission on order requests that have no active partnership. Every registered hotel and distributor is a Hatix partner; set the rate once Hatix decides it."
+  },
+  {
+   "fieldname": "cart_section",
+   "fieldtype": "Section Break",
+   "label": "Cart"
+  },
+  {
+   "fieldname": "cart_expiry_days",
+   "fieldtype": "Int",
+   "label": "Empty unused carts after (days)",
+   "default": "14",
+   "non_negative": 1,
+   "description": "A hotel's cart is emptied when nobody at the hotel has changed it for this many days. 0 keeps carts forever."
   },
   {
    "fieldname": "website_section",

@@ -96,6 +96,17 @@ class HATCart {
 					])}</div>
 					<div class="hat-cart-total">${__("Total")}: ${this.money(cart.total)}</div>
 					<div class="text-muted small">${__("Excluding VAT. One order is sent to each distributor.")}</div>
+					${
+						cart.expires_on
+							? `<div class="text-muted small hat-cart-expiry">${__(
+									"A cart nobody changes for {0} days is emptied. This one on {1}.",
+									[
+										cart.expiry_days,
+										frappe.datetime.str_to_user(cart.expires_on),
+									]
+							  )}</div>`
+							: ""
+					}
 				</div>
 				<button class="btn btn-primary" data-place-order>${__("Place Order")}</button>
 			</div>`);

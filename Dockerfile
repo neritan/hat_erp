@@ -12,7 +12,8 @@
 #   bench --site <site> install-app hat
 # on a new site, or `bench --site <site> migrate` on an existing one.
 
-ARG ERPNEXT_VERSION=v16.37.0
+ARG ERPNEXT_VERSION=v16.61.0
+# v16.37.0
 FROM frappe/erpnext:${ERPNEXT_VERSION}
 
 USER frappe

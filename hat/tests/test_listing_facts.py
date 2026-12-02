@@ -121,6 +121,46 @@ class TestListingFacts(IntegrationTestCase):
 		rich.save(ignore_permissions=True)
 		self.assertGreater(rich.completeness, 0)
 
+	def test_marketplace_sort(self):
+		apple, zucchini = self.listing("Apple"), self.listing("Zucchini")
+		frappe.set_user(self.chef)
+
+		def order(**kwargs):
+			names = [
+				o.name
+				for o in marketplace.get_marketplace(search=PREFIX, page_length=100, **kwargs)["listings"]
+			]
+			return names.index(apple.name) < names.index(zucchini.name)
+
+		self.assertTrue(order(sort_by="title", sort_order="asc"))
+		self.assertFalse(order(sort_by="title", sort_order="desc"))
+		self.assertFalse(order(sort_by="creation", sort_order="desc"), "newest first")
+		# anything else falls back to most complete, never into the SQL
+		self.assertEqual(
+			marketplace.marketplace_order_by("price; drop table x", "sideways"),
+			marketplace.marketplace_order_by(),
+		)
+		order(sort_by="name`; --", sort_order="asc")
+
+	def test_marketplace_filter_button(self):
+		bun = self.listing("Filter Bun", no_allergens=1, lead_time_days=2)
+		milk = self.listing("Filter Brioche", allergens=[{"allergen": "Milk"}], lead_time_days=5)
+		frappe.set_user(self.chef)
+
+		def names(filters):
+			return {
+				o.name
+				for o in marketplace.get_marketplace(
+					search=f"{PREFIX} Filter", page_length=100, filters=frappe.as_json(filters)
+				)["listings"]
+			}
+
+		self.assertEqual(names([["HAT Listing", "lead_time_days", "<", 3]]), {bun.name})
+		# a condition on one of the listing's tables, once per listing
+		self.assertEqual(names([["HAT Listing Allergen", "allergen", "=", "Milk"]]), {milk.name})
+		with self.assertRaises(frappe.ValidationError):
+			names([["Customer", "name", "like", "%"]])
+
 	def test_views_and_orders_make_the_insights(self):
 		doc = self.listing("Baguette")
 		frappe.set_user(self.chef)

@@ -144,7 +144,7 @@ scheduler_events = {
 	"hourly": [
 		"hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.close_expired_requests"
 	],
-	"daily": ["hat.website.delete_old_messages"],
+	"daily": ["hat.website.delete_old_messages", "hat.cart.empty_unused_carts"],
 }
 
 override_doctype_dashboards = {

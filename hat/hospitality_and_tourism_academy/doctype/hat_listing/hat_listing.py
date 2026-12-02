@@ -725,15 +725,22 @@ def get_marketplace(
 	distributor: str | None = None,
 	dietary_tag: str | None = None,
 	free_from: str | None = None,
+	sort_by: str | None = None,
+	sort_order: str | None = None,
+	filters: str | list | None = None,
 ) -> dict:
 	"""Listings on the marketplace, one card each, most complete first (docs/specs/listing-facts-insights.md).
+
+	`sort_by` is one of MARKETPLACE_SORTS (anything else: most complete), `sort_order` asc or desc.
 
 	`search` matches the listing (title, code, brand) or its item (name, code). Each listing comes
 	priced for the hotel, with `item_name` and `other_offers`: how many other listings of the same
 	item the user may see. `dietary_tag` keeps listings with that tag; `free_from` keeps listings
-	that declare their allergens and contain no trace of that one."""
+	that declare their allergens and contain no trace of that one. `filters` are the page's Filter
+	button conditions, as on the HAT Listing list."""
 	hotel = resolve_hotel(hotel)
-	filters = [["published", "=", 1]]
+	extra_filters = listing_filters(filters)
+	filters = [["published", "=", 1], *extra_filters]
 	if distributor:
 		filters.append(["distributor", "=", distributor])
 	if item_group:
@@ -760,7 +767,9 @@ def get_marketplace(
 		filters=filters,
 		or_filters=or_filters,
 		pluck="name",
-		order_by="completeness desc, title asc, name asc",
+		order_by=marketplace_order_by(sort_by, sort_order),
+		# a condition on a table (e.g. allergens) joins it: one row per listing all the same
+		distinct=any(f[0] != "HAT Listing" for f in extra_filters),
 		start=frappe.utils.cint(start),
 		page_length=page_length + 1,
 	)
@@ -781,6 +790,35 @@ def get_marketplace(
 		offer.other_offers = len(offers[offer.item]) - 1
 		listings.append(offer)
 	return {"hotel": hotel, "listings": listings, "has_more": has_more}
+
+
+def listing_filters(filters):
+	"""The Filter button's conditions: [doctype, field, operator, value] on HAT Listing or one of its
+	tables, as the HAT Listing list sends them. frappe.get_list then checks fields and permissions
+	exactly as for that list."""
+	if not filters:
+		return []
+	if isinstance(filters, str):
+		filters = frappe.parse_json(filters)
+	allowed = {"HAT Listing", *(df.options for df in frappe.get_meta("HAT Listing").get_table_fields())}
+	result = []
+	for f in filters or []:
+		if not isinstance(f, list | tuple) or len(f) < 4 or f[0] not in allowed:
+			frappe.throw(_("Filters can only be on listings"), frappe.ValidationError)
+		result.append(list(f[:4]))
+	return result
+
+
+# The marketplace's sort options (the page's sort selector). Price isn't one: hotels see partner
+# prices, which the query doesn't know.
+MARKETPLACE_SORTS = ("completeness", "creation", "title")
+
+
+def marketplace_order_by(sort_by=None, sort_order=None):
+	"""A safe ORDER BY from the client's choice; ties keep the default order."""
+	field = sort_by if sort_by in MARKETPLACE_SORTS else "completeness"
+	order = "asc" if sort_order == "asc" else "desc"
+	return f"`tabHAT Listing`.`{field}` {order}, `tabHAT Listing`.`title` asc, `tabHAT Listing`.`name` asc"
 
 
 def child_parents(child_doctype, field, value, parentfield=None):
