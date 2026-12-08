@@ -18,6 +18,19 @@ hat.theme.apply = (theme) => {
 };
 hat.theme.apply(frappe.boot?.hat_theme);
 
+// Frappe's shorten_number returns "" for 0 (`!number`), so a currency Number Card with a sum of 0
+// shows "L NaN" (e.g. Sales This Month with no orders). Give a real zero back as "0" (HAT-70).
+if (frappe.utils?.shorten_number && !frappe.utils.shorten_number.hat_zero_fix) {
+	const shorten_number = frappe.utils.shorten_number;
+	frappe.utils.shorten_number = function (number, ...args) {
+		const result = shorten_number.call(this, number, ...args);
+		return result === "" && number !== "" && number != null && Number(number) === 0
+			? "0"
+			: result;
+	};
+	frappe.utils.shorten_number.hat_zero_fix = true;
+}
+
 // The number of lines in the hotel's cart, as a badge on the sidebar's "Cart" (a dot when the
 // sidebar is collapsed). HAT staff have no cart of their own, so the count is 0 and nothing shows.
 // Spec: docs/specs/hotel-cart.md ("Cart badge").
