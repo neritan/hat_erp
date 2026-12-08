@@ -143,8 +143,8 @@ The names are ERPNext *Item Attribute* records, created by the app. Values are t
 | Matcha | Çajra | 2 | Type / Packaging (+ brand) | Bontrade | Tin per Piece, pouch per Pouch: fine, the unit is set per listing. |
 | Room Fragrance | Produkte Higjienike | 23 | Line / Size / Scent | W Center | Macro, Bioclean and Ambient (150 / 450 ml, line name to confirm with W Center) in one item. 11139 and HAT-RM-0001 are the same product (Macro, Oud): merge. Premium scents may cost more; price stays per listing, so that is fine. |
 | Insecticide | Produkte Higjienike | 1 | Model / Size / Scent | W Center | One variant today. Its name holds the description: short name and description are split in the CSV. |
-| Automatic Dispenser | Produkte Higjienike | 6 | Model / Colour | — | Airfresh (air) and Bioclean (toilet) do different jobs; could be two families with Colour only. |
-| Urinal Shield | Produkte Higjienike | 4 | Scent | — |  |
+| Automatic Dispenser | Produkte Higjienike | 6 | Model / Colour | W Center | Airfresh (air) and Bioclean (toilet) do different jobs; could be two families with Colour only. |
+| Urinal Shield | Produkte Higjienike | 4 | Scent | W Center |  |
 | Broom Handle | Mjete Pastrimi | 1 | Length / Packaging | W Center | One variant today. |
 | Frame Handle | Mjete Pastrimi | 1 | Colour / Length / Packaging | W Center | One variant today (CombiSpeed Pro). |
 | Spray Mop | Mjete Pastrimi | 1 | Model / Size | W Center | One variant today. |
@@ -237,7 +237,9 @@ Sources: [Honeywell room number plate](https://buildings.honeywell.com/us/en/pro
    - `HAT-FB-0030` and `HAT-FB-0032` are both *Half Baguette 140 g*, both listed by Ed Frozen. The new rule allows one listing per distributor and variant, so one must go, or the two need a value that tells them apart.
    - `11139` and `HAT-RM-0001` are both *OUD MACRO 243 ml*. Only `11139` has a listing, so `HAT-RM-0001` is simply not carried over.
 2. **Missing attribute values (23 rows, `?` in the CSV).** The weight, size or colour isn't in the name, for example Lobster Brioche, Piccadilly rolls, most Sorbets, the colour of ATMOS and the prongs of the matcha whisk. Every listing needs a value for every attribute of its item, so the distributor has to supply them.
-3. **31 products have no offer** (`no offer`; mostly W Center fragrances and the Ema Hotelling sheets). In the new model a variant is a listing, so these have nowhere to go. Either create unpublished listings for the distributor they came from, or drop them until a distributor lists them.
+3. **31 products had no offer.** In the new model a variant is a listing, so these need a distributor.
+   - **W Center (28, decided 2026-12-08):** the fragrances, dispensers and urinal shields are W Center's (`new listing, no price yet` in the CSV). The conversion creates their listings unpublished, without a price, for W Center to complete.
+   - **Still without a distributor (3, `no offer`):** the Ema Hotelling sheets. Either create unpublished listings for the distributor they came from, or drop them until a distributor lists them.
 4. **Product codes are inconsistent.** Ed Frozen products use HAT codes (`HAT-FB-0066`), but W Center and Ema use their own codes or a name (`11139`, `Ema Hotelling 1`). The listing code (LST-…) is now the variant's code, so these codes stay only on today's Items, which are kept for history.
 5. **`Test001`** (group Birra, Bontrade) is test data and should not be on the marketplace.
 6. **Riso Carnaroli** is rice but described as *Frozen fresh pasta*. Fix the description.
