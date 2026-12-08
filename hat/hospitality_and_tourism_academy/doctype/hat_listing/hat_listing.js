@@ -3,8 +3,12 @@
 
 frappe.ui.form.on("HAT Listing", {
 	setup(frm) {
-		// ERPNext variant Items are never listed: variants live on the listing
-		frm.set_query("item", () => ({ filters: { disabled: 0, variant_of: ["is", "not set"] } }));
+		// ERPNext variant Items are never listed: variants live on the listing.
+		// ERPNext's item search shortens the description in the dropdown (the default shows it whole)
+		frm.set_query("item", () => ({
+			query: "erpnext.controllers.queries.item_query",
+			filters: { disabled: 0, variant_of: ["is", "not set"] },
+		}));
 		frm.set_query("certification", "certifications", () => ({ filters: { disabled: 0 } }));
 		frm.set_query("attribute", "attribute_values", () => ({ filters: { disabled: 0 } }));
 		// Table MultiSelect: the query goes on the field itself, not on a grid column

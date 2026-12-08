@@ -52,3 +52,24 @@ The gaps are mostly in what happens after an order is placed, and in a few opera
 3. Tests in CI, and automatic backups.
 4. Repeat ordering, once designed.
 5. Version 2: commission statements, then ERPNext documents.
+
+## Ideas from the team (2026-12-02)
+
+Proposals only; nothing is decided or built yet.
+
+| # | Idea | Proposal | Fit and size |
+|---|---|---|---|
+| 1 | **Recurring orders** (weekly or monthly, approved before sending) | A standing order on the hotel: listings with quantities, how often, the next date. A daily job creates the draft order request and notifies the hotel. Nothing reaches the distributor until someone at the hotel approves it. | Good fit. It is "Order again" plus a schedule, so it comes after Order again and saved lists. The reminder needs email (Google Workspace). Medium. |
+| 2 | **Spending limits per user** | A limit on each hotel user, per order or per month. An order over the limit goes to a new "Awaiting approval" workflow step before "Send to Distributor", approved by a hotel approver role. | Good fit; order requests already go through a workflow. Medium. |
+| 3 | **Several properties, one login** | One user linked to several hotels, with a "current hotel" switch. The cart, orders and marketplace follow the chosen hotel. | A hotel user belongs to one hotel today, so this touches permissions everywhere. Medium to large. Design it with 2 as one "hotel groups" project. |
+| 4 | **Sample requests** before a bulk order | A "samples available" option on the listing. The hotel sends a sample request (small quantity, free or a set price, no commission), the distributor accepts or declines it, with a limit per hotel per listing. | Good fit; helps new partnerships start. Small to medium. |
+| 5 | **Partial deliveries and complaints** | The distributor marks a line as short or out of stock. For each line the hotel chooses to wait for the rest, take a substitute (another variant or listing) or drop the line. The hotel confirms delivered quantities. A complaint on an order line has a reason, a photo, the outcome wanted (replacement or credit) and a status; it can affect the rating. | The most important of these. Hatix stops at "order sent" and has no delivery step. Commission should be on what was delivered, so this comes before commission billing (v2). Large. |
+| 6 | **Live stock, "only 3 left"** | An availability status the distributor sets on each listing: In stock / Low / Out of stock / Back on (date), with "last updated" shown. An optional quantity shows "Only N left" below a threshold. | Exact live stock needs a link to each distributor's stock system, and a wrong number causes the problems in 5. Start with the status. Small. |
+| 7 | **Sponsored placements** (e.g. +2% commission for a top spot) | A "Sponsored" boost: at most 1–2 places per category or search, always labelled **Sponsored**, and only for listings that still match the hotel's filters (allergens, region, available). | Good revenue source: a higher commission per order means the distributor pays only when they sell. The label keeps hotels' trust in the ranking. Collecting the extra needs commission billing, so it belongs with v2. Small to medium. |
+
+Proposed order:
+
+1. After quote requests with several variants: 5, then 4 and 6 (quick wins).
+2. After Order again: 1.
+3. As one "hotel groups" project: 2 and 3.
+4. With commission billing in v2: 7.

@@ -40,12 +40,28 @@ def setup():
 	create_item_groups()
 	create_territories()
 	set_role_permissions()
+	set_doctype_properties()
 	create_workflows()
 	create_certifications()
 	create_attributes()
 	set_product_kinds()
 	create_masters("HAT Allergen", "allergen_name", ALLERGENS)
 	create_masters("HAT Dietary Tag", "tag_name", [(t, None) for t in DIETARY_TAGS])
+
+
+# Product links show the product name, not the item code (HAT-FB-0001 means nothing to users):
+# in the dropdown (name in bold, code below) and in the field once a product is chosen.
+DOCTYPE_PROPERTIES = (("Item", "show_title_field_in_link", 1, "Check"),)
+
+
+def set_doctype_properties():
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	for doctype, prop, value, property_type in DOCTYPE_PROPERTIES:
+		if frappe.get_meta(doctype).get(prop) != value:
+			make_property_setter(
+				doctype, None, prop, value, property_type, for_doctype=True, validate_fields_for_doctype=False
+			)
 
 
 def create_roles():
