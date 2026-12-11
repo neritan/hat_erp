@@ -666,6 +666,13 @@ def create_product(item_name: str, item_group: str, uom: str) -> str:
 	)
 
 
+def set_item_code(doc, method=None):
+	"""Item before_insert: a new product without a code gets the next HAT-<category>-0001."""
+	doc.item_code = (doc.item_code or "").strip()
+	if not doc.item_code and not doc.variant_of and doc.item_group:
+		doc.item_code = next_item_code(doc.item_group)
+
+
 def next_item_code(item_group):
 	"""HAT-<category code>-0001, numbered per top-level category."""
 	groups = {item_group, *get_ancestors_of("Item Group", item_group)}

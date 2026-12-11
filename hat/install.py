@@ -52,6 +52,33 @@ def setup():
 # Product links show the product name, not the item code (HAT-FB-0001 means nothing to users):
 # in the dropdown (name in bold, code below) and in the field once a product is chosen.
 DOCTYPE_PROPERTIES = (("Item", "show_title_field_in_link", 1, "Check"),)
+# Item codes are numbered like the imports (HAT-FB-0001...): a new Item may leave the code empty and
+# `set_item_code` gives it the next one in its category.
+FIELD_PROPERTIES = (
+	("Item", "item_code", "reqd", 0, "Check"),
+	(
+		"Item",
+		"item_code",
+		"description",
+		"Leave empty to number it automatically per category, like HAT-FB-0001",
+		"Small Text",
+	),
+	# ERPNext's Tax ID is the Albanian NIPT
+	*(
+		prop
+		for doctype in ("Supplier", "Customer")
+		for prop in (
+			(doctype, "tax_id", "label", "NIPT", "Data"),
+			(
+				doctype,
+				"tax_id",
+				"description",
+				"Albanian tax identification number, e.g. L12345678A",
+				"Small Text",
+			),
+		)
+	),
+)
 
 
 def set_doctype_properties():
@@ -61,6 +88,11 @@ def set_doctype_properties():
 		if frappe.get_meta(doctype).get(prop) != value:
 			make_property_setter(
 				doctype, None, prop, value, property_type, for_doctype=True, validate_fields_for_doctype=False
+			)
+	for doctype, fieldname, prop, value, property_type in FIELD_PROPERTIES:
+		if frappe.get_meta(doctype).get_field(fieldname).get(prop) != value:
+			make_property_setter(
+				doctype, fieldname, prop, value, property_type, validate_fields_for_doctype=False
 			)
 
 
@@ -179,7 +211,7 @@ def get_custom_fields():
 				fieldname="hat_distributor_section",
 				fieldtype="Section Break",
 				label="Distributor Details",
-				insert_after="release_date",
+				insert_after="image",  # first tab, before Defaults: the Settings tab is back office only
 				depends_on=distributor_only,
 			),
 			dict(
@@ -380,6 +412,82 @@ def set_role_permissions():
 	if not frappe.db.exists("Custom DocPerm", {"parent": "Supplier", "role": "HAT Staff", "permlevel": 1}):
 		add_permission("Supplier", "HAT Staff", 1)
 	update_permission_property("Supplier", "HAT Staff", 1, "write", 1, validate=False)
+	for doctype in BACK_OFFICE_TABS:
+		move_fields(doctype)
+		restrict_tabs(doctype)
+
+
+# Hotels and distributors don't see the accounting and ERP tabs of their own Customer / Supplier
+# form: those fields move to a permission level only the back-office roles have, so they are
+# neither shown to them nor saved from them.
+BACK_OFFICE_TABS = {
+	"Supplier": ("accounting_tab", "tax_tab", "settings_tab"),
+	"Customer": ("accounting_tab", "tax_tab", "settings_tab", "sales_team_tab"),
+}
+BACK_OFFICE_PERMLEVEL = 2
+MARKETPLACE_ROLES = ("Hotel", "Distributor")
+# Fields they keep, moved out of those tabs: field -> the field it follows on the Details tab
+FIELD_MOVES = {
+	"Supplier": {"tax_id": "country"},  # the NIPT
+	"Customer": {"tax_id": "territory"},
+}
+
+
+def move_fields(doctype):
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	current = [field.fieldname for field in frappe.get_meta(doctype).fields]
+	order = list(current)
+	for fieldname, after in FIELD_MOVES.get(doctype, {}).items():
+		order.remove(fieldname)
+		order.insert(order.index(after) + 1, fieldname)
+	if order != current:
+		make_property_setter(
+			doctype,
+			None,
+			"field_order",
+			frappe.as_json(order),
+			"Data",
+			for_doctype=True,
+			validate_fields_for_doctype=False,
+		)
+
+
+def restrict_tabs(doctype):
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	in_tab = False
+	for field in frappe.get_meta(doctype).fields:
+		if field.fieldtype == "Tab Break":
+			in_tab = field.fieldname in BACK_OFFICE_TABS[doctype]
+		if in_tab and not field.fieldname.startswith("hat_") and field.permlevel != BACK_OFFICE_PERMLEVEL:
+			make_property_setter(
+				doctype,
+				field.fieldname,
+				"permlevel",
+				BACK_OFFICE_PERMLEVEL,
+				"Int",
+				validate_fields_for_doctype=False,
+			)
+		elif not in_tab and field.permlevel == BACK_OFFICE_PERMLEVEL:
+			# moved out of a back-office tab (FIELD_MOVES): open to hotels and distributors again
+			frappe.db.delete(
+				"Property Setter",
+				{"doc_type": doctype, "field_name": field.fieldname, "property": "permlevel"},
+			)
+			frappe.clear_cache(doctype=doctype)
+	# every other role keeps what it had on those fields
+	for perm in frappe.get_all(
+		"Custom DocPerm",
+		filters={"parent": doctype, "permlevel": 0, "read": 1, "role": ("not in", MARKETPLACE_ROLES)},
+		fields=["role", "write"],
+	):
+		if not frappe.db.exists(
+			"Custom DocPerm", {"parent": doctype, "role": perm.role, "permlevel": BACK_OFFICE_PERMLEVEL}
+		):
+			add_permission(doctype, perm.role, BACK_OFFICE_PERMLEVEL)
+		if perm.write:
+			update_permission_property(doctype, perm.role, BACK_OFFICE_PERMLEVEL, "write", 1, validate=False)
 
 
 WORKFLOWS = {
