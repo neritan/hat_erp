@@ -7,6 +7,16 @@ frappe.listview_settings["HAT Listing"] = {
 		}
 		return [__("Available"), "green", "availability,=,Available"];
 	},
+	formatters: {
+		// A listing priced on request stores 0: say so instead of showing a price of 0
+		price(value, df, doc) {
+			const html =
+				doc.price_type === "Price on Request"
+					? `<span class="text-muted">${__("Price on request")}</span>`
+					: frappe.format(value, df, null, doc);
+			return `<span class="ellipsis">${html}</span>`;
+		},
+	},
 	onload(listview) {
 		if (!frappe.user.has_role("Hotel")) return;
 		// Optional: coverage never hides listings unless the hotel asks for it

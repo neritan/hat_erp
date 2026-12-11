@@ -37,4 +37,11 @@ frappe.query_reports["Hatix Product Catalogue"] = {
 			fieldtype: "Check",
 		},
 	],
+	formatter(value, row, column, data, default_formatter) {
+		// A listing priced on request stores 0: say so instead of showing a price of 0
+		if (column.fieldname === "price" && data && data.price_type === "Price on Request") {
+			return `<span class="text-muted">${__("Price on request")}</span>`;
+		}
+		return default_formatter(value, row, column, data);
+	},
 };
