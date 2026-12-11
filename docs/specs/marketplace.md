@@ -42,7 +42,9 @@ commission and ratings work as today.
 
 ## Product vs listing
 - **Product** = ERPNext `Item` (code `HAT-<FB|KT|RM|TC|SV>-0001`, numbered per top-level category,
-  non-stock, purchase + sales item). Shared catalogue: one product, many distributors.
+  non-stock, purchase + sales item). The code is given automatically wherever the Item is made
+  (Create Product, imports, or the Item form with *Item Code* left empty); a code typed in the
+  Item form is kept. Shared catalogue: one product, many distributors.
 - **Listing** = one distributor's **offer** of one product. A distributor can have only one listing
   per product.
 - Distributors pick a product, or use **Create Product** (name incl. brand and pack size,

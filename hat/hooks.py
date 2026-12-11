@@ -153,6 +153,9 @@ override_doctype_dashboards = {
 
 # Hotels and distributors only see Hatix in the desk (see hat/navigation.py)
 doc_events = {
+	"Item": {
+		"before_insert": "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing.set_item_code",
+	},
 	"User": {
 		"before_validate": "hat.navigation.apply_module_profile",
 		"validate": "hat.users.validate",
