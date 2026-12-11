@@ -6,6 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt, today
 
+from hat.commission import clear_line_commissions, set_line_commissions
 from hat.hospitality_and_tourism_academy.doctype.hat_partnership.hat_partnership import (
 	get_active_partnership,
 	validate_party_group,
@@ -165,19 +166,21 @@ class HATOrderRequest(Document):
 	def set_partnership_and_commission(self):
 		partnership = get_active_partnership(self.distributor, self.hotel, self.transaction_date)
 		self.partnership = partnership.name if partnership else None
-		if partnership:
-			self.commission_type = partnership.commission_type
-			rate, fixed = partnership.commission_rate, partnership.commission_amount
-		else:
-			# Every registered party is a HAT partner: HAT's default rate applies
+		if not partnership:
+			# Every registered party is a HAT partner: Hatix's rates per category apply
 			self.commission_type = "HAT Default"
-			rate, fixed = frappe.db.get_single_value("HAT Settings", "default_commission_rate"), 0
+			set_line_commissions(self)
+			return
+		# The partnership's terms apply to the whole order (how they combine with the category
+		# rates is still to be decided, docs/specs/commission.md)
+		clear_line_commissions(self)
+		self.commission_type = partnership.commission_type
 		if self.commission_type == "None":
 			self.commission_amount = 0
 		elif self.commission_type == "Fixed Amount per Order":
-			self.commission_amount = flt(fixed)
+			self.commission_amount = flt(partnership.commission_amount)
 		else:
-			self.commission_amount = flt(self.total_amount) * flt(rate) / 100
+			self.commission_amount = flt(self.total_amount) * flt(partnership.commission_rate) / 100
 
 	def validate_rates(self):
 		missing = [str(item.idx) for item in self.items if not flt(item.rate)]

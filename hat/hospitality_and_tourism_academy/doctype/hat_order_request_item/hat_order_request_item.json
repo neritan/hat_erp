@@ -15,7 +15,13 @@
   "uom",
   "rate",
   "listing_discount",
-  "amount"
+  "amount",
+  "commission_section",
+  "commission_base_rate",
+  "commission_source",
+  "commission_column",
+  "commission_rate",
+  "commission_amount"
  ],
  "fields": [
   {
@@ -83,12 +89,55 @@
    "in_list_view": 1,
    "label": "Amount",
    "read_only": 1
+  },
+  {
+   "fieldname": "commission_section",
+   "fieldtype": "Section Break",
+   "label": "Hatix Commission",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "commission_base_rate",
+   "fieldtype": "Percent",
+   "label": "Base Rate",
+   "permlevel": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "commission_source",
+   "fieldtype": "Data",
+   "label": "Rate From",
+   "permlevel": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "commission_column",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "commission_rate",
+   "fieldtype": "Percent",
+   "label": "Commission Rate",
+   "permlevel": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "commission_amount",
+   "fieldtype": "Currency",
+   "label": "Commission",
+   "permlevel": 1,
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "grid_page_length": 50,
  "istable": 1,
  "links": [],
- "modified": "2026-11-28 17:00:00.000000",
+ "modified": "2026-12-11 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hospitality and Tourism Academy",
  "name": "HAT Order Request Item",

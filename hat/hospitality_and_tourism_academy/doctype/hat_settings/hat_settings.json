@@ -5,7 +5,7 @@
  "engine": "InnoDB",
  "issingle": 1,
  "field_order": [
-  "default_commission_rate",
+  "general_tab",
   "cart_section",
   "cart_expiry_days",
   "website_section",
@@ -21,15 +21,19 @@
   "theme_column",
   "theme_gradient_start",
   "theme_gradient_end",
-  "theme_accent"
+  "theme_accent",
+  "commission_tab",
+  "commission_rates_section",
+  "default_commission_rate",
+  "category_commissions",
+  "commission_reductions_section",
+  "commission_reductions"
  ],
  "fields": [
   {
-   "fieldname": "default_commission_rate",
-   "fieldtype": "Percent",
-   "label": "Default Commission Rate",
-   "default": "0",
-   "description": "Hatix commission on order requests that have no active partnership. Every registered hotel and distributor is a Hatix partner; set the rate once Hatix decides it."
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
   },
   {
    "fieldname": "cart_section",
@@ -132,10 +136,46 @@
    "label": "Links and focus",
    "default": "#4f46e5",
    "depends_on": "eval:doc.theme_enabled"
+  },
+  {
+   "fieldname": "commission_tab",
+   "fieldtype": "Tab Break",
+   "label": "Commission"
+  },
+  {
+   "fieldname": "commission_rates_section",
+   "fieldtype": "Section Break",
+   "label": "Commission by Category",
+   "description": "Hatix commission paid by the distributor, on order amounts without VAT. A distributor's agreed rates (Commission tab of the distributor) win over these."
+  },
+  {
+   "fieldname": "default_commission_rate",
+   "fieldtype": "Percent",
+   "label": "Default Commission Rate",
+   "default": "0",
+   "description": "Used for categories that have no commission rate below, when the order has no active partnership."
+  },
+  {
+   "fieldname": "category_commissions",
+   "fieldtype": "Table",
+   "label": "Category Rates",
+   "options": "HAT Category Commission"
+  },
+  {
+   "fieldname": "commission_reductions_section",
+   "fieldtype": "Section Break",
+   "label": "Reduction by Order Amount",
+   "description": "Large orders get a lower rate: the row with the highest amount not above the order total applies to every line of the order."
+  },
+  {
+   "fieldname": "commission_reductions",
+   "fieldtype": "Table",
+   "label": "Reductions",
+   "options": "HAT Commission Reduction"
   }
  ],
  "links": [],
- "modified": "2026-12-01 12:31:44.911961",
+ "modified": "2026-12-11 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hospitality and Tourism Academy",
  "name": "HAT Settings",

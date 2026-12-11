@@ -270,6 +270,36 @@ def get_custom_fields():
 				depends_on=distributor_only,
 			),
 			dict(fieldname="hat_profile_html", fieldtype="HTML", insert_after="hat_profile_tab"),
+			# Commission agreed with the distributor per category (docs/specs/commission.md): HAT staff
+			# edit it, the distributor reads it, hotels don't see it (permission level 1)
+			dict(
+				fieldname="hat_commission_tab",
+				fieldtype="Tab Break",
+				label="Commission",
+				insert_after="hat_profile_html",
+				depends_on=distributor_only,
+				permlevel=1,
+			),
+			dict(
+				fieldname="hat_commission_rates",
+				fieldtype="Table",
+				label="Agreed Commission Rates",
+				options="HAT Category Commission",
+				insert_after="hat_commission_tab",
+				permlevel=1,
+				description="Rates agreed with this distributor. They win over the category rates in Hatix "
+				"Settings, for the category and every category under it.",
+			),
+			dict(
+				fieldname="hat_commission_reductions",
+				fieldtype="Table",
+				label="Agreed Reductions by Order Amount",
+				options="HAT Commission Reduction",
+				insert_after="hat_commission_rates",
+				permlevel=1,
+				description="If this distributor has rows here, they replace the reductions in Hatix "
+				"Settings for its orders.",
+			),
 		],
 		# The one hotel or distributor a marketplace user belongs to (see hat/users.py). Shown and
 		# required by role through hat.users.needs_structure in hat.bundle.js.
@@ -412,6 +442,9 @@ def set_role_permissions():
 	if not frappe.db.exists("Custom DocPerm", {"parent": "Supplier", "role": "HAT Staff", "permlevel": 1}):
 		add_permission("Supplier", "HAT Staff", 1)
 	update_permission_property("Supplier", "HAT Staff", 1, "write", 1, validate=False)
+	# Distributors read their agreed commission rates (and see "Verified by Hatix"), read-only
+	if not frappe.db.exists("Custom DocPerm", {"parent": "Supplier", "role": "Distributor", "permlevel": 1}):
+		add_permission("Supplier", "Distributor", 1)
 	for doctype in BACK_OFFICE_TABS:
 		move_fields(doctype)
 		restrict_tabs(doctype)
