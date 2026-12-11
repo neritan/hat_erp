@@ -13,6 +13,7 @@
 | Hotel navigation: listing profile and product profile | [hotel-navigation.md](hotel-navigation.md) | built on `hotel_listing_navigation` — awaiting HAT review |
 | Website: public pages, join requests, contact | [website.md](website.md) | built on `hatix_website` — awaiting HAT review |
 | Desk theme: the website's look inside the app | [desk-theme.md](desk-theme.md) | building on `hatix_desk_theme` |
+| Commission model: rate per category, agreed rates and reductions per distributor, reduction by order amount | [commission.md](commission.md) | built on `HAT-126-Hatix-Commission-Model` — awaiting HAT review |
 
 ## Decisions log
 | Date | Decision |
@@ -44,3 +45,9 @@
 | 2026-11-29 | Hotels see only read-only profiles: the listing profile and the product profile (product = item, all its offers with variant chips); listing and item forms redirect hotels to them (the lists stay; a row opens the profile) |
 | 2026-11-29 | Website inside the HAT app: marketing pages + join requests approved by HAT staff; Albanian first with an English switch; style of neritan.tech; no prices or listings in public |
 | 2026-12-01 | Desk theme from the website for every user (light mode): Geist, slate greys, gradient primary buttons; dark mode stays Frappe's |
+| 2026-12-11 | Commission is paid by the distributor and computed on amounts without VAT (listing prices are without VAT) |
+| 2026-12-11 | Commission rate per product category (Item Group, inherited down the tree), set in Hatix Settings → Commission; a rate agreed per distributor and category in the distributor's Commission tab wins |
+| 2026-12-11 | Large orders get a lower rate: Hatix Settings rows "from order amount → coefficient"; rate × (1 − coefficient), e.g. 8% with 0.09 → 7.28%; also applies to agreed distributor rates |
+| 2026-12-11 | A distributor can also have its own reductions by order amount (Commission tab); when it has any, they replace Hatix Settings' reductions for its orders |
+| 2026-12-11 | Distributors see the commission on every own order and their agreed rates (read-only); hotels see none |
+| 2026-12-11 | Partnership commission terms stay as they are for now; how they combine with category rates is decided later |

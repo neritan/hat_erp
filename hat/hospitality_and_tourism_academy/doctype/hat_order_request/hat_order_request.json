@@ -28,6 +28,7 @@
   "commission_type",
   "column_break_2",
   "commission_amount",
+  "commission_coefficient",
   "notes_section",
   "notes"
  ],
@@ -173,6 +174,16 @@
    "read_only": 1
   },
   {
+   "fieldname": "commission_coefficient",
+   "fieldtype": "Float",
+   "label": "Reduction Coefficient",
+   "precision": "3",
+   "permlevel": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Reduction for the order amount applied to every line's rate (Hatix Settings)."
+  },
+  {
    "collapsible": 1,
    "fieldname": "notes_section",
    "fieldtype": "Section Break",
@@ -186,7 +197,7 @@
  ],
  "grid_page_length": 50,
  "links": [],
- "modified": "2026-11-23 20:29:08.053660",
+ "modified": "2026-12-11 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hospitality and Tourism Academy",
  "name": "HAT Order Request",

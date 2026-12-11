@@ -22,6 +22,11 @@ class HATSettings(Document):
 
 	_DOCTYPE_NAME = "HAT Settings"
 
+	def validate(self):
+		from hat.commission import validate_settings
+
+		validate_settings(self)
+
 	def on_update(self):
 		from hat.theme import on_settings_update
 
