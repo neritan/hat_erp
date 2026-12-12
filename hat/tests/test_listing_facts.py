@@ -6,7 +6,7 @@ from frappe.model.workflow import apply_workflow
 from frappe.tests import IntegrationTestCase
 
 from hat.hospitality_and_tourism_academy.doctype.hat_listing import hat_listing as marketplace
-from hat.tests.test_cart import make_distributor, make_hotel, make_listing, make_user
+from hat.tests.test_cart import make_distributor, make_file, make_hotel, make_listing, make_user
 
 PREFIX = "_Test HAT Facts"
 FOOD, CHEMICAL, OTHER = "Brumëra & Bukë", "Kimikate & Detergjente", "Mjete Pastrimi"
@@ -66,6 +66,7 @@ class TestListingFacts(IntegrationTestCase):
 				self.listing("Wrong", **values)
 
 	def test_hotels_see_facts_and_documents(self):
+		data_sheet = make_file(self, "croissant.pdf", is_private=1)
 		doc = self.listing(
 			"Croissant",
 			pieces_per_unit=48,
@@ -75,13 +76,13 @@ class TestListingFacts(IntegrationTestCase):
 			allergens=[{"allergen": "Gluten"}, {"allergen": "Milk"}],
 			may_contain=[{"allergen": "Nuts"}],
 			dietary_tags=[{"dietary_tag": "Vegetarian"}],
-			data_sheet="/private/files/croissant.pdf",
+			data_sheet=data_sheet,
 		)
 		frappe.set_user(self.chef)
 		offer = marketplace.get_listing_profile(doc.name)["offer"]
 		self.assertEqual(
 			(offer.pieces_per_unit, offer.country_of_origin, offer.barcode, offer.data_sheet),
-			(48, "Italy", GOOD_EAN, "/private/files/croissant.pdf"),
+			(48, "Italy", GOOD_EAN, data_sheet),
 		)
 		self.assertEqual((offer.allergens, offer.may_contain), (["Gluten", "Milk"], ["Nuts"]))
 		self.assertEqual(offer.dietary_tags, ["Vegetarian"])

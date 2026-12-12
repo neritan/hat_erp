@@ -6,6 +6,9 @@ from frappe.desk.query_report import run
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, today
 
+from hat.hospitality_and_tourism_academy.report.hatix_daily_activities.hatix_daily_activities import (
+	execute as daily_activities,
+)
 from hat.tests.test_cart import make_distributor, make_hotel, make_listing, make_user
 
 PREFIX = "_Test HAT Report"
@@ -73,8 +76,9 @@ class TestReports(IntegrationTestCase):
 		self.assertEqual(day["order_value"], 10000 + 500 + 2000)
 
 	def test_daily_activities_period_is_limited(self):
+		# Called directly: Frappe's report runner would also write the refusal to the Error Log
 		with self.assertRaises(frappe.ValidationError):
-			run("Hatix Daily Activities", filters={"from_date": add_days(today(), -400), "to_date": today()})
+			daily_activities({"from_date": add_days(today(), -400), "to_date": today()})
 
 	def test_product_catalogue_filters(self):
 		rows = report("Hatix Product Catalogue", {"distributor": self.dist_x})
