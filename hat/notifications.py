@@ -2,7 +2,8 @@
 
 Each notification is a Notification Log for every enabled user of the hotel or distributor
 concerned (found through their User Permission), except the user who caused it. Frappe shows it in
-the bell, and also emails it once the site has an outgoing email account.
+the bell. Frappe never emails an Alert, so HAT also emails each one, unless the user turned email
+notifications off or the site has no outgoing email account.
 
 What sends what:
 - HAT Order Request: a new order to the distributor; every later status change to both sides.
@@ -13,6 +14,8 @@ What sends what:
 
 import frappe
 from frappe import _
+from frappe.desk.doctype.notification_log.notification_log import send_notification_email
+from frappe.desk.doctype.notification_settings.notification_settings import is_email_notifications_enabled
 
 
 def users_of(doctype, names):
@@ -27,7 +30,7 @@ def users_of(doctype, names):
 
 def notify(users, doc, subject):
 	for user in set(users) - {frappe.session.user}:
-		frappe.get_doc(
+		log = frappe.get_doc(
 			{
 				"doctype": "Notification Log",
 				"for_user": user,
@@ -38,6 +41,25 @@ def notify(users, doc, subject):
 				"subject": subject,
 			}
 		).insert(ignore_permissions=True)
+		email(log)
+
+
+def can_send_email():
+	"""Whether the site has an outgoing email account to send from."""
+	return bool(
+		frappe.conf.get("mail_server")
+		or frappe.db.exists("Email Account", {"enable_outgoing": 1, "default_outgoing": 1})
+	)
+
+
+def email(log):
+	"""Email a notification to its user, with the subject and a link to the document."""
+	if not can_send_email() or not is_email_notifications_enabled(log.for_user):
+		return
+	try:
+		send_notification_email(log)
+	except frappe.OutgoingEmailError:
+		log.log_error(_("Failed to send notification email"))
 
 
 def order_status_changed(doc):

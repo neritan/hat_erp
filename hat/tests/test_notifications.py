@@ -1,6 +1,8 @@
 # Copyright (c) 2026, HAT and Contributors
 # See license.txt
 
+from unittest.mock import patch
+
 import frappe
 from frappe.model.workflow import apply_workflow
 from frappe.tests import IntegrationTestCase
@@ -157,3 +159,42 @@ class TestNotifications(IntegrationTestCase):
 		self.assertIn("not selected", inbox(self.loser_user, lost)[-1])
 		order = frappe.get_doc("HAT Order Request", {"quote": won.name})
 		self.assertIn("New order", inbox(self.dist_user, order)[-1])
+
+	# Email
+
+	def emailed_users(self, can_send=True):
+		"""Place an order and return who was emailed (the sending itself is replaced)."""
+		with (
+			patch("hat.notifications.can_send_email", return_value=can_send),
+			patch("hat.notifications.send_notification_email") as send,
+		):
+			order = self.place_order()
+		return order, [call.args[0].for_user for call in send.call_args_list]
+
+	def set_email_notifications(self, user, enabled):
+		frappe.set_user("Administrator")
+		if not frappe.db.exists("Notification Settings", user):
+			frappe.get_doc({"doctype": "Notification Settings", "name": user}).insert(ignore_permissions=True)
+		frappe.db.set_value("Notification Settings", user, "enable_email_notifications", enabled)
+
+	def test_each_notification_is_also_emailed(self):
+		self.set_email_notifications(self.dist_user, 1)
+		order, emailed = self.emailed_users()
+		self.assertEqual(
+			emailed, [self.dist_user], "the distributor is emailed, the hotel that ordered is not"
+		)
+		self.assertEqual(len(inbox(self.dist_user, order)), 1, "the bell still gets it")
+
+	def test_no_email_when_the_user_turned_email_notifications_off(self):
+		self.set_email_notifications(self.dist_user, 0)
+		try:
+			order, emailed = self.emailed_users()
+		finally:
+			self.set_email_notifications(self.dist_user, 1)
+		self.assertEqual(emailed, [])
+		self.assertEqual(len(inbox(self.dist_user, order)), 1, "the bell still gets it")
+
+	def test_no_email_without_an_outgoing_email_account(self):
+		order, emailed = self.emailed_users(can_send=False)
+		self.assertEqual(emailed, [])
+		self.assertEqual(len(inbox(self.dist_user, order)), 1)
