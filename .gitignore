@@ -57,3 +57,6 @@ jspm_packages/
 
 # End-to-end agent kit, kept local
 e2e/
+
+# Load test of the dev application (HAT-128), kept local
+load_test/
