@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 import frappe
+from frappe.tests import IntegrationTestCase
 
 from hat import theme
 
@@ -66,3 +67,17 @@ class TestTheme(unittest.TestCase):
 			theme.boot(bootinfo)
 		self.assertTrue(bootinfo.hat_theme["enabled"])
 		self.assertIn("--hx-end:#000000;", bootinfo.hat_theme["css"])
+
+
+class TestThemeSettings(IntegrationTestCase):
+	def test_changing_the_theme_in_settings_saves(self):
+		"""Saving a theme change clears the caches (it used to fail: frappe.clear_website_cache does
+		not exist, so the save, and installing HAT on a new site, raised AttributeError)."""
+		settings = frappe.get_single("HAT Settings")
+		before = settings.theme_accent
+		settings.theme_accent = "#123456" if before != "#123456" else "#654321"
+		with patch("hat.theme.clear_website_cache") as clear:
+			settings.save()
+		clear.assert_called_once()
+		settings.theme_accent = before
+		settings.save()

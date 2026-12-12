@@ -49,3 +49,8 @@ class TestItemCode(IntegrationTestCase):
 		field = frappe.get_meta("Item").get_field("item_code")
 		self.assertFalse(field.reqd)
 		self.assertIn("HAT-FB-0001", field.description)
+
+	def test_item_code_stays_optional_after_saving_stock_settings(self):
+		"""ERPNext makes Item Code required again whenever Stock Settings are saved."""
+		frappe.get_single("Stock Settings").save()
+		self.assertFalse(frappe.get_meta("Item").get_field("item_code").reqd)

@@ -159,6 +159,10 @@ doc_events = {
 	"Supplier": {
 		"validate": "hat.commission.validate_distributor",
 	},
+	# Saving Stock Settings makes ERPNext reset Item Code to required: put HAT's field settings back
+	"Stock Settings": {
+		"on_update": "hat.install.restore_field_properties",
+	},
 	"User": {
 		"before_validate": "hat.navigation.apply_module_profile",
 		"validate": "hat.users.validate",
@@ -277,7 +281,7 @@ override_doctype_class = {
 # Testing
 # -------
 
-# before_tests = "hat.install.before_tests"
+before_tests = "hat.install.before_tests"
 
 # Extend DocType Class
 # ------------------------------

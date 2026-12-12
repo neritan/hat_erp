@@ -9,6 +9,7 @@ Spec: docs/specs/desk-theme.md
 import re
 
 import frappe
+from frappe.website.utils import clear_website_cache
 
 DEFAULTS = frappe._dict(
 	theme_enabled=1,
@@ -113,4 +114,4 @@ def on_settings_update(doc, method=None):
 	"""HAT Settings on_update: every user gets the new theme on their next page load."""
 	if any(doc.has_value_changed(key) for key in DEFAULTS):
 		frappe.cache.delete_key("bootinfo")
-		frappe.clear_website_cache()
+		clear_website_cache()

@@ -1,0 +1,36 @@
+# Run the HAT app tests (bench run-tests --app hat) inside the HAT image, on a new site in a
+# throwaway MariaDB, the same Frappe and ERPNext versions as dev. Runs on every pull request to
+# dev, and before every deploy (deploy-dev.yml calls it): a failing test stops the deploy.
+# Locally: ci/test-in-docker.sh
+name: Tests
+
+on:
+  pull_request:
+    branches: [dev]
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      # Same Dockerfile and ERPNext version (its ERPNEXT_VERSION default) as the deploy; the
+      # layer cache is shared with deploy-dev.yml's build, so the second build is quick.
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: hat:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Run the app tests
+        run: ci/test-in-docker.sh hat:test
