@@ -20,6 +20,34 @@ def after_install():
 	setup_navigation()
 
 
+def before_tests():
+	"""bench run-tests: a new site (CI) hasn't been through the setup wizard, so ERPNext's basics
+	(units of measure, a company, the fiscal year) are missing. Complete it, as every real Hatix site
+	has been. Does nothing on a site that is already set up."""
+	if frappe.is_setup_complete():
+		return
+	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
+
+	year = frappe.utils.getdate().year
+	setup_complete(
+		{
+			"language": "English",
+			"country": "Albania",
+			"timezone": "Europe/Tirane",
+			"currency": "ALL",
+			"full_name": "Test Admin",
+			"email": "test.admin@example.com",
+			"password": frappe.generate_hash(length=16),
+			"company_name": "_Test Hatix",
+			"company_abbr": "_TH",
+			"chart_of_accounts": "Standard",
+			"fy_start_date": f"{year}-01-01",
+			"fy_end_date": f"{year}-12-31",
+		}
+	)
+	frappe.db.commit()  # nosemgrep: the test site keeps its setup for the whole run
+
+
 def after_migrate():
 	setup()
 	# After the model sync, so a new site already has its modules and the HAT roles.
@@ -94,6 +122,12 @@ def set_doctype_properties():
 			make_property_setter(
 				doctype, fieldname, prop, value, property_type, validate_fields_for_doctype=False
 			)
+
+
+def restore_field_properties(doc=None, method=None):
+	"""Stock Settings on_update: ERPNext sets Item Code back to required when items are named by
+	code (erpnext.utilities.naming.set_by_naming_series); HAT keeps it optional (HAT-125)."""
+	set_doctype_properties()
 
 
 def create_roles():

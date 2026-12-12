@@ -21,12 +21,15 @@ def tab_fields(doctype, tab):
 	return fields
 
 
-def first_tab(doctype):
-	fields = []
+def details_tab(doctype):
+	"""Fields of the form's Details tab. Frappe 17 opens with it (no Tab Break before its fields);
+	Frappe 16 has an Overview tab first, then the details_tab break."""
+	fields, tab = [], "details_tab"
 	for field in frappe.get_meta(doctype).fields:
 		if field.fieldtype == "Tab Break":
-			break
-		fields.append(field.fieldname)
+			tab = field.fieldname
+		elif tab == "details_tab":
+			fields.append(field.fieldname)
 	return fields
 
 
@@ -60,7 +63,7 @@ class TestBackOfficeTabs(IntegrationTestCase):
 						field.permlevel, BACK_OFFICE_PERMLEVEL, f"{doctype} {tab}: {field.fieldname}"
 					)
 
-	def test_nipt_and_distributor_details_on_the_first_tab(self):
+	def test_nipt_and_distributor_details_on_the_details_tab(self):
 		for fieldname in (
 			"tax_id",
 			"hat_distributor_section",
@@ -68,8 +71,8 @@ class TestBackOfficeTabs(IntegrationTestCase):
 			"hat_coverage",
 			"hat_minimum_order",
 		):
-			self.assertIn(fieldname, first_tab("Supplier"))
-		self.assertIn("tax_id", first_tab("Customer"))
+			self.assertIn(fieldname, details_tab("Supplier"))
+		self.assertIn("tax_id", details_tab("Customer"))
 		for doctype in BACK_OFFICE_TABS:
 			field = frappe.get_meta(doctype).get_field("tax_id")
 			self.assertEqual(field.permlevel, 0)

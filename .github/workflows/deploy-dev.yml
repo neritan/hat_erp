@@ -17,6 +17,13 @@ env:
   IMAGE: neritan/hat
 
 jobs:
+  # The app tests (tests.yml) run alongside the build; the deploy waits for both, so a failing
+  # test stops it without making the deploy wait for the tests before building.
+  test:
+    uses: ./.github/workflows/tests.yml
+    permissions:
+      contents: read
+
   build:
     # The Hetzner dev server is x86_64. For an Arm (CAX) server use ubuntu-24.04-arm and linux/arm64.
     runs-on: ubuntu-latest
@@ -45,7 +52,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   deploy:
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       contents: read
