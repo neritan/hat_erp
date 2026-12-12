@@ -88,8 +88,8 @@ Verified 2026-10-09 on test data as real Hotel / Distributor users (32 checks, r
 ## Open questions
 1. Should distributors see how many quotes a request already has? (Now: yes, the count only.)
 2. Should the hotel see quotes only after the deadline (sealed until opening)? (Now: as soon as submitted.)
-3. Email notifications in addition to in-app ones?
+3. ~~Email notifications in addition to in-app ones?~~ Yes, since HAT-87 (2026-12-12): every in-app notification is also emailed.
 
 ## Out of scope (this version)
-Email notifications, counter-offers / negotiation rounds, partial quantities per line, attachments
+Counter-offers / negotiation rounds, partial quantities per line, attachments
 on quotes, automatic award.

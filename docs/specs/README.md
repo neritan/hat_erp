@@ -51,3 +51,4 @@
 | 2026-12-11 | A distributor can also have its own reductions by order amount (Commission tab); when it has any, they replace Hatix Settings' reductions for its orders |
 | 2026-12-11 | Distributors see the commission on every own order and their agreed rates (read-only); hotels see none |
 | 2026-12-11 | Partnership commission terms stay as they are for now; how they combine with category rates is decided later |
+| 2026-12-12 | Every in-app notification (orders, quotes, reviews, join requests, contact messages) is also emailed from noreply@hatix.al through the Google Workspace SMTP relay, unless the user turned email notifications off |
