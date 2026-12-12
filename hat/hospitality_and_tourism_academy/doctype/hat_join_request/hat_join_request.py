@@ -11,6 +11,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from hat.notifications import can_send_email
 from hat.website import notify_staff
 
 
@@ -134,7 +135,8 @@ class HATJoinRequest(Document):
 				"first_name": self.first_name,
 				"last_name": self.last_name,
 				"mobile_no": self.phone,
-				"send_welcome_email": 1,
+				# Without an outgoing email account Frappe can't send it and logs an error instead
+				"send_welcome_email": int(can_send_email()),
 				"roles": [{"role": self.join_as}],
 				"hat_hotel" if hotel else "hat_distributor": party.name,
 			}
@@ -147,7 +149,7 @@ class HATJoinRequest(Document):
 		self.user = user.name
 		self.save()
 
-		if not frappe.db.exists("Email Account", {"enable_outgoing": 1, "default_outgoing": 1}):
+		if not user.send_welcome_email:
 			frappe.msgprint(
 				_(
 					"No outgoing email account is set up, so the welcome email can't be sent. Send {0} a password reset link once email works."

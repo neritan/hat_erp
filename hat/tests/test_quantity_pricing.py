@@ -170,4 +170,6 @@ class TestMarketplaceFilters(IntegrationTestCase):
 			self.products(distributor=self.beta),
 			{f"{PREFIX} Bathrobe": [self.beta], f"{PREFIX} Slippers": [self.beta]},
 		)
-		self.assertEqual(self.products()[f"{PREFIX} Bathrobe"], sorted([self.alpha, self.beta]))
+		# Without the distributor filter both offers show. Searched by the test prefix, so the result
+		# doesn't depend on how many real listings rank before them.
+		self.assertEqual(self.products(search=PREFIX)[f"{PREFIX} Bathrobe"], sorted([self.alpha, self.beta]))

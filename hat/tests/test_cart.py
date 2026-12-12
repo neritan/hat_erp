@@ -345,6 +345,49 @@ def make_listing(distributor, product, item_group, price, minimum_qty=1):
 	)
 
 
+# The smallest valid PNG (1 x 1 pixel)
+PNG = bytes.fromhex(
+	"89504e470d0a1a0a0000000d4948445200000001000000010806000000"
+	"1f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4c50000000049454e44ae426082"
+)
+
+
+def blank_pdf():
+	from io import BytesIO
+
+	from pypdf import PdfWriter
+
+	writer, buffer = PdfWriter(), BytesIO()
+	writer.add_blank_page(width=72, height=72)
+	writer.write(buffer)
+	return buffer.getvalue()
+
+
+def make_file(test, file_name, is_private=0):
+	"""A real file for a test document's Attach field (Frappe attaches it on save and logs an
+	error when it isn't on disk). Deleted, with the copies attached to documents, when the test ends."""
+	if file_name.endswith(".png"):
+		content = PNG
+	elif file_name.endswith(".pdf"):
+		content = blank_pdf()
+	else:
+		content = f"{test.id()} {file_name}".encode()
+	url = (
+		frappe.get_doc(
+			{"doctype": "File", "file_name": file_name, "content": content, "is_private": is_private}
+		)
+		.insert(ignore_permissions=True)
+		.file_url
+	)
+
+	def delete():
+		for name in frappe.get_all("File", filters={"file_url": url}, pluck="name"):
+			frappe.delete_doc("File", name, ignore_permissions=True, force=True)
+
+	test.addCleanup(delete)
+	return url
+
+
 def make_user(email, role, structure=None):
 	"""A test user; `structure` is the hotel (Hotel role) or distributor (Distributor role) it
 	belongs to. hat.users creates the matching User Permission."""
