@@ -17,6 +17,7 @@ from hat.hospitality_and_tourism_academy.doctype.hat_partnership.hat_partnership
 	hidden_from as partnerships_hidden,
 )
 from hat.setup.catalogue import CATEGORY_CODES
+from hat.verification import badge_name
 
 MARKETPLACE_CURRENCY = "ALL"
 MAX_GALLERY_IMAGES = 10
@@ -122,8 +123,8 @@ class HATListing(Document):
 		if self.published and not frappe.db.get_value("Supplier", self.distributor, "hat_verified"):
 			frappe.throw(
 				_(
-					"Only distributors verified by Hatix can publish listings. Untick Published to save it, and ask Hatix to verify {0}."
-				).format(frappe.bold(self.distributor_name or self.distributor))
+					"Only distributors with the {0} badge can publish listings. Untick Published to save it, and apply for the badge from the dashboard of {1}."
+				).format(_(badge_name()), frappe.bold(self.distributor_name or self.distributor))
 			)
 		self.validate_discount()
 		if len(self.gallery) > MAX_GALLERY_IMAGES:

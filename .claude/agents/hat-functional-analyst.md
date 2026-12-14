@@ -69,7 +69,7 @@ design for it unless HAT asks.
   - *Price on Quantity* (2026-11-16): rows of "from quantity → price per unit". The whole
     quantity gets the price of its range, and the partnership discount applies on top. See
     `docs/specs/quantity-pricing.md`.
-- **No moderation**: listings go live immediately, but only distributors *Verified by HAT*
+- **No moderation**: listings go live immediately, but only distributors *Verified by HATix*
   (`Supplier.hat_verified`, set by staff only) can publish. Unverified distributors' listings wait
   unpublished. The verified badge is readable by everyone.
 - **Search and filters** (2026-11-16): search matches products only (name or code), not
@@ -195,7 +195,7 @@ business**, so it never appears to hotels.
 - **Hotels**: geolocation (lat/long, city, region), star rating; others to explore together
   (e.g. rooms, chain, type: hotel/resort/restaurant/bar).
 - **Distributors**: product categories they serve, **delivery coverage** (`HAT Coverage Area`),
-  *Verified by HAT*, and a **service rating** that hotels give them.
+  *Verified by HATix*, and a **service rating** that hotels give them.
 
 ### Product & service catalogue
 The full category tree is in `docs/product_categories.md` (source: `Pema e produkteve ERP.doc`,

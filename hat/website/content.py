@@ -18,7 +18,7 @@ EN = {
 		"menu": "Menu",
 	},
 	"footer": {
-		"tagline": "The official HoReCa B2B platform. Powered and verified by HAT.",
+		"tagline": "The official HoReCa B2B platform. Powered and verified by HATix.",
 		"pages": "Hatix",
 		"legal": "Legal",
 		"contact": "Contact",
@@ -32,10 +32,10 @@ EN = {
 	},
 	"home": {
 		"title": "Hatix: the B2B marketplace for HoReCa in Albania",
-		"description": "Hatix connects hotels, restaurants, cafés and caterers directly with certified distributors. Wholesale prices, guaranteed quality, powered and verified by HAT.",
+		"description": "Hatix connects hotels, restaurants, cafés and caterers directly with certified distributors. Wholesale prices, guaranteed quality, powered and verified by HATix.",
 		"kicker": "The official HoReCa B2B platform · Powered by HAT",
 		"heading": "The future of HoReCa B2B sourcing.",
-		"intro": "The platform that is changing how the HoReCa sector in Albania gets its supplies: certified distributors, direct wholesale prices, and every business verified by HAT.",
+		"intro": "The platform that is changing how the HoReCa sector in Albania gets its supplies: certified distributors, direct wholesale prices, and every business verified by HATix.",
 		"cta_hotel": "Join as a HoReCa business",
 		"cta_distributor": "Join as a distributor",
 		"problem_heading": "Why should a business source on Hatix?",
@@ -61,11 +61,11 @@ EN = {
 		"steps": [
 			{
 				"title": "Distributors",
-				"text": "Selected suppliers with wholesale goods, certified and verified by HAT.",
+				"text": "Selected suppliers with wholesale goods, certified and verified by HATix.",
 			},
 			{
 				"title": "The Hatix platform",
-				"text": "Verified by HAT: compare offers and manage your orders securely, all in one place.",
+				"text": "Verified by HATix: compare offers and manage your orders securely, all in one place.",
 			},
 			{
 				"title": "Your business",
@@ -92,7 +92,7 @@ EN = {
 			{
 				"icon": "badge-check",
 				"title": "Certified distributors",
-				"text": "Only distributors certified and verified by HAT, licensed to high trade standards.",
+				"text": "Only distributors certified and verified by HATix, licensed to high trade standards.",
 			},
 			{
 				"icon": "id-card",
@@ -101,7 +101,7 @@ EN = {
 			},
 			{
 				"icon": "shield-check",
-				"title": "Verified by HAT",
+				"title": "Verified by HATix",
 				"text": "Every registration is verified directly by HAT. Reliability, security and high standards in every transaction.",
 			},
 		],
@@ -173,14 +173,14 @@ EN = {
 		"description": "Join the secure HoReCa supply chain ecosystem: reach hotels, restaurants and cafés across Albania as a distributor certified by HAT.",
 		"kicker": "For distributors",
 		"heading": "Become part of the secure HoReCa ecosystem.",
-		"intro": "Hatix connects selected distributors directly with hotels, restaurants and cafés. Only distributors certified and verified by HAT.",
+		"intro": "Hatix connects selected distributors directly with hotels, restaurants and cafés. Only distributors certified and verified by HATix.",
 		"cta": "Join as a distributor",
 		"features_heading": "What you get",
 		"features": [
 			{
 				"icon": "badge-check",
 				"title": "Certified by HAT",
-				"text": "Your listings carry the badge of a distributor certified and verified by HAT, in a market that is 100% B2B.",
+				"text": "Your listings carry the badge of a distributor certified and verified by HATix, in a market that is 100% B2B.",
 			},
 			{
 				"icon": "store",
@@ -212,7 +212,7 @@ EN = {
 		"faq": [
 			{
 				"q": "Who can sell on Hatix?",
-				"a": "Only distributors certified and verified by HAT: genuine distributors for the HoReCa sector, licensed to high trade standards, with full quality certification before acceptance and a proven history.",
+				"a": "Only distributors certified and verified by HATix: genuine distributors for the HoReCa sector, licensed to high trade standards, with full quality certification before acceptance and a proven history.",
 			},
 			{"q": "What does it cost?", "a": "We agree the commercial terms with you when you join."},
 			{
@@ -227,9 +227,9 @@ EN = {
 	},
 	"about": {
 		"title": "About Hatix",
-		"description": "Hatix is the official HoReCa B2B platform, powered and verified by HAT.",
+		"description": "Hatix is the official HoReCa B2B platform, powered and verified by HATix.",
 		"kicker": "About",
-		"heading": "Powered and verified by HAT.",
+		"heading": "Powered and verified by HATix.",
 		"intro": "Reliability, security and high standards in every transaction for the HoReCa sector.",
 		"sections": [
 			{
@@ -481,7 +481,7 @@ SQ = {
 		"menu": "Menu",
 	},
 	"footer": {
-		"tagline": "Platforma zyrtare B2B HoReCa. Mundësuar dhe verifikuar nga HAT.",
+		"tagline": "Platforma zyrtare B2B HoReCa. Mundësuar dhe verifikuar nga HATix.",
 		"pages": "Hatix",
 		"legal": "Ligjore",
 		"contact": "Kontakt",
@@ -495,10 +495,10 @@ SQ = {
 	},
 	"home": {
 		"title": "Hatix: tregu B2B për HoReCa në Shqipëri",
-		"description": "Hatix lidh drejtpërdrejt hotelet, restorantet, kafenetë dhe catering-un me distributorë të certifikuar. Çmime me shumicë, cilësi e garantuar, mundësuar dhe verifikuar nga HAT.",
+		"description": "Hatix lidh drejtpërdrejt hotelet, restorantet, kafenetë dhe catering-un me distributorë të certifikuar. Çmime me shumicë, cilësi e garantuar, mundësuar dhe verifikuar nga HATix.",
 		"kicker": "Platforma zyrtare B2B HoReCa · Mundësuar nga HAT",
 		"heading": "E ardhmja e furnizimit B2B për HoReCa.",
-		"intro": "Platforma që po ndryshon mënyrën se si furnizohet sektori HoReCa në Shqipëri: distributorë të certifikuar, çmime direkte me shumicë dhe çdo biznes i verifikuar nga HAT.",
+		"intro": "Platforma që po ndryshon mënyrën se si furnizohet sektori HoReCa në Shqipëri: distributorë të certifikuar, çmime direkte me shumicë dhe çdo biznes i verifikuar nga HATix.",
 		"cta_hotel": "Bashkohu si biznes HoReCa",
 		"cta_distributor": "Bashkohu si distributor",
 		"problem_heading": "Pse një biznes duhet të furnizohet patjetër në Hatix?",
@@ -524,11 +524,11 @@ SQ = {
 		"steps": [
 			{
 				"title": "Distributorët",
-				"text": "Furnitorë të përzgjedhur me mallra me shumicë, të certifikuar dhe të verifikuar nga HAT.",
+				"text": "Furnitorë të përzgjedhur me mallra me shumicë, të certifikuar dhe të verifikuar nga HATix.",
 			},
 			{
 				"title": "Platforma Hatix",
-				"text": "E verifikuar nga HAT: krahasoni ofertat dhe menaxhoni porositë në mënyrë të sigurt, të gjitha në një vend.",
+				"text": "E verifikuar nga HATix: krahasoni ofertat dhe menaxhoni porositë në mënyrë të sigurt, të gjitha në një vend.",
 			},
 			{
 				"title": "Biznesi juaj",
@@ -555,7 +555,7 @@ SQ = {
 			{
 				"icon": "badge-check",
 				"title": "Distributorë të certifikuar",
-				"text": "Vetëm distributorë të certifikuar dhe të verifikuar nga HAT, me licencim dhe standarde të larta tregtare.",
+				"text": "Vetëm distributorë të certifikuar dhe të verifikuar nga HATix, me licencim dhe standarde të larta tregtare.",
 			},
 			{
 				"icon": "id-card",
@@ -564,7 +564,7 @@ SQ = {
 			},
 			{
 				"icon": "shield-check",
-				"title": "Verifikuar nga HAT",
+				"title": "Verifikuar nga HATix",
 				"text": "Çdo regjistrim verifikohet drejtpërdrejt nga HAT. Besueshmëri, siguri dhe standard i lartë në çdo transaksion.",
 			},
 		],
@@ -636,14 +636,14 @@ SQ = {
 		"description": "Bëhuni pjesë e ekosistemit të sigurt të zinxhirit të furnizimit HoReCa: arrini hotelet, restorantet dhe kafenetë në të gjithë Shqipërinë si distributor i certifikuar nga HAT.",
 		"kicker": "Për distributorët",
 		"heading": "Bëhuni pjesë e ekosistemit të sigurt HoReCa.",
-		"intro": "Hatix lidh drejtpërdrejt distributorët e përzgjedhur me hotelet, restorantet dhe kafenetë. Vetëm distributorë të certifikuar dhe të verifikuar nga HAT.",
+		"intro": "Hatix lidh drejtpërdrejt distributorët e përzgjedhur me hotelet, restorantet dhe kafenetë. Vetëm distributorë të certifikuar dhe të verifikuar nga HATix.",
 		"cta": "Bashkohu si distributor",
 		"features_heading": "Çfarë përfitoni",
 		"features": [
 			{
 				"icon": "badge-check",
 				"title": "I certifikuar nga HAT",
-				"text": "Ofertat tuaja mbajnë distinktivin e distributorit të certifikuar dhe të verifikuar nga HAT, në një treg 100% B2B.",
+				"text": "Ofertat tuaja mbajnë distinktivin e distributorit të certifikuar dhe të verifikuar nga HATix, në një treg 100% B2B.",
 			},
 			{
 				"icon": "store",
@@ -675,7 +675,7 @@ SQ = {
 		"faq": [
 			{
 				"q": "Kush mund të shesë në Hatix?",
-				"a": "Vetëm distributorë të certifikuar dhe të verifikuar nga HAT: distributorë të vërtetë për sektorin HoReCa, me licencim dhe standarde të larta tregtare, certifikim të plotë të cilësisë përpara pranimit dhe histori të dëshmuar.",
+				"a": "Vetëm distributorë të certifikuar dhe të verifikuar nga HATix: distributorë të vërtetë për sektorin HoReCa, me licencim dhe standarde të larta tregtare, certifikim të plotë të cilësisë përpara pranimit dhe histori të dëshmuar.",
 			},
 			{"q": "Sa kushton?", "a": "Kushtet tregtare i bien dakord me ju kur bashkoheni."},
 			{
@@ -690,9 +690,9 @@ SQ = {
 	},
 	"about": {
 		"title": "Rreth Hatix",
-		"description": "Hatix është platforma zyrtare B2B HoReCa, e mundësuar dhe e verifikuar nga HAT.",
+		"description": "Hatix është platforma zyrtare B2B HoReCa, e mundësuar dhe e verifikuar nga HATix.",
 		"kicker": "Rreth nesh",
-		"heading": "Mundësuar & i verifikuar nga HAT.",
+		"heading": "Mundësuar & i verifikuar nga HATix.",
 		"intro": "Besueshmëri, siguri dhe standard i lartë në çdo transaksion për sektorin HoReCa.",
 		"sections": [
 			{

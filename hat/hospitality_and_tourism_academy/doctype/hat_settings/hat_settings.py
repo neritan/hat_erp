@@ -15,6 +15,8 @@ class HATSettings(Document):
 
 		default_commission_rate: DF.Percent
 		legal_entity: DF.Data | None
+		verification_badge_name: DF.Data
+		verification_grace_days: DF.Int
 		website_address: DF.SmallText | None
 		website_email: DF.Data | None
 		website_phone: DF.Data | None
@@ -29,5 +31,7 @@ class HATSettings(Document):
 
 	def on_update(self):
 		from hat.theme import on_settings_update
+		from hat.verification import on_settings_update as update_badge_label
 
 		on_settings_update(self)
+		update_badge_label(self)

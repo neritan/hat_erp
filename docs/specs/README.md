@@ -14,6 +14,7 @@
 | Website: public pages, join requests, contact | [website.md](website.md) | built on `hatix_website` — awaiting HAT review |
 | Desk theme: the website's look inside the app | [desk-theme.md](desk-theme.md) | building on `hatix_desk_theme` |
 | Commission model: rate per category, agreed rates and reductions per distributor, reduction by order amount | [commission.md](commission.md) | built on `HAT-126-Hatix-Commission-Model` — awaiting HAT review |
+| Verified by HATix: application, staff review, yearly renewal | [verification.md](verification.md) | built on `HAT-131-Verified-by-HAT-application-review-and-yearly-renewal` — awaiting HAT review |
 
 ## Decisions log
 | Date | Decision |
@@ -52,3 +53,5 @@
 | 2026-12-11 | Distributors see the commission on every own order and their agreed rates (read-only); hotels see none |
 | 2026-12-11 | Partnership commission terms stay as they are for now; how they combine with category rates is decided later |
 | 2026-12-12 | Every in-app notification (orders, quotes, reviews, join requests, contact messages) is also emailed from noreply@hatix.al through the Google Workspace SMTP relay, unless the user turned email notifications off |
+| 2026-12-14 | Verified by HATix: distributors apply with documents, HAT staff approve against a checklist (NIPT, documents, site visit, fee paid before review); badge expires yearly, grace days in Hatix Settings (default 30, 0 = none); badge name configurable in Hatix Settings (default *Verified by HATix*); today's verified (test) distributors get one year |
+| 2026-12-14 | Verification requests need no documents to be sent; HAT staff judge the documents when they review |
