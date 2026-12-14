@@ -1,7 +1,7 @@
 # Copyright (c) 2026, HAT and Contributors
 # See license.txt
 
-"""Verified by HAT: applying, review, renewal and expiry (docs/specs/verification.md, HAT-131)."""
+"""Verified by HATix: applying, review, renewal and expiry (docs/specs/verification.md, HAT-131)."""
 
 import frappe
 from frappe.tests import IntegrationTestCase
@@ -85,12 +85,12 @@ class TestVerification(IntegrationTestCase):
 
 	def apply(self, distributor, user):
 		frappe.set_user(user)
-		request = frappe.get_doc("HAT Verification Request", verification.start_request(distributor))
+		request = frappe.get_doc("HATix Verification Request", verification.start_request(distributor))
 		add_documents(request)
 		request.save()
 		request.send_for_review()
 		frappe.set_user("Administrator")
-		return frappe.get_doc("HAT Verification Request", request.name)
+		return frappe.get_doc("HATix Verification Request", request.name)
 
 	def approve(self, request):
 		frappe.set_user(self.staff)
@@ -107,7 +107,7 @@ class TestVerification(IntegrationTestCase):
 		user = unverified(name)
 		frappe.set_user(user)
 		self.assertTrue(verification.get_status()["can_apply"])
-		request = frappe.get_doc("HAT Verification Request", verification.start_request(name))
+		request = frappe.get_doc("HATix Verification Request", verification.start_request(name))
 		self.assertEqual((request.status, request.request_type), ("Draft", "New"))
 
 		add_documents(request)
@@ -152,7 +152,7 @@ class TestVerification(IntegrationTestCase):
 		name = f"{PREFIX} Files"
 		user = unverified(name)
 		frappe.set_user(user)
-		request = frappe.get_doc("HAT Verification Request", verification.start_request(name))
+		request = frappe.get_doc("HATix Verification Request", verification.start_request(name))
 		for file in (make_file("scan.png"), make_file("public.pdf", private=0)):
 			request.reload()
 			request.set("documents", [{"document_type": "Other", "file": file}])
@@ -172,7 +172,7 @@ class TestVerification(IntegrationTestCase):
 		self.assertFalse(frappe.db.get_value("Supplier", name, "hat_verified"))
 
 		frappe.set_user(user)
-		request = frappe.get_doc("HAT Verification Request", request.name)
+		request = frappe.get_doc("HATix Verification Request", request.name)
 		self.assertEqual(
 			verification.get_status()["request"]["rejection_reason"], "The invoice is unreadable"
 		)
@@ -204,7 +204,7 @@ class TestVerification(IntegrationTestCase):
 		until = add_days(today(), 10)
 		frappe.db.set_value("Supplier", name, "hat_verified_until", until)
 		self.assertTrue(verification.get_status()["can_renew"])
-		renewal = frappe.get_doc("HAT Verification Request", verification.start_request(name))
+		renewal = frappe.get_doc("HATix Verification Request", verification.start_request(name))
 		self.assertEqual(renewal.request_type, "Renewal")
 		self.assertEqual([d.file for d in renewal.documents], [d.file for d in first.documents])
 		renewal.send_for_review()
@@ -232,7 +232,7 @@ class TestVerification(IntegrationTestCase):
 		verified = {k: frappe.db.get_value("Supplier", n, "hat_verified") for k, n in names.items()}
 		self.assertEqual(verified, {"remind": 1, "grace": 1, "expired": 0})
 		self.assertEqual(
-			frappe.db.get_value("HAT Verification Request", requests["expired"].name, "status"), "Expired"
+			frappe.db.get_value("HATix Verification Request", requests["expired"].name, "status"), "Expired"
 		)
 		remind_user = f"{EMAIL}.{frappe.scrub(names['remind'])}@example.com"
 		self.assertTrue(any("30 days" in s for s in inbox(remind_user, requests["remind"])))
@@ -251,8 +251,8 @@ class TestVerification(IntegrationTestCase):
 		self.assertRaises(frappe.ValidationError, supplier.save)
 
 	def test_badge_name_from_settings(self):
-		settings = frappe.get_single("HAT Settings")
-		old = settings.verification_badge_name
+		old = frappe.db.get_single_value("HAT Settings", "verification_badge_name")
+		settings = frappe.get_doc("HAT Settings")
 		try:
 			settings.verification_badge_name = "Certified by HAT"
 			settings.save()
@@ -265,8 +265,10 @@ class TestVerification(IntegrationTestCase):
 			verification.boot(boot)
 			self.assertEqual(boot["hat_verification"]["badge"], "Certified by HAT")
 		finally:
-			settings.verification_badge_name = old
-			settings.save()
+			# Put the site's own name back, read from the database (not a cached document)
+			frappe.db.set_single_value("HAT Settings", "verification_badge_name", old)
+			verification.on_settings_update(frappe._dict(verification_badge_name=old))
+			frappe.clear_document_cache("HAT Settings", "HAT Settings")
 
 	def test_distributor_search(self):
 		"""A distributor finds only their own distributor; Frappe's Supplier search would fail for them
@@ -317,6 +319,6 @@ class TestVerification(IntegrationTestCase):
 		name = f"{PREFIX} No Documents"
 		user = unverified(name)
 		frappe.set_user(user)
-		request = frappe.get_doc("HAT Verification Request", verification.start_request(name))
+		request = frappe.get_doc("HATix Verification Request", verification.start_request(name))
 		request.send_for_review()
 		self.assertEqual(request.status, "Pending Review")

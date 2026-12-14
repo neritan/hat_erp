@@ -1,4 +1,4 @@
-# Verified by HAT: application, review and yearly renewal
+# Verified by HATix: application, review and yearly renewal
 
 Status: built on `HAT-131-Verified-by-HAT-application-review-and-yearly-renewal`, awaiting HAT review · decisions of 2026-12-14 included (see the end) · Idea: Gladiola · Background: [hatix-commission-brief.md](../hatix-commission-brief.md) (Rule 02, yearly fee)
 
@@ -20,7 +20,7 @@ The app records these checks; people do them.
 | Yearly fee paid (bank transfer) | HAT staff | Paid, date, payment reference |
 | Conditions for keeping the badge (few complaints, deliveries on time) | HAT staff, at renewal | Their decision, in the review |
 
-## Application (HAT Verification Request)
+## Application (HATix Verification Request)
 
 This is a new DocType. A distributor has **at most one open request** at a time: Draft, Pending Review or Rejected.
 
@@ -50,9 +50,9 @@ The files are **private**. Only the distributor's own users and HAT staff can op
 
 ## The distributor's dashboard
 
-- An **"Apply for Verified by HAT"** button for a distributor who isn't verified and has no open request. It opens a new request.
+- An **"Apply for Verified by HATix"** button for a distributor who isn't verified and has no open request. It opens a new request.
 - When a request exists, its **status** shows instead. A rejected request also shows the **rejection reason** and an **Edit and resend** button.
-- For a verified distributor, the dashboard shows **"Verified by HAT until <date>"**. From 30 days before that date it also shows a **Renew** button, which opens a Renewal request. That request starts with the previous request's documents, and the distributor replaces any that have changed.
+- For a verified distributor, the dashboard shows **"Verified by HATix until <date>"**. From 30 days before that date it also shows a **Renew** button, which opens a Renewal request. That request starts with the previous request's documents, and the distributor replaces any that have changed.
 
 ## Review (HAT staff)
 
@@ -130,7 +130,7 @@ A migration patch creates an Approved request (type New, note "verified before t
 
 ## Acceptance
 
-1. A distributor without a badge or an open request sees *Apply for Verified by HAT*. A distributor can't have two open requests.
+1. A distributor without a badge or an open request sees *Apply for Verified by HATix*. A distributor can't have two open requests.
 2. Only PDF and JPG files up to 10 MB are accepted. Hotels and other distributors can't open them.
 3. A request can be sent with any documents or none; uploaded files still follow rule 2.
 4. A distributor can't edit the checklist, approve, reject or revoke.
@@ -145,7 +145,7 @@ A migration patch creates an Approved request (type New, note "verified before t
 
 ## Badge name
 
-The badge's name is set in **Hatix Settings → Verification badge name**, default *Verified by HAT*. The app uses that one setting everywhere it shows the name:
+The badge's name is set in **Hatix Settings → Verification badge name**, default *Verified by HATix*. The app uses that one setting everywhere it shows the name:
 - the badge on the distributor profile and on product cards
 - the field label on the Supplier and the request
 - the dashboard button (*Apply for …*)
@@ -160,7 +160,7 @@ The public website's marketing text is not covered by this setting. It is edited
 1. **Grace period:** configurable in Hatix Settings, default 30 days; 0 means none.
 2. **Fee timing:** the yearly fee is paid before the review. It is the fourth check, so it also covers the audit cost when the application is rejected.
 3. **Distributors verified today:** they are test data. The migration gives them an approved request and one year from the release.
-4. **Name:** configurable in Hatix Settings, default *Verified by HAT*.
+4. **Name:** configurable in Hatix Settings, default *Verified by HATix*.
 5. **Documents:** none are required to send a request; HAT staff decide whether the documents are enough.
 
 ## Open questions

@@ -1,6 +1,6 @@
-"""Verified by HAT: the badge a distributor needs to publish listings and to be seen by hotels.
+"""Verified by HATix: the badge a distributor needs to publish listings and to be seen by hotels.
 
-Distributors apply with a HAT Verification Request; HAT staff approve it against a checklist, which
+Distributors apply with a HATix Verification Request; HAT staff approve it against a checklist, which
 sets the badge on the Supplier (`hat_verified`) with an end date (`hat_verified_until`). A daily job
 reminds distributors to renew and removes the badge once the date plus the grace days has passed.
 The badge's name is set in Hatix Settings. See docs/specs/verification.md.
@@ -10,7 +10,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, add_years, getdate, today
 
-DEFAULT_BADGE = "Verified by HAT"
+DEFAULT_BADGE = "Verified by HATix"
 DEFAULT_GRACE_DAYS = 30
 REMINDER_DAYS = (30, 7)
 RENEW_FROM_DAYS = 30
@@ -43,7 +43,7 @@ def on_settings_update(settings):
 
 
 def validate_supplier(doc, method=None):
-	"""Supplier validate: only an approved HAT Verification Request gives the badge. Taking it away by
+	"""Supplier validate: only an approved HATix Verification Request gives the badge. Taking it away by
 	hand stays possible for emergencies; Revoke on the request is the normal way."""
 	if doc.is_new() or doc.flags.hat_verification:
 		return
@@ -107,7 +107,7 @@ def get_status(distributor: str | None = None) -> dict | None:
 	if not supplier or supplier.supplier_group != "Distributor":
 		return None
 	request = frappe.get_all(
-		"HAT Verification Request",
+		"HATix Verification Request",
 		filters={"distributor": distributor, "status": ("in", OPEN_STATUSES)},
 		fields=["name", "status", "request_type", "rejection_reason"],
 		order_by="creation desc",
@@ -126,7 +126,7 @@ def get_status(distributor: str | None = None) -> dict | None:
 		),
 		"can_renew": bool(supplier.hat_verified) and can_renew(supplier.hat_verified_until),
 		"request": request[0] if request else None,
-		"can_apply": frappe.has_permission("HAT Verification Request", "create"),
+		"can_apply": frappe.has_permission("HATix Verification Request", "create"),
 	}
 
 
@@ -196,16 +196,16 @@ def expire_verifications():
 
 def current_request(supplier):
 	if supplier.hat_verification_request and frappe.db.exists(
-		"HAT Verification Request", supplier.hat_verification_request
+		"HATix Verification Request", supplier.hat_verification_request
 	):
-		return frappe.get_doc("HAT Verification Request", supplier.hat_verification_request)
+		return frappe.get_doc("HATix Verification Request", supplier.hat_verification_request)
 	return None
 
 
 @frappe.whitelist(methods=["POST"])
 def start_request(distributor: str) -> str:
 	"""Apply or Renew on the dashboard: a draft request, with last year's documents for a renewal."""
-	request = frappe.get_doc({"doctype": "HAT Verification Request", "distributor": distributor})
+	request = frappe.get_doc({"doctype": "HATix Verification Request", "distributor": distributor})
 	request.insert()
 	return request.name
 

@@ -137,11 +137,11 @@ a.item-anchor[href$="/hat-cart"] { position: relative; }
 }
 `);
 
-// Verified by HAT: the badge's name comes from Hatix Settings (hat/verification.py), and a
+// Verified by HATix: the badge's name comes from Hatix Settings (hat/verification.py), and a
 // distributor's Hatix dashboard shows where they stand with it: apply, the open request, the end
 // date and Renew. Spec: docs/specs/verification.md.
 frappe.provide("hat.verification");
-hat.verification.badge = () => __(frappe.boot?.hat_verification?.badge || "Verified by HAT");
+hat.verification.badge = () => __(frappe.boot?.hat_verification?.badge || "Verified by HATix");
 
 hat.verification.is_distributor = () =>
 	frappe.user.has_role("Distributor") &&
@@ -231,7 +231,7 @@ hat.verification.render = async () => {
 		const name = $(e.currentTarget).closest("[data-distributor]").attr("data-distributor");
 		const status = statuses.find((s) => s.distributor === name);
 		if ($(e.currentTarget).attr("data-hat-verification") === "open") {
-			frappe.set_route("Form", "HAT Verification Request", status.request.name);
+			frappe.set_route("Form", "HATix Verification Request", status.request.name);
 			return;
 		}
 		const { message: request } = await frappe.call({
@@ -239,7 +239,7 @@ hat.verification.render = async () => {
 			args: { distributor: status.distributor },
 			freeze: true,
 		});
-		frappe.set_route("Form", "HAT Verification Request", request);
+		frappe.set_route("Form", "HATix Verification Request", request);
 	});
 };
 

@@ -20,7 +20,7 @@ def execute():
 	):
 		request = frappe.get_doc(
 			{
-				"doctype": "HAT Verification Request",
+				"doctype": "HATix Verification Request",
 				"distributor": supplier.name,
 				"distributor_name": supplier.supplier_name,
 				"request_type": "New",

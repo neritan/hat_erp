@@ -1,4 +1,4 @@
-frappe.listview_settings["HAT Verification Request"] = {
+frappe.listview_settings["HATix Verification Request"] = {
 	get_indicator(doc) {
 		const color = {
 			Draft: "gray",

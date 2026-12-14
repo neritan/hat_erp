@@ -1,7 +1,7 @@
 # Copyright (c) 2026, HAT and contributors
 # For license information, please see license.txt
 
-"""A distributor applying for the Verified by HAT badge, or renewing it (docs/specs/verification.md).
+"""A distributor applying for the Verified by HATix badge, or renewing it (docs/specs/verification.md).
 
 The distributor uploads their documents and sends the request for review. HAT staff do the checks by
 hand (NIPT, documents, site visit, fee) and tick them here; Approve then gives the badge for a year.
@@ -42,7 +42,7 @@ def is_staff():
 	return bool(set(frappe.get_roles()) & STAFF_ROLES)
 
 
-class HATVerificationRequest(Document):
+class HATixVerificationRequest(Document):
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
 
@@ -89,13 +89,13 @@ class HATVerificationRequest(Document):
 		if frappe.db.get_value("Supplier", self.distributor, "supplier_group") != "Distributor":
 			frappe.throw(_("{0} is not a distributor").format(frappe.bold(self.distributor)))
 		if open_request := frappe.db.get_value(
-			"HAT Verification Request",
+			"HATix Verification Request",
 			{"distributor": self.distributor, "status": ("in", OPEN_STATUSES)},
 		):
 			frappe.throw(
 				_("{0} already has an open request: {1}.").format(
 					frappe.bold(self.distributor_name or self.distributor),
-					frappe.get_desk_link("HAT Verification Request", open_request),
+					frappe.get_desk_link("HATix Verification Request", open_request),
 				),
 				title=_("Request exists"),
 			)
@@ -112,7 +112,7 @@ class HATVerificationRequest(Document):
 				title=_("Already verified"),
 			)
 		earlier = current or frappe.db.get_value(
-			"HAT Verification Request",
+			"HATix Verification Request",
 			{"distributor": self.distributor, "status": ("in", ("Approved", "Expired", "Revoked"))},
 			order_by="creation desc",
 		)

@@ -14,7 +14,7 @@ commission and ratings work as today.
 |---|---|
 | Interface | ERPNext **desk** for all actors (no portal in this version) |
 | Price | Listing has a **public price**; a hotel with an *Active* partnership sees its **partner price** |
-| Moderation | **No approval** — listings go live immediately; only distributors *Verified by HAT* can publish |
+| Moderation | **No approval** — listings go live immediately; only distributors *Verified by HATix* can publish |
 | Availability | Simple status **Available / Out of Stock** (no stock quantities) |
 | Products | The marketplace shows **products**; one product can be sold by **several distributors**, each with its own offer (price, minimum, lead time, stock) |
 | New products | **Distributors add missing products** themselves (Create Product); HAT staff merge duplicates |
@@ -54,7 +54,7 @@ commission and ratings work as today.
 
 ## Data model
 **Reused**
-- `Supplier` (Distributor) — publishing allowed only when *Verified by HAT* is ticked.
+- `Supplier` (Distributor) — publishing allowed only when *Verified by HATix* is ticked.
 - `Item Group` — listing category (HAT product tree, leaf groups only).
 - `UOM`, `Currency` — unit and currency of the price.
 - `HAT Partnership` — `discount_percentage` and `categories` give the partner price.

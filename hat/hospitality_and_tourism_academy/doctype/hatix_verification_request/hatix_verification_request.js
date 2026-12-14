@@ -1,7 +1,7 @@
 // Copyright (c) 2026, HAT and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on("HAT Verification Request", {
+frappe.ui.form.on("HATix Verification Request", {
 	setup(frm) {
 		// Frappe's own Supplier search reads a field distributors may not see (hat.verification)
 		frm.set_query("distributor", () => ({ query: "hat.verification.distributor_query" }));

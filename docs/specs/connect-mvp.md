@@ -22,7 +22,7 @@ commission, and let hotels rate distributors.
 - `Customer` (group **Hotel**) + custom fields: Stars, Property Type, Number of Rooms, City,
   Latitude, Longitude. Region = standard `territory` (Albania's 12 counties).
 - `Supplier` (group **Distributor**) + custom fields: Categories Supplied, Delivery Coverage,
-  Minimum Order, Verified by HAT (HAT staff only), Average Rating, Number of Ratings.
+  Minimum Order, Verified by HATix (HAT staff only), Average Rating, Number of Ratings.
 - `Item Group` — the product tree from `docs/product_categories.md` (5 categories → 24 subcategories → 59 groups).
 - `Territory` — Albania → 12 counties ⚠.
 

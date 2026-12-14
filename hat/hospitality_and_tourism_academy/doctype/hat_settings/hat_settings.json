@@ -62,7 +62,7 @@
    "fieldname": "verification_badge_name",
    "fieldtype": "Data",
    "label": "Badge Name",
-   "default": "Verified by HAT",
+   "default": "Verified by HATix",
    "reqd": 1,
    "description": "Shown on the distributor profile, the product cards, the distributor form, the dashboard and in notifications. Users see a change after they reload the page."
   },

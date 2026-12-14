@@ -273,7 +273,7 @@ def get_custom_fields():
 			dict(
 				fieldname="hat_distributor_column", fieldtype="Column Break", insert_after="hat_minimum_order"
 			),
-			# Given by an approved HAT Verification Request (hat/verification.py), never ticked by hand
+			# Given by an approved HATix Verification Request (hat/verification.py), never ticked by hand
 			dict(
 				fieldname="hat_verified",
 				fieldtype="Check",
@@ -299,7 +299,7 @@ def get_custom_fields():
 				fieldname="hat_verification_request",
 				fieldtype="Link",
 				label="Verification Request",
-				options="HAT Verification Request",
+				options="HATix Verification Request",
 				insert_after="hat_verified_until",
 				permlevel=1,
 				read_only=1,

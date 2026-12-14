@@ -38,8 +38,8 @@ A flat rate (for example 10%) would block low-margin basic goods, push prices up
 | Niveli 2 · Rritje | €5,000 – €15,000 | 7% |
 | Niveli 3 · Partner Top | above €15,000 | 6% |
 
-### 3. Rule 02: annual "Verifikuar nga HAT" certification fee
-Distributors pay a yearly fee to be *Verified by HAT*. It covers audit costs and filters out
+### 3. Rule 02: annual "Verifikuar nga HATix" certification fee
+Distributors pay a yearly fee to be *Verified by HATix*. It covers audit costs and filters out
 unserious suppliers. Ties to the existing `Supplier.hat_verified` (only verified distributors publish).
 
 ### 4. Rule 03: preferential price clause
