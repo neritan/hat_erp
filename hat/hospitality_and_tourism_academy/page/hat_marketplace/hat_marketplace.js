@@ -531,7 +531,7 @@ class HATMarketplace {
 						${this.name_html(listing)}
 						<div class="text-muted small">${esc(__(listing.item_group))} · ${esc(__(listing.uom))}</div>
 						<div class="hat-mp-pills">
-							<span class="indicator-pill green">${__("Verified by Hatix")}</span>
+							<span class="indicator-pill green">${frappe.utils.escape_html(hat.verification.badge())}</span>
 							${listing.availability !== "Available" ? this.status_pill(listing) : ""}
 							${this.pills_html(listing)}
 						</div>

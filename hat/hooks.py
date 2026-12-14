@@ -144,7 +144,11 @@ scheduler_events = {
 	"hourly": [
 		"hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.close_expired_requests"
 	],
-	"daily": ["hat.website.delete_old_messages", "hat.cart.empty_unused_carts"],
+	"daily": [
+		"hat.website.delete_old_messages",
+		"hat.cart.empty_unused_carts",
+		"hat.verification.expire_verifications",
+	],
 }
 
 override_doctype_dashboards = {
@@ -157,7 +161,7 @@ doc_events = {
 		"before_insert": "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing.set_item_code",
 	},
 	"Supplier": {
-		"validate": "hat.commission.validate_distributor",
+		"validate": ["hat.commission.validate_distributor", "hat.verification.validate_supplier"],
 	},
 	# Saving Stock Settings makes ERPNext reset Item Code to required: put HAT's field settings back
 	"Stock Settings": {

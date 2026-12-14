@@ -3,6 +3,7 @@ from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.permissions import add_permission, update_permission_property
 
 from hat.setup.catalogue import CATALOGUE, COUNTIES
+from hat.verification import badge_name
 
 APP_NAME = "Hatix Marketplace"
 LOGO = "/assets/hat/images/hatix-logo-horizontal-dark.png"
@@ -61,6 +62,7 @@ def setup():
 	create_roles()
 	ensure_root_groups()
 	create_party_groups()
+	set_verification_defaults()
 	create_custom_fields(get_custom_fields(), update=True)
 	from hat.users import backfill as backfill_user_structures
 
@@ -271,19 +273,44 @@ def get_custom_fields():
 			dict(
 				fieldname="hat_distributor_column", fieldtype="Column Break", insert_after="hat_minimum_order"
 			),
+			# Given by an approved HAT Verification Request (hat/verification.py), never ticked by hand
 			dict(
 				fieldname="hat_verified",
 				fieldtype="Check",
-				label="Verified by Hatix",
+				label=badge_name(),
 				insert_after="hat_distributor_column",
 				in_standard_filter=1,
 				permlevel=1,
+				read_only=1,
+				no_copy=1,
+			),
+			dict(
+				fieldname="hat_verified_until",
+				fieldtype="Date",
+				label="Verified Until",
+				insert_after="hat_verified",
+				permlevel=1,
+				read_only=1,
+				no_copy=1,
+				depends_on="hat_verified",
+				description="The badge is removed after this date plus the grace days in Hatix Settings, unless the distributor renews it.",
+			),
+			dict(
+				fieldname="hat_verification_request",
+				fieldtype="Link",
+				label="Verification Request",
+				options="HAT Verification Request",
+				insert_after="hat_verified_until",
+				permlevel=1,
+				read_only=1,
+				no_copy=1,
+				depends_on="hat_verification_request",
 			),
 			dict(
 				fieldname="hat_average_rating",
 				fieldtype="Rating",
 				label="Average Rating from Hotels",
-				insert_after="hat_verified",
+				insert_after="hat_verification_request",
 				read_only=1,
 				no_copy=1,
 			),
@@ -476,7 +503,7 @@ def set_role_permissions():
 	if not frappe.db.exists("Custom DocPerm", {"parent": "Supplier", "role": "HAT Staff", "permlevel": 1}):
 		add_permission("Supplier", "HAT Staff", 1)
 	update_permission_property("Supplier", "HAT Staff", 1, "write", 1, validate=False)
-	# Distributors read their agreed commission rates (and see "Verified by Hatix"), read-only
+	# Distributors read their agreed commission rates and their badge with its end date, read-only
 	if not frappe.db.exists("Custom DocPerm", {"parent": "Supplier", "role": "Distributor", "permlevel": 1}):
 		add_permission("Supplier", "Distributor", 1)
 	for doctype in BACK_OFFICE_TABS:
@@ -677,6 +704,19 @@ def set_branding():
 		},
 	)
 	set_if_empty("Navbar Settings", {"app_logo": LOGO})
+
+
+def set_verification_defaults():
+	"""Fill the badge name and grace days in Hatix Settings once. A grace of 0 is a choice, so only a
+	value never stored is filled, never an empty-looking one."""
+	from hat.verification import DEFAULT_BADGE, DEFAULT_GRACE_DAYS
+
+	for field, value in (
+		("verification_badge_name", DEFAULT_BADGE),
+		("verification_grace_days", DEFAULT_GRACE_DAYS),
+	):
+		if not frappe.db.exists("Singles", {"doctype": "HAT Settings", "field": field}):
+			frappe.db.set_single_value("HAT Settings", field, value)
 
 
 def set_if_empty(doctype, values):

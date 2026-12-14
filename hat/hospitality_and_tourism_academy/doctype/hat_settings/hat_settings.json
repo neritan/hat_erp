@@ -8,6 +8,10 @@
   "general_tab",
   "cart_section",
   "cart_expiry_days",
+  "verification_section",
+  "verification_badge_name",
+  "verification_column",
+  "verification_grace_days",
   "website_section",
   "website_email",
   "website_phone",
@@ -47,6 +51,32 @@
    "default": "14",
    "non_negative": 1,
    "description": "A hotel's cart is emptied when nobody at the hotel has changed it for this many days. 0 keeps carts forever."
+  },
+  {
+   "fieldname": "verification_section",
+   "fieldtype": "Section Break",
+   "label": "Distributor Verification",
+   "description": "The badge distributors need to publish listings and to be seen by hotels. They apply with a verification request; approval gives the badge for a year."
+  },
+  {
+   "fieldname": "verification_badge_name",
+   "fieldtype": "Data",
+   "label": "Badge Name",
+   "default": "Verified by HAT",
+   "reqd": 1,
+   "description": "Shown on the distributor profile, the product cards, the distributor form, the dashboard and in notifications. Users see a change after they reload the page."
+  },
+  {
+   "fieldname": "verification_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "verification_grace_days",
+   "fieldtype": "Int",
+   "label": "Grace Days after Expiry",
+   "default": "30",
+   "non_negative": 1,
+   "description": "How long a distributor keeps the badge after its end date, to renew it. 0: the badge is removed the day after the end date."
   },
   {
    "fieldname": "website_section",
@@ -175,7 +205,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-11 19:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hospitality and Tourism Academy",
  "name": "HAT Settings",

@@ -137,6 +137,124 @@ a.item-anchor[href$="/hat-cart"] { position: relative; }
 }
 `);
 
+// Verified by HAT: the badge's name comes from Hatix Settings (hat/verification.py), and a
+// distributor's Hatix dashboard shows where they stand with it: apply, the open request, the end
+// date and Renew. Spec: docs/specs/verification.md.
+frappe.provide("hat.verification");
+hat.verification.badge = () => __(frappe.boot?.hat_verification?.badge || "Verified by HAT");
+
+hat.verification.is_distributor = () =>
+	frappe.user.has_role("Distributor") &&
+	!frappe.user.has_role(["HAT Staff", "System Manager", "Administrator"]);
+
+hat.verification.on_dashboard = () => {
+	const [view, name] = frappe.get_route() || [];
+	return view === "Workspaces" && (name || "").toLowerCase() === "hatix";
+};
+
+hat.verification.banner_html = (s, several) => {
+	const esc = frappe.utils.escape_html;
+	const badge = esc(hat.verification.badge());
+	const until = s.verified_until ? frappe.datetime.str_to_user(s.verified_until) : "";
+	const button = (action, label, primary) =>
+		`<button class="btn btn-sm ${
+			primary ? "btn-primary" : "btn-default"
+		}" data-hat-verification="${action}">${label}</button>`;
+	const request = s.request;
+	let color = "blue";
+	let text;
+	let actions = "";
+	if (request?.status === "Rejected") {
+		color = "red";
+		text = __("Your request for the {0} badge was rejected: {1}", [
+			badge,
+			esc(request.rejection_reason || ""),
+		]);
+		actions = button("open", __("Edit and send again"), true);
+	} else if (request?.status === "Pending Review") {
+		text = __("Hatix staff are reviewing your request for the {0} badge.", [badge]);
+		actions = button("open", __("Open request"));
+	} else if (request) {
+		text = __(
+			"Your request for the {0} badge is not sent yet. Add your documents and send it for review.",
+			[badge]
+		);
+		actions = button("open", __("Open request"), true);
+	} else if (s.verified && s.in_grace) {
+		color = "red";
+		text = __(
+			"Your {0} badge ended on {1}. Renew it now, or your listings will be hidden from hotels.",
+			[badge, until]
+		);
+		actions = s.can_apply ? button("start", __("Renew"), true) : "";
+	} else if (s.verified && s.can_renew) {
+		color = "orange";
+		text = __("Your {0} badge ends on {1}.", [badge, until]);
+		actions = s.can_apply ? button("start", __("Renew"), true) : "";
+	} else if (s.verified) {
+		color = "green";
+		text = until ? __("{0} until {1}", [badge, until]) : badge;
+	} else {
+		color = "orange";
+		text = __("Get the {0} badge to publish your listings and to be seen by hotels.", [badge]);
+		actions = s.can_apply ? button("start", __("Apply for {0}", [badge]), true) : "";
+	}
+	return `<div class="hat-verification-banner hat-verification-${color}" data-distributor="${esc(
+		s.distributor
+	)}">
+		<span class="indicator-pill ${color}">${badge}</span>
+		${several ? `<b>${esc(s.distributor_name || s.distributor)}</b>` : ""}
+		<span class="hat-verification-text">${text}</span>
+		<span class="hat-verification-actions">${actions}</span>
+	</div>`;
+};
+
+hat.verification.render = async () => {
+	$(".hat-verification-slot").remove();
+	if (!hat.verification.is_distributor() || !hat.verification.on_dashboard()) return;
+	// One line per distributor the user represents
+	const { message: statuses } = await frappe.call({
+		method: "hat.verification.get_statuses",
+		type: "GET",
+	});
+	if (!statuses?.length || !hat.verification.on_dashboard()) return;
+	// The workspace is drawn after the route changes: wait for its main section
+	for (let i = 0; i < 30 && !$("#page-Workspaces .layout-main-section").length; i++)
+		await new Promise((resolve) => setTimeout(resolve, 100));
+	const $main = $("#page-Workspaces .layout-main-section");
+	$(".hat-verification-slot").remove();
+	const several = statuses.length > 1;
+	const $slot = $(`<div class="hat-verification-slot"></div>`)
+		.html(statuses.map((s) => hat.verification.banner_html(s, several)).join(""))
+		.prependTo($main);
+	$slot.on("click", "[data-hat-verification]", async (e) => {
+		const name = $(e.currentTarget).closest("[data-distributor]").attr("data-distributor");
+		const status = statuses.find((s) => s.distributor === name);
+		if ($(e.currentTarget).attr("data-hat-verification") === "open") {
+			frappe.set_route("Form", "HAT Verification Request", status.request.name);
+			return;
+		}
+		const { message: request } = await frappe.call({
+			method: "hat.verification.start_request",
+			args: { distributor: status.distributor },
+			freeze: true,
+		});
+		frappe.set_route("Form", "HAT Verification Request", request);
+	});
+};
+
+frappe.router?.on("change", () => hat.verification.render());
+$(() => hat.verification.render());
+
+frappe.dom.set_style(`
+.hat-verification-banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--padding-sm); padding: var(--padding-md); margin-bottom: var(--margin-sm); border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); background: var(--card-bg); }
+.hat-verification-slot { margin-bottom: var(--margin-lg); }
+.hat-verification-text { flex: 1 1 280px; }
+.hat-verification-actions { display: flex; gap: var(--padding-xs); }
+.hat-verification-red { border-color: var(--red-300, #fca5a5); }
+.hat-verification-orange { border-color: var(--orange-300, #fdba74); }
+`);
+
 frappe.provide("hat.marketplace");
 
 const LISTING_API = "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing";
@@ -377,7 +495,13 @@ hat.marketplace.distributor_card_html = (d) => {
 		<div class="hat-pp-card hat-pp-distributor" data-distributor="${esc(d.name)}">
 			<div class="hat-pp-distributor-head">
 				<b>${esc(d.supplier_name)}</b>
-				${d.hat_verified ? `<span class="indicator-pill green">${__("Verified by Hatix")}</span>` : ""}
+				${
+					d.hat_verified
+						? `<span class="indicator-pill green">${frappe.utils.escape_html(
+								hat.verification.badge()
+						  )}</span>`
+						: ""
+				}
 				${region}
 			</div>
 			${facts}
@@ -1247,7 +1371,9 @@ hat.profile.DistributorView = class DistributorView {
 			: `<span>${esc(frappe.get_abbr(d.supplier_name))}</span>`;
 		const pills = [
 			d.hat_verified
-				? `<span class="indicator-pill green">${__("Verified by Hatix")}</span>`
+				? `<span class="indicator-pill green">${frappe.utils.escape_html(
+						hat.verification.badge()
+				  )}</span>`
 				: "",
 			d.delivers_to_hotel === true
 				? `<span class="indicator-pill green">${__("Delivers to your region")}</span>`

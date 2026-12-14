@@ -13,6 +13,7 @@ from hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_req
 	get_matching_distributors,
 )
 from hat.notifications import notify, users_of
+from hat.verification import badge_name
 
 
 class HATQuote(Document):
@@ -67,9 +68,9 @@ class HATQuote(Document):
 				)
 			):
 				frappe.throw(
-					_("{0} does not supply the products in this request, or is not verified by Hatix").format(
-						frappe.bold(self.distributor_name or self.distributor)
-					)
+					_(
+						"{0} does not supply the products in this request, or doesn't have the {1} badge"
+					).format(frappe.bold(self.distributor_name or self.distributor), _(badge_name()))
 				)
 			self.sync_lines()
 			if self.status == "Submitted":

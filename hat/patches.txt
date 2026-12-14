@@ -8,6 +8,7 @@ hat.patches.rename_navigation_to_hatix #2026-11-20 hatix shell
 hat.patches.rebrand_site_to_hatix
 hat.patches.set_review_type
 hat.patches.score_listings
+hat.patches.give_verified_distributors_a_request
 
 [post_fixture_sync]
 # Patches added in this section will be executed after fixtures and customizations
