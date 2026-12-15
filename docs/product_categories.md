@@ -128,3 +128,15 @@ Social media management, photo shoots, video production, branding & design, outd
 - **Rezervo Artistin** (Book an Artist): singers, folk groups, dance groups, musicians, dancers, entertainers
 - Event organisers, florists
 - Equipment rental: audio, lighting, projection
+
+## 6. NDËRTIM & RINOVIM — Construction & Renovation
+
+Building work for hotel renovations, supply and fitting (HAT-132). Commission band 4–8% (category rate 6%).
+
+- **Pllaka & Banjo** (Tiling & Bathrooms): floor and wall tiles, showers, sanitary ware
+- **Hidraulikë & Ngrohje** (Plumbing & Heating): pipes, boilers, water heaters
+- **Dysheme & Parket** (Flooring): parquet, laminate, vinyl, stone floors
+- **Bojatisje & Suva** (Painting & Plastering): walls, ceilings, plasterboard
+- **Dyer & Dritare** (Doors & Windows): room doors, windows, glass walls
+- **Kondicionim & Ventilim** (HVAC): air conditioning, ventilation
+- **Punime Ndërtimi** (General Building): masonry, demolition, structural work, general contractors

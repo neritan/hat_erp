@@ -86,6 +86,16 @@ CATALOGUE = {
 		"Shërbime Marketingu": [],
 		"Evente & Artistë": ["Rezervo Artistin", "Organizim Eventesh & Floristë", "Qira Pajisjesh"],
 	},
+	# Building work for renovations (HAT-132): supply and fitting
+	"Ndërtim & Rinovim": {
+		"Pllaka & Banjo": [],
+		"Hidraulikë & Ngrohje": [],
+		"Dysheme & Parket": [],
+		"Bojatisje & Suva": [],
+		"Dyer & Dritare": [],
+		"Kondicionim & Ventilim": [],
+		"Punime Ndërtimi": [],
+	},
 }
 
 # Short codes for product (Item) codes, e.g. HAT-FB-0001
@@ -95,6 +105,7 @@ CATEGORY_CODES = {
 	"Mobilje, Tekstile & Akomodim": "RM",
 	"Teknologji, Harduer & Softuer ERP-POS": "TC",
 	"Shërbime Profesionale, Projektim & Konsulencë": "SV",
+	"Ndërtim & Rinovim": "CR",
 }
 
 # Albania's twelve counties (qarqe), used as delivery coverage areas and hotel regions.

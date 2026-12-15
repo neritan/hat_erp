@@ -139,5 +139,6 @@ until HAT decides how they combine with the category rates.
 2. **Starting rates:** which rate for each top-level category? *Rec: from the deck's bands —
    food & drinks 3–6%, fresh products 5–8%, textiles & consumables 8–12%, equipment &
    furniture 10–15%, services & artists 12–20%; premium products and software to be decided.*
+   *Construction & renovation (HAT-132, 2026-12-15): 4–8%, category rate 6%.*
 3. **Reduction rows:** which amounts and coefficients to start with? *(Set by HAT staff in
    Hatix Settings; none by default.)*
