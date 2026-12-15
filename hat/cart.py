@@ -5,11 +5,11 @@ from frappe import _
 from frappe.model.workflow import apply_workflow
 from frappe.utils import add_days, cint, flt, get_datetime, getdate, now_datetime
 
-from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import resolve_hotel
-from hat.hospitality_and_tourism_academy.doctype.hat_order_request.hat_order_request import (
+from hat.hatix.doctype.hat_listing.hat_listing import resolve_hotel
+from hat.hatix.doctype.hat_order_request.hat_order_request import (
 	minimum_order_warning,
 )
-from hat.hospitality_and_tourism_academy.doctype.hat_partnership.hat_partnership import (
+from hat.hatix.doctype.hat_partnership.hat_partnership import (
 	hidden_from as partnerships_hidden,
 )
 

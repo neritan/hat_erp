@@ -9,7 +9,7 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, today
 
 from hat import cart
-from hat.hospitality_and_tourism_academy.doctype.hat_listing import hat_listing as marketplace
+from hat.hatix.doctype.hat_listing import hat_listing as marketplace
 
 PREFIX = "_Test HAT Cart"
 

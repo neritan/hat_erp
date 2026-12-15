@@ -5,9 +5,9 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from hat import cart, reviews
-from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import add_to_order
-from hat.hospitality_and_tourism_academy.page.hat_distributor.hat_distributor import get_distributor
-from hat.hospitality_and_tourism_academy.page.hat_hotel.hat_hotel import get_hotel
+from hat.hatix.doctype.hat_listing.hat_listing import add_to_order
+from hat.hatix.page.hat_distributor.hat_distributor import get_distributor
+from hat.hatix.page.hat_hotel.hat_hotel import get_hotel
 from hat.tests.test_cart import make_distributor, make_hotel, make_listing, make_user
 from hat.tests.test_reports import make_order
 
@@ -166,7 +166,7 @@ class TestVerifiedDistributorSearch(IntegrationTestCase):
 			found = search_link(
 				"Supplier",
 				f"{PREFIX} Search",
-				query="hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing.verified_distributor_query",
+				query="hat.hatix.doctype.hat_listing.hat_listing.verified_distributor_query",
 			)
 		finally:
 			frappe.set_user("Administrator")

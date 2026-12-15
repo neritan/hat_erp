@@ -15,7 +15,7 @@ actors and the product catalogue are owned by the `hat-functional-analyst` agent
 | Bench | `/workspace/development/frappe-bench` (run `bench` from here) |
 | App | `apps/hat` — Python package `hat`, own git repo (`origin` = github.com/neritan/hat_erp) |
 | Branches | **`dev` = development trunk**; feature branches from `dev` (`feat/...`, `fix/...`) and merge back into `dev`; `main` only receives releases from `dev` |
-| Module | `Hospitality and Tourism Academy` → folder `hat/hospitality_and_tourism_academy/` |
+| Module | `Hatix` → folder `hat/hatix/` |
 | Site | `mysite.localhost` (developer_mode = 1), served on port 8000 |
 | Frappe | 17.0.0-dev (develop) — newer than most online docs; **read the source** in `apps/frappe` when unsure |
 | ERPNext | 16.x (`required_apps = ["erpnext"]`) |
@@ -32,7 +32,7 @@ actors and the product catalogue are owned by the `hat-functional-analyst` agent
   ERPNext DocTypes, and the two Workflows (defined in `WORKFLOWS`). Branding only on install.
   **Change workflows, custom fields and permissions here**, not in the desk.
 - `hat/setup/catalogue.py` — `CATALOGUE` (Item Group tree) and `COUNTIES`.
-- DocTypes in `hat/hospitality_and_tourism_academy/doctype/`: HAT Partnership, HAT Order Request
+- DocTypes in `hat/hatix/doctype/`: HAT Partnership, HAT Order Request
   (+ Item), HAT Distributor Rating, HAT Category, HAT Coverage Area. Status fields are driven by
   the workflows (`workflow_state_field = "status"`).
 - **Marketplace** (`docs/specs/marketplace.md`):
@@ -115,7 +115,7 @@ actors and the product catalogue are owned by the `hat-functional-analyst` agent
   `hatix-logo-horizontal-white.png` (white, dark backgrounds), `hatix-icon-*.png` (the H mark),
   `hatix-app-icon-*.png` (app tile), favicons and splash. The product is branded **Hatix**; internal
   names (app `hat`, `HAT *` doctypes, `HAT Staff`, `HAT-` item codes) stay.
-- `hat/hospitality_and_tourism_academy/sidebar/hatix_marketplace/*.json` — the
+- `hat/hatix/sidebar/hatix_marketplace/*.json` — the
   module's `Sidebar` document, titled **Hatix Marketplace** (its title is the sidebar header) (Frappe 17 format, synced on migrate): *Hotels* = Customer filtered
   by group Hotel, *Distributors* = Supplier filtered by group Distributor.
 - `hat/workspace_sidebar/hatix.json` — the same sidebar as a Frappe 16 `Workspace Sidebar` named
@@ -139,7 +139,7 @@ actors and the product catalogue are owned by the `hat-functional-analyst` agent
    distributors stay Customer/Supplier records — no parallel "Hotel"/"Distributor" DocTypes.
 3. **Everything ships with the app.** Configuration must reproduce on a fresh site via
    `bench --site X install-app hat` / `migrate`:
-   - New DocTypes: create in desk (developer mode, module = Hospitality and Tourism Academy) so
+   - New DocTypes: create in desk (developer mode, module = Hatix) so
      JSON is written to the app, or write the JSON + controller files directly.
    - Custom fields on ERPNext DocTypes: define in code with
      `frappe.custom.doctype.custom_field.custom_field.create_custom_fields` called from

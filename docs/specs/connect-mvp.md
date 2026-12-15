@@ -26,7 +26,7 @@ commission, and let hotels rate distributors.
 - `Item Group` — the product tree from `docs/product_categories.md` (5 categories → 24 subcategories → 59 groups).
 - `Territory` — Albania → 12 counties ⚠.
 
-**New DocTypes** (module *Hospitality and Tourism Academy*)
+**New DocTypes** (module *Hatix*)
 | DocType | Purpose |
 |---|---|
 | HAT Partnership | Terms between one distributor and one hotel: dates, categories, discount, payment terms, T&C, HAT commission (percentage / fixed per order / none) |

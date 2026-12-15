@@ -6,7 +6,7 @@ from frappe.model.workflow import apply_workflow
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, today
 
-from hat.hospitality_and_tourism_academy.doctype.hat_listing import hat_listing as marketplace
+from hat.hatix.doctype.hat_listing import hat_listing as marketplace
 from hat.tests.test_cart import make_distributor, make_hotel, make_listing
 
 PREFIX = "_Test HAT Disc"

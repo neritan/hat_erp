@@ -1,0 +1,4483 @@
+# Translations template for Hatix Marketplace.
+# Copyright (C) 2026 Hatix
+# This file is distributed under the same license as the Hatix Marketplace project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hatix Marketplace VERSION\n"
+"Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
+"POT-Creation-Date: 2026-12-15 11:46+0000\n"
+"PO-Revision-Date: 2026-12-15 11:46+0000\n"
+"Last-Translator: neritan.milaqi@gmail.com\n"
+"Language-Team: neritan.milaqi@gmail.com\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: hat/hatix/page/hat_product/hat_product.js:175
+msgid "1 distributor"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:173
+msgid "1 offer"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:389
+msgid "1 other offer"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1051
+msgid "1 rating"
+msgstr ""
+
+#. Description of the 'Barcode (EAN / GTIN)' (Data) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "8, 12, 13 or 14 digits, as printed under the barcode."
+msgstr ""
+
+#. Header text in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "<span class=\"h4\"><b>Activity</b></span>"
+msgstr ""
+
+#. Header text in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "<span class=\"h4\"><b>Go to</b></span>"
+msgstr ""
+
+#. Header text in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "<span class=\"h4\"><b>Overview</b></span>"
+msgstr ""
+
+#. Header text in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "<span class=\"h4\"><b>Reports</b></span>"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:105
+msgid "A cart nobody changes for {0} days is emptied. This one on {1}."
+msgstr ""
+
+#. Description of the 'Discount' (Section Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "A discount for every hotel, e.g. a promotion. It ends on the end date or after the number of units, whichever comes first. A hotel with a partnership gets the bigger of the two discounts."
+msgstr ""
+
+#. Description of the 'Empty unused carts after (days)' (Int) field in DocType
+#. 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "A hotel's cart is emptied when nobody at the hotel has changed it for this many days. 0 keeps carts forever."
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:88
+msgid "A {0} named {1} already exists."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:58
+msgid "A {0} quote cannot be changed"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:140
+msgid "A {0} quote cannot be withdrawn"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:110
+msgid "A {0} request cannot be cancelled"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:509
+msgid "About this distributor and reviews"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Accepted"
+msgstr ""
+
+#. Label of the documents_accepted_by (Link) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Accepted By"
+msgstr ""
+
+#. Label of the documents_accepted_on (Date) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Accepted On"
+msgstr ""
+
+#. Label of the accepted_terms_on (Datetime) field in DocType 'HAT Join
+#. Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Accepted Terms On"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:35
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:38
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:48
+msgid "Actions"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Active"
+msgstr ""
+
+#. Label of a number card in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Active Partnerships"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:592
+msgid "Add"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:57
+msgid "Add at least one product"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:296
+msgid "Add at least one quantity range with its price"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:131
+msgid "Add at most {0} more pictures"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:30
+#: hat/hatix/doctype/hat_listing/hat_listing.js:31
+#: hat/hatix/doctype/hat_listing/hat_listing_list.js:33
+#: hat/public/js/hat.bundle.js:309
+msgid "Add to Cart"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:862
+msgid "Add to Quote Request"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:487
+#: hat/hatix/page/hat_product/hat_product.js:336
+#: hat/public/js/hat.bundle.js:688
+msgid "Add to cart"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:270
+msgid "Add {0} to Cart"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing_list.js:34
+msgid "Add {0} to your cart"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:318
+msgid "Added to the cart ({0}). {1}"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:871
+msgid "Added to {0}. Publish it when your list is ready."
+msgstr ""
+
+#. Label of the website_address (Small Text) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Address"
+msgstr ""
+
+#. Label of the discount_percentage (Percent) field in DocType 'HAT
+#. Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Agreed Discount for Hotel"
+msgstr ""
+
+#. Description of the 'NIPT' (Data) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Albanian tax number (NUIS) as typed on the website. Check it is active before approving. On approval it becomes the Tax ID of the hotel or distributor."
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:236
+msgid "All offers for {0}"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:512
+msgid "All products from this distributor"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:482 hat/public/js/hat.bundle.js:1397
+msgid "All regions"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1502
+msgid "All {0} products"
+msgstr ""
+
+#. Label of the allergen_name (Data) field in DocType 'HAT Allergen'
+#. Label of the allergen (Link) field in DocType 'HAT Listing Allergen'
+#: hat/hatix/doctype/hat_allergen/hat_allergen.json
+#: hat/hatix/doctype/hat_listing_allergen/hat_listing_allergen.json
+msgid "Allergen"
+msgstr ""
+
+#. Label of the allergens_section (Section Break) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/public/js/hat.bundle.js:544 hat/public/js/hat.bundle.js:549
+msgid "Allergens"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1152
+msgid "Allergens declared"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:84
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:91
+msgid "Already registered"
+msgstr ""
+
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.py:57
+msgid "Already reviewed"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:112
+msgid "Already verified"
+msgstr ""
+
+#. Option for the 'Storage' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Ambient"
+msgstr ""
+
+#. Label of the amount (Currency) field in DocType 'HAT Order Request Item'
+#. Label of the amount (Currency) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/page/hat_cart/hat_cart.js:152
+msgid "Amount"
+msgstr ""
+
+#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Apartments"
+msgstr ""
+
+#. Description of the 'Category' (Link) field in DocType 'HAT Category
+#. Commission'
+#: hat/hatix/doctype/hat_category_commission/hat_category_commission.json
+msgid "Applies to this category and every category under it that has no row of its own."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:200
+msgid "Apply for {0}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:8
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:64
+msgid "Approve"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Join Request'
+#. Option for the 'Status' (Select) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:22
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:76
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Approved"
+msgstr ""
+
+#. Label of the territory (Link) field in DocType 'HAT Coverage Area'
+#: hat/hatix/doctype/hat_coverage_area/hat_coverage_area.json
+msgid "Area"
+msgstr ""
+
+#. Description of the 'Dietary Tag' (Data) field in DocType 'HAT Dietary Tag'
+#: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
+msgid "As hotels see it on the listing, e.g. Vegan, Gluten-free, Halal."
+msgstr ""
+
+#. Description of the 'Certification' (Data) field in DocType 'HAT
+#. Certification'
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+msgid "As hotels will see it on the badge, e.g. EU Organic, HACCP, CE Marking"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:480
+#: hat/hatix/page/hat_product/hat_product.js:155
+#: hat/hatix/page/hat_product/hat_product.js:296
+msgid "Ask all distributors of this category for a price"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1137
+msgid "At least one gallery picture"
+msgstr ""
+
+#. Label of the attribute (Link) field in DocType 'HAT Listing Attribute'
+#: hat/hatix/doctype/hat_listing_attribute/hat_listing_attribute.json
+msgid "Attribute"
+msgstr ""
+
+#. Label of the attribute_values (Table) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Attribute Values"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:219
+msgid "Attribute {0} is entered twice"
+msgstr ""
+
+#. Label of the attributes_section (Section Break) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Attributes"
+msgstr ""
+
+#. Label of the availability (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:18
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:120
+msgid "Availability"
+msgstr ""
+
+#. Option for the 'Availability' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_listing/hat_listing_list.js:8
+msgid "Available"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:207
+msgid "Available only"
+msgstr ""
+
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:66
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:95
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:136
+msgid "Average Order"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:132
+msgid "Average Rating"
+msgstr ""
+
+#. Label of the award_section (Section Break) field in DocType 'HAT Quote
+#. Request Item'
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+msgid "Award"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:139
+msgid "Award & Send Orders"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote'
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:131
+msgid "Awarded"
+msgstr ""
+
+#. Label of the awarded_quote (Link) field in DocType 'HAT Quote Request Item'
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+msgid "Awarded Quote"
+msgstr ""
+
+#. Label of the awarded_rate (Currency) field in DocType 'HAT Quote Request
+#. Item'
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+msgid "Awarded Rate"
+msgstr ""
+
+#. Label of the awarded_distributor (Link) field in DocType 'HAT Quote Request
+#. Item'
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:104
+msgid "Awarded To"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:210
+msgid "Awarded from quote request {0}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:76
+msgid "Awarded. Orders were sent to the selected distributors."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:49
+msgid "Awarded: an order was sent to you for the products you won."
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:83
+#: hat/public/js/hat.bundle.js:1350
+msgid "Back to the Marketplace"
+msgstr ""
+
+#. Label of the verification_badge_name (Data) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Badge Name"
+msgstr ""
+
+#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Bar"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1147
+#: hat/public/js/hat.bundle.js:536
+msgid "Barcode"
+msgstr ""
+
+#. Label of the barcode (Data) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Barcode (EAN / GTIN)"
+msgstr ""
+
+#. Label of the commission_base_rate (Percent) field in DocType 'HAT Order
+#. Request Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "Base Rate"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:458
+#: hat/hatix/page/hat_product/hat_product.js:340
+#: hat/public/js/hat.bundle.js:654
+msgid "Best price"
+msgstr ""
+
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:98
+msgid "Best-Selling Item"
+msgstr ""
+
+#. Description of the 'Reduction Coefficient' (Float) field in DocType 'HAT
+#. Commission Reduction'
+#: hat/hatix/doctype/hat_commission_reduction/hat_commission_reduction.json
+msgid "Between 0 and 1. The rate is multiplied by (1 − coefficient): 8% with 0.09 gives 7.28%."
+msgstr ""
+
+#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Boutique Hotel"
+msgstr ""
+
+#. Label of the brand (Link) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/public/js/hat.bundle.js:660
+msgid "Brand"
+msgstr ""
+
+#. Label of the business_name (Data) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Business Name"
+msgstr ""
+
+#. Option for the 'Document Type' (Select) field in DocType 'HAT Verification
+#. Document'
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "Business Register Extract (QKB)"
+msgstr ""
+
+#. Label of the theme_gradient_end (Color) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Button gradient: end"
+msgstr ""
+
+#. Label of the theme_gradient_start (Color) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Button gradient: start"
+msgstr ""
+
+#. Label of the can_supply (Check) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "Can Supply"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:43
+msgid "Cancel Request"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:45
+msgid "Cancel this quote request?"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Cancelled"
+msgstr ""
+
+#. Label of the caption (Data) field in DocType 'HAT Listing Image'
+#: hat/hatix/doctype/hat_listing_image/hat_listing_image.json
+msgid "Caption"
+msgstr ""
+
+#. Label of the cart_section (Section Break) field in DocType 'HAT Settings'
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+#: hat/hatix/page/hat_cart/hat_cart.js:6
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:113
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Cart"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:113
+msgid "Cart ({0})"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:76
+msgid "Cart: {0}"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Catalogue"
+msgstr ""
+
+#. Label of the categories (Table MultiSelect) field in DocType 'HAT
+#. Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Categories Supplied"
+msgstr ""
+
+#. Label of the item_group (Link) field in DocType 'HAT Category'
+#. Label of the item_group (Link) field in DocType 'HAT Category Commission'
+#. Label of the item_group (Link) field in DocType 'HAT Listing'
+#. Label of the item_group (Link) field in DocType 'HAT Order Request Item'
+#. Label of the item_group (Link) field in DocType 'HAT Quote Item'
+#. Label of the item_group (Link) field in DocType 'HAT Quote Request Item'
+#: hat/hatix/doctype/hat_category/hat_category.json
+#: hat/hatix/doctype/hat_category_commission/hat_category_commission.json
+#: hat/hatix/doctype/hat_listing/hat_listing.js:250
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:162
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:12
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:96
+msgid "Category"
+msgstr ""
+
+#. Label of the category_commissions (Table) field in DocType 'HAT Settings'
+#: hat/commission.py:128 hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Category Rates"
+msgstr ""
+
+#. Label of the certificate_number (Data) field in DocType 'HAT Listing
+#. Certification'
+#: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
+msgid "Certificate Number"
+msgstr ""
+
+#. Option for the 'Document Type' (Select) field in DocType 'HAT Verification
+#. Document'
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "Certificate of Origin"
+msgstr ""
+
+#. Label of the certifications (Table) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Certificates"
+msgstr ""
+
+#. Description of the 'Certificates' (Table) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Certificates of this product (organic, HACCP, Halal, CE…). Attach the document: hotels can open it, and Hatix verifies it. Missing a certification in the list? Ask Hatix."
+msgstr ""
+
+#. Label of the certification_name (Data) field in DocType 'HAT Certification'
+#. Label of the certification (Link) field in DocType 'HAT Listing
+#. Certification'
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
+msgid "Certification"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:274
+msgid "Certification {0} is entered twice"
+msgstr ""
+
+#. Label of the certifications_tab (Tab Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/public/js/hat.bundle.js:726
+msgid "Certifications"
+msgstr ""
+
+#. Label of the nipt_checked_by (Link) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Checked By"
+msgstr ""
+
+#. Label of the nipt_checked_on (Date) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Checked On"
+msgstr ""
+
+#. Label of the checklist_section (Section Break) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Checklist"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:228
+msgid "Checks missing"
+msgstr ""
+
+#. Option for the 'Product Kind' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Chemical"
+msgstr ""
+
+#. Option for the 'Storage' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Chilled"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:60
+msgid "Choose a hotel to see its cart."
+msgstr ""
+
+#: hat/hatix/report/utils.py:29
+msgid "Choose a period of at most {0} days"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:180
+msgid "Choose a quote for at least one product"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:146
+msgid "Choose a quote for at least one product."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:326
+msgid "Choose an attribute from the list, e.g. Type, Weight or Flavour"
+msgstr ""
+
+#: hat/website/__init__.py:176
+msgid "Choose hotel or distributor."
+msgstr ""
+
+#: hat/users.py:55
+msgid "Choose the {0} that {1} belongs to."
+msgstr ""
+
+#. Label of the city (Data) field in DocType 'HAT Join Request'
+#. Label of the hotel_city (Data) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "City"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:231
+msgid "Clear all filters"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:36
+msgid "Close"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Contact Message'
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Closed"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:71
+msgid "Closed for new quotes. Compare and award the quotes received ({0})."
+msgstr ""
+
+#. Label of the comment (Small Text) field in DocType 'HAT Distributor Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/public/js/hat.bundle.js:962
+msgid "Comment"
+msgstr ""
+
+#. Label of the commission_amount (Currency) field in DocType 'HAT Order
+#. Request Item'
+#. Label of the commission_tab (Tab Break) field in DocType 'HAT Settings'
+#: hat/commission.py:134
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:76
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:94
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:130
+msgid "Commission"
+msgstr ""
+
+#. Label of the commission_amount (Currency) field in DocType 'HAT Order
+#. Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Commission Amount"
+msgstr ""
+
+#. Label of the commission_rate (Percent) field in DocType 'HAT Category
+#. Commission'
+#. Label of the commission_rate (Percent) field in DocType 'HAT Order Request
+#. Item'
+#. Label of the commission_rate (Percent) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_category_commission/hat_category_commission.json
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Commission Rate"
+msgstr ""
+
+#. Label of the commission_type (Data) field in DocType 'HAT Order Request'
+#. Label of the commission_type (Select) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Commission Type"
+msgstr ""
+
+#. Label of the commission_rates_section (Section Break) field in DocType 'HAT
+#. Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Commission by Category"
+msgstr ""
+
+#. Label of the commission_amount (Currency) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Commission per Order"
+msgstr ""
+
+#. Label of the communication (Rating) field in DocType 'HAT Distributor
+#. Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/public/js/hat.bundle.js:955 hat/public/js/hat.bundle.js:1405
+msgid "Communication"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:36
+msgid "Compact list"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:31
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:32
+msgid "Compare & Award"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:136
+msgid "Compare quotes: {0}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:125
+msgid "Complete listings come first on the marketplace."
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/public/js/hat.bundle.js:1257
+msgid "Completed"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1437
+msgid "Completed orders to rate"
+msgstr ""
+
+#. Label of the completeness (Percent) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Completeness"
+msgstr ""
+
+#. Label of the contact_section (Section Break) field in DocType 'HAT Join
+#. Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Contact"
+msgstr ""
+
+#. Label of the website_email (Data) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Contact Email"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Contact Messages"
+msgstr ""
+
+#. Label of the website_phone (Data) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Contact Phone"
+msgstr ""
+
+#. Label of the allergens (Table MultiSelect) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/public/js/hat.bundle.js:546
+msgid "Contains"
+msgstr ""
+
+#. Label of the no_allergens (Check) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Contains None of the 14 Allergens"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:25
+msgid "Continue shopping"
+msgstr ""
+
+#. Option for the 'Document Type' (Select) field in DocType 'HAT Verification
+#. Document'
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "Contract with the Manufacturer or Brand"
+msgstr ""
+
+#. Description of the 'Unit' (Link) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Copied from the product. Change it if you sell in another unit: your unit is used on orders."
+msgstr ""
+
+#: hat/cart.py:218
+msgid "Could not be sent"
+msgstr ""
+
+#. Label of the country (Link) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Country"
+msgstr ""
+
+#. Label of the country_of_origin (Link) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Country of Origin"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1143
+msgid "Country of origin"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:257
+msgid "Create"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:25
+#: hat/hatix/doctype/hat_listing/hat_listing.js:236
+msgid "Create Product"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:16
+msgid "Create the {0} {1} and a user for {2}? They get an email to set their password."
+msgstr ""
+
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:92
+msgid "Created"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:267
+msgid "Created On"
+msgstr ""
+
+#. Label of the currency (Link) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:126
+msgid "Currency"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Daily Activities"
+msgstr ""
+
+#. Label of the view_date (Date) field in DocType 'HAT Listing View'
+#. Label of the transaction_date (Date) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:65
+#: hat/public/js/hat.bundle.js:1269
+msgid "Date"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:431
+msgid "Declared by the distributor"
+msgstr ""
+
+#. Label of the default_commission_rate (Percent) field in DocType 'HAT
+#. Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Default Commission Rate"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Delivered"
+msgstr ""
+
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:63
+msgid "Delivered / Completed"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:481 hat/public/js/hat.bundle.js:1396
+msgid "Delivers to"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing_list.js:23
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:214
+msgid "Delivers to my region"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:455 hat/public/js/hat.bundle.js:1379
+msgid "Delivers to your region"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:123
+msgid "Delivers to: {0}"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:135
+#: hat/public/js/hat.bundle.js:948 hat/public/js/hat.bundle.js:1404
+msgid "Delivery"
+msgstr ""
+
+#. Label of the delivery (Rating) field in DocType 'HAT Distributor Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+msgid "Delivery & Punctuality"
+msgstr ""
+
+#. Label of the delivery_address (Link) field in DocType 'HAT Order Request'
+#. Label of the delivery_address (Link) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Delivery Address"
+msgstr ""
+
+#. Label of the lead_time_days (Int) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Delivery Lead Time (Days)"
+msgstr ""
+
+#. Label of the required_by (Date) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Delivery Needed By"
+msgstr ""
+
+#. Label of the delivery_days (Int) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Delivery Time (Days)"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:263
+msgid "Delivery address"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:258
+msgid "Delivery needed by"
+msgstr ""
+
+#. Label of the description_section (Section Break) field in DocType 'HAT
+#. Listing'
+#. Label of the description (Text Editor) field in DocType 'HAT Listing'
+#. Label of the description (Small Text) field in DocType 'HAT Order Request
+#. Item'
+#. Label of the description (Small Text) field in DocType 'HAT Quote Item'
+#. Label of the description (Small Text) field in DocType 'HAT Quote Request
+#. Item'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/page/hat_product/hat_product.js:186
+msgid "Description"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1139
+msgid "Description of {0} characters or more"
+msgstr ""
+
+#. Label of the dietary_tags (Table MultiSelect) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:180
+msgid "Dietary"
+msgstr ""
+
+#. Label of the tag_name (Data) field in DocType 'HAT Dietary Tag'
+#. Label of the dietary_tag (Link) field in DocType 'HAT Listing Dietary Tag'
+#: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
+#: hat/hatix/doctype/hat_listing_dietary_tag/hat_listing_dietary_tag.json
+msgid "Dietary Tag"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:154
+msgid "Different hotels that viewed it"
+msgstr ""
+
+#. Label of the disabled (Check) field in DocType 'HAT Certification'
+#. Label of the disabled (Check) field in DocType 'HAT Dietary Tag'
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
+msgid "Disabled"
+msgstr ""
+
+#. Label of the discount_section (Section Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Discount"
+msgstr ""
+
+#. Label of the discount_percentage (Percent) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Discount %"
+msgstr ""
+
+#. Name of a role
+#. Label of the distributor (Link) field in DocType 'HAT Distributor Rating'
+#. Option for the 'Join As' (Select) field in DocType 'HAT Join Request'
+#. Label of the distributor_section (Section Break) field in DocType 'HAT Join
+#. Request'
+#. Label of the supplier (Link) field in DocType 'HAT Join Request'
+#. Label of the distributor (Link) field in DocType 'HAT Listing'
+#. Label of the distributor (Link) field in DocType 'HAT Order Request'
+#. Label of the distributor (Link) field in DocType 'HAT Partnership'
+#. Label of the distributor (Link) field in DocType 'HAT Quote'
+#. Label of the distributor (Link) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hat_allergen/hat_allergen.json
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+#: hat/hatix/page/hat_distributor/hat_distributor.js:8
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:169
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:26
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:5
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:103
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:26
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:84
+#: hat/public/js/hat.bundle.js:739 hat/public/js/hat.bundle.js:1269
+msgid "Distributor"
+msgstr ""
+
+#. Label of the distributor_name (Data) field in DocType 'HAT Distributor
+#. Rating'
+#. Label of the distributor_name (Data) field in DocType 'HAT Listing'
+#. Label of the distributor_name (Data) field in DocType 'HAT Order Request'
+#. Label of the distributor_name (Data) field in DocType 'HAT Partnership'
+#. Label of the distributor_name (Data) field in DocType 'HAT Quote'
+#. Label of the distributor_name (Data) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Distributor Name"
+msgstr ""
+
+#. Label of the distributor_rating (Rating) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Distributor Rating"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Distributor Ratings"
+msgstr ""
+
+#. Label of the verification_section (Section Break) field in DocType 'HAT
+#. Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Distributor Verification"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a number card in the Hatix Workspace
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:68
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:170
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Distributors"
+msgstr ""
+
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:142
+msgid "Distributors with Sales"
+msgstr ""
+
+#. Label of the document (Attach) field in DocType 'HAT Listing Certification'
+#: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
+msgid "Document"
+msgstr ""
+
+#. Label of the document_type (Select) field in DocType 'HAT Verification
+#. Document'
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "Document Type"
+msgstr ""
+
+#. Label of the documents_section (Section Break) field in DocType 'HAT
+#. Listing'
+#. Label of the documents_section (Section Break) field in DocType 'HATix
+#. Verification Request'
+#. Label of the documents (Table) field in DocType 'HATix Verification Request'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Documents"
+msgstr ""
+
+#. Label of the documents_accepted (Check) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Documents accepted"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
+#. Option for the 'Status' (Select) field in DocType 'HAT Partnership'
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote'
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote Request'
+#. Option for the 'Status' (Select) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Draft"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:62
+msgid "Draft: distributors see it once you publish."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:42
+msgid "Draft: the hotel sees your quote once you submit it. Due by {0}."
+msgstr ""
+
+#. Description of the 'Value' (Data) field in DocType 'HAT Listing Attribute'
+#: hat/hatix/doctype/hat_listing_attribute/hat_listing_attribute.json
+msgid "E.g. Burger Plus, 92 g, Pistachio."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:173
+msgid "Edit and send again"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1389
+msgid "Edit your review"
+msgstr ""
+
+#. Label of the email (Data) field in DocType 'HAT Contact Message'
+#. Label of the email (Data) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/website/__init__.py:133
+msgid "Email"
+msgstr ""
+
+#. Label of the cart_expiry_days (Int) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Empty unused carts after (days)"
+msgstr ""
+
+#. Label of the end_date (Date) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "End Date"
+msgstr ""
+
+#: hat/hatix/doctype/hat_partnership/hat_partnership.py:43
+msgid "End Date cannot be before Start Date"
+msgstr ""
+
+#. Label of the discount_until (Date) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Ends On"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:92
+msgid "Enter a price for at least one product you can supply"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:119
+msgid "Enter a price, or set Price Type to Price on Request"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:189
+msgid "Enter a rate for item rows {0} before the request is quoted"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:351
+msgid "Enter a value for {0}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:126
+msgid "Everything hotels look for is there."
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:98
+msgid "Excluding VAT. One order is sent to each distributor."
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Expired"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:288
+msgid "Expired, so not shown to hotels: {0}"
+msgstr ""
+
+#. Label of the facts_tab (Tab Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Facts"
+msgstr ""
+
+#: hat/notifications.py:62
+msgid "Failed to send notification email"
+msgstr ""
+
+#. Label of the file (Attach) field in DocType 'HAT Verification Document'
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "File"
+msgstr ""
+
+#: hat/storage.py:188
+msgid "File not found"
+msgstr ""
+
+#: hat/storage.py:205
+msgid "File storage is not available"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:165
+msgid "File too large"
+msgstr ""
+
+#. Description of the 'Rate' (Currency) field in DocType 'HAT Order Request
+#. Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "Filled in by the distributor when quoting"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:229
+msgid "Filter"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:815
+msgid "Filters can only be on listings"
+msgstr ""
+
+#. Label of the first_name (Data) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "First Name"
+msgstr ""
+
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:99
+msgid "First Quote After (Hours)"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:35
+msgid "Fix the documents and send it again."
+msgstr ""
+
+#. Option for the 'Commission Type' (Select) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Fixed Amount per Order"
+msgstr ""
+
+#. Option for the 'Price Type' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Fixed Price"
+msgstr ""
+
+#. Option for the 'Product Kind' (Select) field in DocType 'HAT Listing'
+#. Label of the food_section (Section Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Food"
+msgstr ""
+
+#. Label of the discount_units (Float) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "For the First … Units"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:188
+msgid "Free from"
+msgstr ""
+
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.js:5
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:5
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:5
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:5
+msgid "From Date"
+msgstr ""
+
+#: hat/hatix/report/utils.py:27
+msgid "From Date must be on or before To Date"
+msgstr ""
+
+#. Label of the from_amount (Currency) field in DocType 'HAT Commission
+#. Reduction'
+#: hat/hatix/doctype/hat_commission_reduction/hat_commission_reduction.json
+msgid "From Order Amount"
+msgstr ""
+
+#. Label of the from_qty (Float) field in DocType 'HAT Listing Price Tier'
+#: hat/hatix/doctype/hat_listing_price_tier/hat_listing_price_tier.json
+msgid "From Quantity"
+msgstr ""
+
+#. Description of the 'Shelf Life (Days)' (Int) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "From production, as on the label."
+msgstr ""
+
+#. Description of the 'Product Kind' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "From the category (Item Group > HAT Product Kind)."
+msgstr ""
+
+#. Option for the 'Storage' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Frozen"
+msgstr ""
+
+#. Label of the gallery_tab (Tab Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Gallery"
+msgstr ""
+
+#. Label of the general_tab (Tab Break) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "General"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:199
+msgid "Get the {0} badge to publish your listings and to be seen by hotels."
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:166
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:257
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:275
+msgid "Give a reason."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:969 hat/reviews.py:48
+msgid "Give at least one star"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:69
+msgid "Give {0} the {1} badge for a year?"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:82
+msgid "Go to the Marketplace"
+msgstr ""
+
+#. Label of the verification_grace_days (Int) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Grace Days after Expiry"
+msgstr ""
+
+#. Label of the theme_greys (Select) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Greys"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:34
+msgid "Grid"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_allergen/hat_allergen.json
+msgid "HAT Allergen"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_category/hat_category.json
+msgid "HAT Category"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_category_commission/hat_category_commission.json
+msgid "HAT Category Commission"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+msgid "HAT Certification"
+msgstr ""
+
+#. Label of the commission_section (Section Break) field in DocType 'HAT Order
+#. Request'
+#. Label of the commission_section (Section Break) field in DocType 'HAT
+#. Partnership'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "HAT Commission"
+msgstr ""
+
+#. Label of a number card in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "HAT Commission Earned"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_commission_reduction/hat_commission_reduction.json
+msgid "HAT Commission Reduction"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+msgid "HAT Contact Message"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_coverage_area/hat_coverage_area.json
+msgid "HAT Coverage Area"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
+msgid "HAT Dietary Tag"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+msgid "HAT Distributor Rating"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "HAT Join Request"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "HAT Listing"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_listing_allergen/hat_listing_allergen.json
+msgid "HAT Listing Allergen"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_listing_attribute/hat_listing_attribute.json
+msgid "HAT Listing Attribute"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
+msgid "HAT Listing Certification"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_listing_dietary_tag/hat_listing_dietary_tag.json
+msgid "HAT Listing Dietary Tag"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_listing_image/hat_listing_image.json
+msgid "HAT Listing Image"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_listing_price_tier/hat_listing_price_tier.json
+msgid "HAT Listing Price Tier"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+msgid "HAT Listing View"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "HAT Order Request"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "HAT Order Request Item"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "HAT Partnership"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "HAT Quote"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "HAT Quote Item"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "HAT Quote Request"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+msgid "HAT Quote Request Item"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "HAT Settings"
+msgstr ""
+
+#. Name of a role
+#: hat/hatix/doctype/hat_allergen/hat_allergen.json
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "HAT Staff"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "HAT Verification Document"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "HATix Verification Request"
+msgstr ""
+
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:122
+msgid "Has Image"
+msgstr ""
+
+#. Label of a Desktop Icon
+#. Title of a Sidebar
+#. Name of a Workspace
+#. Title of a Workspace Sidebar
+#: hat/desktop_icon/hatix.json hat/hatix/sidebar/hatix/hatix.json
+#: hat/hatix/workspace/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Hatix"
+msgstr ""
+
+#. Label of the commission_section (Section Break) field in DocType 'HAT Order
+#. Request Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "Hatix Commission"
+msgstr ""
+
+#. Name of a report
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.json
+msgid "Hatix Daily Activities"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1232
+msgid "Hatix Marketplace"
+msgstr ""
+
+#. Name of a report
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.json
+msgid "Hatix Orders by Hotel"
+msgstr ""
+
+#. Name of a report
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.json
+msgid "Hatix Product Catalogue"
+msgstr ""
+
+#. Name of a report
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.json
+msgid "Hatix Quote Requests"
+msgstr ""
+
+#. Name of a report
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.json
+msgid "Hatix Sales by Distributor"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Hatix Settings"
+msgstr ""
+
+#. Description of the 'Commission by Category' (Section Break) field in DocType
+#. 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Hatix commission paid by the distributor, on order amounts without VAT. A distributor's agreed rates (Commission tab of the distributor) win over these."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:42
+msgid "Hatix staff are reviewing this request."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:175
+msgid "Hatix staff are reviewing your request for the {0} badge."
+msgstr ""
+
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.js:19
+msgid "Hide Days Without Activity"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Home"
+msgstr ""
+
+#. Name of a role
+#. Label of the hotel (Link) field in DocType 'HAT Distributor Rating'
+#. Option for the 'Join As' (Select) field in DocType 'HAT Join Request'
+#. Label of the hotel_section (Section Break) field in DocType 'HAT Join
+#. Request'
+#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
+#. Label of the customer (Link) field in DocType 'HAT Join Request'
+#. Label of the hotel (Link) field in DocType 'HAT Listing View'
+#. Label of the hotel (Link) field in DocType 'HAT Order Request'
+#. Label of the hotel (Link) field in DocType 'HAT Partnership'
+#. Label of the hotel (Link) field in DocType 'HAT Quote'
+#. Label of the hotel (Link) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_allergen/hat_allergen.json
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/page/hat_cart/hat_cart.js:33
+#: hat/hatix/page/hat_hotel/hat_hotel.js:8
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:19
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:60
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:19
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:90
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:19
+#: hat/public/js/hat.bundle.js:275 hat/public/js/hat.bundle.js:853
+msgid "Hotel"
+msgstr ""
+
+#. Label of the hotel_name (Data) field in DocType 'HAT Order Request'
+#. Label of the hotel_name (Data) field in DocType 'HAT Partnership'
+#. Label of the hotel_name (Data) field in DocType 'HAT Quote'
+#. Label of the hotel_name (Data) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Hotel Name"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a number card in the Hatix Workspace
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/doctype/hat_listing/hat_listing.js:154
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:114
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:92
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Hotels"
+msgstr ""
+
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:149
+msgid "Hours to First Quote"
+msgstr ""
+
+#. Description of the 'Completeness' (Percent) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "How complete the listing is for hotels. Complete listings come first on the marketplace."
+msgstr ""
+
+#. Description of the 'Grace Days after Expiry' (Int) field in DocType 'HAT
+#. Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "How long a distributor keeps the badge after its end date, to renew it. 0: the badge is removed the day after the end date."
+msgstr ""
+
+#. Description of the 'Pieces per Unit' (Int) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "How many pieces one unit holds, e.g. 48 in a box. Hotels see the price per piece."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:156
+msgid "In carts"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:450
+#: hat/public/js/hat.bundle.js:652
+msgid "In stock"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:161
+msgid "In those orders"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:243
+msgid "Include brand and pack size, e.g. Birra Tirana 0.33 L, crate of 24"
+msgstr ""
+
+#. Label of the description (Small Text) field in DocType 'HAT Allergen'
+#: hat/hatix/doctype/hat_allergen/hat_allergen.json
+msgid "Includes"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:133
+msgid "Includes price on request"
+msgstr ""
+
+#. Label of the insights_tab (Tab Break) field in DocType 'HAT Listing'
+#. Label of the insights_html (HTML) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Insights"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1192
+msgid "Insights are for the distributor"
+msgstr ""
+
+#. Label of the issuer (Data) field in DocType 'HAT Certification'
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+msgid "Issued By"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:428
+msgid "Issued by {0}"
+msgstr ""
+
+#. Label of the item (Link) field in DocType 'HAT Order Request Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:93
+msgid "Item"
+msgstr ""
+
+#. Label of the items_section (Section Break) field in DocType 'HAT Order
+#. Request'
+#. Label of the items (Table) field in DocType 'HAT Order Request'
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:94
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Items"
+msgstr ""
+
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:103
+msgid "Its Sales"
+msgstr ""
+
+#. Label of the join_as (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Join As"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Join Requests"
+msgstr ""
+
+#. Label of the language (Select) field in DocType 'HAT Contact Message'
+#. Label of the language (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Language"
+msgstr ""
+
+#. Description of the 'Reduction by Order Amount' (Section Break) field in
+#. DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Large orders get a lower rate: the row with the highest amount not above the order total applies to every line of the order."
+msgstr ""
+
+#. Label of the insights_section (Section Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Last 30 Days"
+msgstr ""
+
+#. Label of the last_name (Data) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Last Name"
+msgstr ""
+
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:69
+msgid "Last Request"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1260 hat/public/js/hat.bundle.js:1455
+msgid "Last request"
+msgstr ""
+
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:118
+msgid "Lead Time (Days)"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1142
+#: hat/hatix/page/hat_product/hat_product.js:380
+#: hat/public/js/hat.bundle.js:667
+msgid "Lead time"
+msgstr ""
+
+#. Description of the 'Order Request' (Link) field in DocType 'HAT Distributor
+#. Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+msgid "Leave empty for an overall review of the distributor"
+msgstr ""
+
+#. Description of the 'Valid Until' (Date) field in DocType 'HAT Listing
+#. Certification'
+#: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
+msgid "Leave empty if the certificate doesn't expire. Expired certificates are not shown to hotels."
+msgstr ""
+
+#. Label of the legal_entity (Data) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Legal Entity"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:567
+msgid "Less"
+msgstr ""
+
+#. Label of the theme_accent (Color) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Links and focus"
+msgstr ""
+
+#. Label of the listing (Link) field in DocType 'HAT Listing View'
+#. Label of the listing (Link) field in DocType 'HAT Order Request Item'
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/page/hat_product/hat_product.js:376
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:87
+msgid "Listing"
+msgstr ""
+
+#. Label of the listing_discount (Percent) field in DocType 'HAT Order Request
+#. Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "Listing Discount %"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:141
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:150
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Listings"
+msgstr ""
+
+#. Label of a chart in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Listings by Category"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:331
+msgid "Load more products"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:72
+#: hat/public/js/hat.bundle.js:1164 hat/public/js/hat.bundle.js:1339
+msgid "Loading…"
+msgstr ""
+
+#. Label of the logo (Attach Image) field in DocType 'HAT Certification'
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+msgid "Logo"
+msgstr ""
+
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:96
+msgid "Lowest Quote"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:521
+msgid "MOQ {0}"
+msgstr ""
+
+#. Label of the image (Attach Image) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Main Picture"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1136
+msgid "Main picture"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/page/hat_distributor/hat_distributor.js:25
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:8
+#: hat/hatix/page/hat_product/hat_product.js:29
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/public/js/hat.bundle.js:582 hat/public/js/hat.bundle.js:897
+#: hat/public/js/hat.bundle.js:900 hat/workspace_sidebar/hatix.json
+msgid "Marketplace"
+msgstr ""
+
+#. Description of the 'Listing' (Link) field in DocType 'HAT Order Request
+#. Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "Marketplace listing this line was ordered from"
+msgstr ""
+
+#. Label of the may_contain (Table MultiSelect) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "May Contain Traces"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:554
+msgid "May contain traces"
+msgstr ""
+
+#. Label of the message (Text) field in DocType 'HAT Contact Message'
+#. Label of the message (Text) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Message"
+msgstr ""
+
+#. Label of the minimum_qty (Float) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Minimum Order Quantity"
+msgstr ""
+
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:117
+msgid "Minimum Qty"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:379
+#: hat/public/js/hat.bundle.js:666
+msgid "Minimum order"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:126
+msgid "Minimum order reached"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:485 hat/public/js/hat.bundle.js:1400
+msgid "Minimum order value"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:289
+msgid "Minimum order: {0}"
+msgstr ""
+
+#: hat/users.py:56
+msgid "Missing {0}"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:573
+msgid "More"
+msgstr ""
+
+#. Label of the gallery_section (Section Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "More Pictures"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:413
+msgid "More in {0}"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:263
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:266
+msgid "Most complete"
+msgstr ""
+
+#. Label of the nipt (Data) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/website/__init__.py:182
+msgid "NIPT"
+msgstr ""
+
+#. Label of the nipt_checked (Check) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "NIPT active in the business register (QKB)"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:81
+msgid "NIPT {0} already belongs to {1}."
+msgstr ""
+
+#. Label of the full_name (Data) field in DocType 'HAT Contact Message'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:268
+msgid "Name"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1301
+msgid "Needed by"
+msgstr ""
+
+#. Option for the 'Greys' (Select) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Neutral"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Contact Message'
+#. Option for the 'Status' (Select) field in DocType 'HAT Join Request'
+#. Option for the 'Type' (Select) field in DocType 'HATix Verification Request'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "New"
+msgstr ""
+
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.py:32
+msgid "New message from {0}: {1}"
+msgstr ""
+
+#: hat/notifications.py:82
+msgid "New order {order} from {hotel}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:133
+msgid "New quote from {0} for {1}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:90
+msgid "New quote request from {0}: {1}"
+msgstr ""
+
+#: hat/notifications.py:80
+msgid "New request for quotation {order} from {hotel}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:55
+msgid "New request to join as {0}: {1}"
+msgstr ""
+
+#: hat/notifications.py:118
+msgid "New review from {hotel}: {stars}/5"
+msgstr ""
+
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:137
+msgid "No Category"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:177
+msgid "No longer available"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:156
+msgid "No longer available on the marketplace: {0}"
+msgstr ""
+
+#. Description of the 'Disabled' (Check) field in DocType 'HAT Certification'
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+msgid "No longer offered for new certificates. Existing ones stay."
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:244
+msgid "No offer has all the chosen values."
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:302
+msgid "No other offers for {0}."
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:154
+msgid "No outgoing email account is set up, so the welcome email can't be sent. Send {0} a password reset link once email works."
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:348
+msgid "No products match these filters."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:86
+msgid "No quotes have been submitted yet."
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:329
+#: hat/public/js/hat.bundle.js:452 hat/public/js/hat.bundle.js:1046
+msgid "No ratings yet"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1532
+msgid "No reviews yet."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:228
+msgid "No variants of {0} yet. Add the attributes that make your offer different, e.g. Type, Weight or Flavour."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:429
+msgid "No. {0}"
+msgstr ""
+
+#. Option for the 'Commission Type' (Select) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:173
+#: hat/public/js/hat.bundle.js:486 hat/public/js/hat.bundle.js:1401
+msgid "None"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:544
+msgid "None of the 14 allergens"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Not Awarded"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:141
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:144
+#: hat/verification.py:55
+msgid "Not allowed"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:550
+msgid "Not declared: ask the distributor"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:457 hat/public/js/hat.bundle.js:1381
+msgid "Not in your region"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:639
+msgid "Not permitted to create products"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:314
+msgid "Not placed, still in the cart"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:89
+msgid "Not published: hotels don't see this listing on the marketplace yet."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:194
+msgid "Not running: it hasn't started yet, it has ended, or all its units are ordered."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1460
+msgid "Not yet"
+msgstr ""
+
+#. Label of the note (Data) field in DocType 'HAT Verification Document'
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "Note"
+msgstr ""
+
+#. Label of the notes_section (Section Break) field in DocType 'HAT Order
+#. Request'
+#. Label of the notes (Text) field in DocType 'HAT Order Request'
+#. Label of the notes_section (Section Break) field in DocType 'HAT Quote'
+#. Label of the notes_section (Section Break) field in DocType 'HAT Quote
+#. Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Notes"
+msgstr ""
+
+#. Label of the notes (Text) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Notes for Distributors"
+msgstr ""
+
+#. Label of the notes (Text) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Notes for the Hotel"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:272
+msgid "Notes for the distributors"
+msgstr ""
+
+#. Label of the number_of_rooms (Int) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Number of Rooms"
+msgstr ""
+
+#. Description of the 'Use the Hatix theme' (Check) field in DocType 'HAT
+#. Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Off: the desk and the login page look as Frappe's do."
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:190
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:448
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:559
+#: hat/hatix/page/hat_product/hat_product.js:252
+msgid "On request"
+msgstr ""
+
+#. Description of the 'Allergen' (Data) field in DocType 'HAT Allergen'
+#: hat/hatix/doctype/hat_allergen/hat_allergen.json
+msgid "One of the 14 allergens food labels must show (EU Regulation 1169/2011), e.g. Milk, Peanuts."
+msgstr ""
+
+#. Description of the 'Price by Quantity' (Table) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "One row per quantity range: the price applies from its From Quantity up to the next row's. The whole ordered quantity gets the price of its range."
+msgstr ""
+
+#: hat/users.py:44
+msgid "One structure per user"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:217
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:290
+msgid "Only Hatix staff can do this."
+msgstr ""
+
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:36
+msgid "Only Without Image"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:126
+msgid "Only a Draft quote can be submitted"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:81
+msgid "Only a Draft request can be published"
+msgstr ""
+
+#: hat/reviews.py:21 hat/reviews.py:45
+msgid "Only a hotel can review a distributor"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:154
+msgid "Only an Open or Closed request can be awarded"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:102
+msgid "Only an Open request can be closed"
+msgstr ""
+
+#: hat/verification.py:52
+msgid "Only an approved verification request gives the {0} badge. Approve the distributor's request instead."
+msgstr ""
+
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.py:69
+msgid "Only completed order requests can be rated"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:125
+msgid "Only distributors with the {0} badge can publish listings. Untick Published to save it, and apply for the badge from the dashboard of {1}."
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:62
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:103
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:125
+#: hat/public/js/hat.bundle.js:1256
+msgid "Open"
+msgstr ""
+
+#. Label of a number card in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Open Order Requests"
+msgstr ""
+
+#. Label of a number card in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Open Quote Requests"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:64
+msgid "Open for quotes until {0}. Quotes received: {1}."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1298
+msgid "Open quote requests"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:176 hat/public/js/hat.bundle.js:182
+msgid "Open request"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Operations"
+msgstr ""
+
+#. Option for the 'Review Type' (Select) field in DocType 'HAT Distributor
+#. Rating'
+#. Option for the 'Type' (Select) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Order"
+msgstr ""
+
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:67
+msgid "Order Lines"
+msgstr ""
+
+#. Label of the order_request (Link) field in DocType 'HAT Distributor Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/public/js/hat.bundle.js:1269
+msgid "Order Request"
+msgstr ""
+
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.py:73
+msgid "Order Request {0} has already been rated"
+msgstr ""
+
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.py:66
+msgid "Order Request {0} is not between this hotel and distributor"
+msgstr ""
+
+#: hat/reviews.py:78
+msgid "Order Request {0} is not one of your hotel's"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:84
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Order Requests"
+msgstr ""
+
+#. Label of a number card in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Order Requests This Month"
+msgstr ""
+
+#. Label of a chart in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Order Requests by Status"
+msgstr ""
+
+#. Label of a chart in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Order Requests per Month"
+msgstr ""
+
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:70
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:105
+msgid "Order Value"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:158
+msgid "Order only this"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1524
+msgid "Order rating"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1253 hat/public/js/hat.bundle.js:1255
+#: hat/public/js/hat.bundle.js:1452
+msgid "Order requests"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:160
+msgid "Order requests sent to you"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:158
+msgid "Order requests with this listing, sent or not"
+msgstr ""
+
+#. Description of the 'From Order Amount' (Currency) field in DocType 'HAT
+#. Commission Reduction'
+#: hat/hatix/doctype/hat_commission_reduction/hat_commission_reduction.json
+msgid "Order total without VAT, in ALL, from which this row applies (up to the next row)."
+msgstr ""
+
+#: hat/cart.py:301
+msgid "Order {0} has already been sent"
+msgstr ""
+
+#. Description of the 'Review Type' (Select) field in DocType 'HAT Distributor
+#. Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+msgid "Order: a rating of one completed order. Overall: the hotel's general review of the distributor (one per hotel)."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1258 hat/public/js/hat.bundle.js:1453
+msgid "Ordered"
+msgstr ""
+
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:65
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:80
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:91
+msgid "Ordered Value"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:160
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:90
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:128
+msgid "Orders"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Orders by Hotel"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:300
+msgid "Orders placed"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:158
+msgid "Orders sent"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:534
+msgid "Origin"
+msgstr ""
+
+#. Option for the 'Document Type' (Select) field in DocType 'HAT Verification
+#. Document'
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "Other"
+msgstr ""
+
+#. Option for the 'Availability' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_listing/hat_listing_list.js:6
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:158
+msgid "Out of Stock"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:445
+#: hat/hatix/page/hat_product/hat_product.js:332
+#: hat/public/js/hat.bundle.js:653 hat/public/js/hat.bundle.js:1494
+msgid "Out of stock"
+msgstr ""
+
+#. Label of the outcome_section (Section Break) field in DocType 'HAT Join
+#. Request'
+#. Label of the outcome_section (Section Break) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Outcome"
+msgstr ""
+
+#. Option for the 'Review Type' (Select) field in DocType 'HAT Distributor
+#. Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/public/js/hat.bundle.js:933
+msgid "Overall"
+msgstr ""
+
+#. Label of the rating (Rating) field in DocType 'HAT Distributor Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+msgid "Overall Rating"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1524
+msgid "Overall review"
+msgstr ""
+
+#. Description of the 'File' (Attach) field in DocType 'HAT Verification
+#. Document'
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "PDF or JPG, at most 10 MB. Only you and Hatix staff can open it."
+msgstr ""
+
+#. Description of the 'Documents' (Section Break) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "PDF or picture. Hotels open them from the listing."
+msgstr ""
+
+#. Label of the fee_paid_on (Date) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Paid On"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:130
+msgid "Partner prices"
+msgstr ""
+
+#. Label of the partnership (Link) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Partnership"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Partnerships"
+msgstr ""
+
+#. Label of the fee_reference (Data) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Payment Reference"
+msgstr ""
+
+#. Label of the payment_terms_template (Link) field in DocType 'HAT
+#. Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Payment Terms"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Pending Review"
+msgstr ""
+
+#. Option for the 'Commission Type' (Select) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Percentage"
+msgstr ""
+
+#. Label of the phone (Data) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Phone"
+msgstr ""
+
+#. Description of the 'Attribute Values' (Table) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Pick an attribute and type its value. Use the spelling other distributors use (shown above), so hotels can compare your offer with theirs."
+msgstr ""
+
+#. Label of the image (Attach Image) field in DocType 'HAT Listing Image'
+#: hat/hatix/doctype/hat_listing_image/hat_listing_image.json
+msgid "Picture"
+msgstr ""
+
+#. Label of the gallery (Table) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Pictures"
+msgstr ""
+
+#. Label of the pieces_per_unit (Int) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Pieces per Unit"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1147
+#: hat/public/js/hat.bundle.js:531
+msgid "Pieces per unit"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:148
+msgid "Pieces per unit and shelf life can't be negative"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:111
+#: hat/hatix/page/hat_cart/hat_cart.js:228
+#: hat/hatix/page/hat_cart/hat_cart.js:277
+msgid "Place Order"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:86
+msgid "Place Order ({0})"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:227
+msgid "Place order with {0}"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:278
+msgid "Place {0} Orders"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:304
+msgid "Placed with the distributors"
+msgstr ""
+
+#: hat/cart.py:221
+msgid "Placing order {0} failed"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:284
+msgid "Placing orders..."
+msgstr ""
+
+#: hat/website/__init__.py:185
+msgid "Please accept the terms and the privacy policy."
+msgstr ""
+
+#: hat/website/__init__.py:182
+msgid "Please enter a valid NIPT: a letter, 8 digits and a letter, e.g. L12345678A."
+msgstr ""
+
+#: hat/website/__init__.py:133
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: hat/website/__init__.py:178 hat/website/__init__.py:232
+msgid "Please fill in the required fields."
+msgstr ""
+
+#. Label of the price_tab (Tab Break) field in DocType 'HAT Listing'
+#. Label of the price (Currency) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/page/hat_cart/hat_cart.js:150
+#: hat/hatix/page/hat_product/hat_product.js:378
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:111
+msgid "Price"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:370
+msgid "Price / unit"
+msgstr ""
+
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:119
+msgid "Price Tiers"
+msgstr ""
+
+#. Label of the price_type (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:24
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:108
+msgid "Price Type"
+msgstr ""
+
+#. Label of the price_tiers (Table) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Price by Quantity"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:302
+msgid "Price by Quantity row {0}: From Quantity must be more than 0"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:304
+msgid "Price by Quantity row {0}: enter a price per unit"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:307
+msgid "Price by Quantity: two rows start at quantity {0}"
+msgstr ""
+
+#. Option for the 'Price Type' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Price on Quantity"
+msgstr ""
+
+#. Option for the 'Price Type' (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Price on Request"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing_list.js:15
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:403
+#: hat/hatix/page/hat_product/hat_product.js:151
+#: hat/hatix/page/hat_product/hat_product.js:400
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:43
+#: hat/public/js/hat.bundle.js:628 hat/public/js/hat.bundle.js:1478
+msgid "Price on request"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:376
+msgid "Price on request: the distributor will send you a quote."
+msgstr ""
+
+#. Label of the price (Currency) field in DocType 'HAT Listing Price Tier'
+#: hat/hatix/doctype/hat_listing_price_tier/hat_listing_price_tier.json
+msgid "Price per Unit"
+msgstr ""
+
+#. Description of the 'Rate' (Currency) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "Price per unit, excluding VAT"
+msgstr ""
+
+#. Label of the items_section (Section Break) field in DocType 'HAT Quote'
+#. Label of the items (Table) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Prices"
+msgstr ""
+
+#. Label of the valid_until (Date) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Prices Valid Until"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:196
+#: hat/hatix/page/hat_product/hat_product.js:39
+msgid "Prices for hotel"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:322
+#: hat/hatix/page/hat_product/hat_product.js:178
+#: hat/public/js/hat.bundle.js:683
+msgid "Prices for {0}."
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:324
+msgid "Prices for {0}. Partner prices are shown where you have a partnership."
+msgstr ""
+
+#. Label of the item (Link) field in DocType 'HAT Listing'
+#. Label of the item (Link) field in DocType 'HAT Quote Item'
+#. Label of the item (Link) field in DocType 'HAT Quote Request Item'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:173
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/page/hat_cart/hat_cart.js:149
+#: hat/hatix/page/hat_product/hat_product.js:10
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:92
+msgid "Product"
+msgstr ""
+
+#. Label of the quality (Rating) field in DocType 'HAT Distributor Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+msgid "Product / Service Quality"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Product Catalogue"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Product Categories"
+msgstr ""
+
+#. Label of the product_kind (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Product Kind"
+msgstr ""
+
+#. Label of the item_name (Data) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.js:241
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Product Name"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:725
+msgid "Product facts"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:941 hat/public/js/hat.bundle.js:1403
+msgid "Product quality"
+msgstr ""
+
+#. Label of the items_section (Section Break) field in DocType 'HAT Quote
+#. Request'
+#. Label of the items (Table) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/public/js/hat.bundle.js:1506
+msgid "Products"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:75
+msgid "Products can only be changed while the request is a Draft"
+msgstr ""
+
+#. Label of the profile_tab (Tab Break) field in DocType 'HAT Listing'
+#. Label of the profile_html (HTML) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Profile"
+msgstr ""
+
+#. Label of the hotel_type (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Property Type"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1205
+msgid "Property type"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Proposed"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:172
+msgid "Public file"
+msgstr ""
+
+#. Description of the 'Price' (Currency) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Public price per unit. Hotels with a partnership see their discounted price. With Price on Quantity: the first range's price."
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:179
+#: hat/public/js/hat.bundle.js:683
+msgid "Public prices."
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:327
+msgid "Public prices. Choose a hotel to see its partner prices."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:25
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:28
+msgid "Publish"
+msgstr ""
+
+#. Label of the published (Check) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:30
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:121
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:152
+msgid "Published"
+msgstr ""
+
+#. Label of a number card in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Published Listings"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:93
+msgid "Published to {0} matching distributors"
+msgstr ""
+
+#. Label of the qty (Float) field in DocType 'HAT Order Request Item'
+#. Label of the qty (Float) field in DocType 'HAT Quote Item'
+#. Label of the qty (Float) field in DocType 'HAT Quote Request Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/page/hat_cart/hat_cart.js:151
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:570
+#: hat/public/js/hat.bundle.js:369 hat/public/js/hat.bundle.js:860
+msgid "Quantity"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:285
+msgid "Quantity ({0})"
+msgstr ""
+
+#. Label of the quote (Link) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Quote"
+msgstr ""
+
+#. Label of the quote_request (Link) field in DocType 'HAT Order Request'
+#. Label of the quote_request (Link) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:84
+msgid "Quote Request"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Quote Request Analysis"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:82
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:115
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:123
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Quote Requests"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Quote Requests (RFQ)"
+msgstr ""
+
+#. Label of a chart in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Quote Requests per Month"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:348
+msgid "Quote request {0}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:62
+msgid "Quote request {0} is not open for quotes"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:177
+msgid "Quote total"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Quoted"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:95
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Quotes"
+msgstr ""
+
+#. Label of the quote_deadline (Datetime) field in DocType 'HAT Quote'
+#. Label of the quote_deadline (Datetime) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:93
+msgid "Quotes Due By"
+msgstr ""
+
+#. Label of the quote_count (Int) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Quotes Received"
+msgstr ""
+
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:83
+msgid "Quotes Sent"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1301
+msgid "Quotes due by"
+msgstr ""
+
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:143
+msgid "Quotes per Request"
+msgstr ""
+
+#. Label of the rate (Currency) field in DocType 'HAT Order Request Item'
+#. Label of the rate (Currency) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "Rate"
+msgstr ""
+
+#. Label of the commission_source (Data) field in DocType 'HAT Order Request
+#. Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "Rate From"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:927
+msgid "Rate order {0}"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:996
+msgid "Rate this order"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:377
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:123
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:104
+#: hat/public/js/hat.bundle.js:479 hat/public/js/hat.bundle.js:1394
+msgid "Rating"
+msgstr ""
+
+#. Label of the ratings_html (HTML) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:129
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Ratings"
+msgstr ""
+
+#. Label of the ratings_section (Section Break) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Ratings in the Last 12 Months"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:29
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:112
+msgid "Reason"
+msgstr ""
+
+#. Label of the coefficient (Float) field in DocType 'HAT Commission Reduction'
+#. Label of the commission_coefficient (Float) field in DocType 'HAT Order
+#. Request'
+#: hat/hatix/doctype/hat_commission_reduction/hat_commission_reduction.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Reduction Coefficient"
+msgstr ""
+
+#. Label of the commission_reductions_section (Section Break) field in DocType
+#. 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Reduction by Order Amount"
+msgstr ""
+
+#. Description of the 'Reduction Coefficient' (Float) field in DocType 'HAT
+#. Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Reduction for the order amount applied to every line's rate (Hatix Settings)."
+msgstr ""
+
+#. Label of the commission_reductions (Table) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Reductions"
+msgstr ""
+
+#: hat/commission.py:116
+msgid "Reductions: row {0}: the amount cannot be negative"
+msgstr ""
+
+#: hat/commission.py:121
+msgid "Reductions: row {0}: the coefficient must be from 0 to below 1"
+msgstr ""
+
+#: hat/commission.py:118
+msgid "Reductions: the amount {0} is listed twice"
+msgstr ""
+
+#. Label of the territory (Link) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/public/js/hat.bundle.js:1208
+msgid "Region"
+msgstr ""
+
+#. Label of the delivery_regions (Small Text) field in DocType 'HAT Join
+#. Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Regions They Deliver To"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:27
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:32
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:81
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:82
+msgid "Reject"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:31
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:82
+msgid "Reject request"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Join Request'
+#. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
+#. Option for the 'Status' (Select) field in DocType 'HAT Partnership'
+#. Option for the 'Status' (Select) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:35
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Rejected"
+msgstr ""
+
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:64
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:109
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:91
+msgid "Rejected / Cancelled"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:263
+msgid "Rejected: {0}"
+msgstr ""
+
+#. Label of the rejection_reason (Small Text) field in DocType 'HAT Join
+#. Request'
+#. Label of the rejection_reason (Small Text) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Rejection Reason"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:93
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:98
+msgid "Reload"
+msgstr ""
+
+#. Label of the remarks (Small Text) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "Remarks"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:198
+msgid "Remove"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:189 hat/public/js/hat.bundle.js:193
+msgid "Renew"
+msgstr ""
+
+#. Option for the 'Type' (Select) field in DocType 'HATix Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Renewal"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Contact Message'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+msgid "Replied"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Reports"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1301
+msgid "Request"
+msgstr ""
+
+#. Label of the request_item (Data) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "Request Line"
+msgstr ""
+
+#. Label of the title (Data) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Request Title"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:100
+msgid "Request exists"
+msgstr ""
+
+#. Option for the 'Type' (Select) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Request for Quotation"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:480
+#: hat/hatix/page/hat_product/hat_product.js:155
+#: hat/hatix/page/hat_product/hat_product.js:296
+msgid "Request quote"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:848
+msgid "Request quotes: {0}"
+msgstr ""
+
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:61
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:97
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:89
+msgid "Requests"
+msgstr ""
+
+#. Label of the required_by (Date) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Required By"
+msgstr ""
+
+#. Description of the 'Safety Data Sheet' (Attach) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Required for chemicals (REACH)."
+msgstr ""
+
+#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Resort"
+msgstr ""
+
+#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Restaurant"
+msgstr ""
+
+#. Label of the review_tab (Tab Break) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Review"
+msgstr ""
+
+#. Label of the review_type (Select) field in DocType 'HAT Distributor Rating'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+msgid "Review Type"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:928
+msgid "Review {0}"
+msgstr ""
+
+#. Label of the reviewed_by (Link) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Reviewed By"
+msgstr ""
+
+#. Label of the reviewed_on (Datetime) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Reviewed On"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1535
+msgid "Reviews from hotels"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:86
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:91
+msgid "Revoke"
+msgstr ""
+
+#. Label of the revoke_reason (Small Text) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Revoke Reason"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:90
+msgid "Revoke the {0} badge"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Revoked"
+msgstr ""
+
+#. Label of the job_title (Data) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Role in the Business"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1207
+msgid "Rooms"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:66
+msgid "Row {0}: enter a quantity"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:174
+msgid "Row {0}: quote {1} has no price for this product"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:165
+msgid "Row {0}: the file is larger than 10 MB."
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:130
+msgid "Row {0}: the minimum order for {1} is {2}"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:161
+msgid "Row {0}: upload a PDF or JPG file."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:169
+msgid "Row {0}: upload the file as private, so only you and Hatix staff can open it."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:61
+msgid "Row {0}: {1} is a category; choose one of its product groups"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:122
+msgid "Row {0}: {1} is not a listing of {2}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:171
+msgid "Row {0}: {1} is not a submitted quote for this request"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:189
+#, python-format
+msgid "Running now: {0}% off"
+msgstr ""
+
+#: hat/storage.py:85
+msgid "S3 file storage is not configured"
+msgstr ""
+
+#. Label of the safety_data_sheet (Attach) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Safety Data Sheet"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1155
+#: hat/public/js/hat.bundle.js:693
+msgid "Safety data sheet"
+msgstr ""
+
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:93
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:115
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:127
+msgid "Sales"
+msgstr ""
+
+#. Label of a number card in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Sales This Month"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Sales by Distributor"
+msgstr ""
+
+#. Label of a chart in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Sales per Month"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:966
+msgid "Save review"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:73
+msgid "Save the listing to see its profile."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:115
+msgid "Save the listing to see its score."
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:154
+msgid "Search product"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1386
+msgid "See products"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:304
+msgid "Select the distributor to quote for"
+msgstr ""
+
+#: hat/cart.py:20
+msgid "Select the hotel whose cart you want to see"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:333
+msgid "Select the hotel you are asking for"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1051
+msgid "Select the hotel you are ordering for"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:52
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:57
+msgid "Send Quote"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:50
+msgid "Send for Review"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:154
+msgid "Sending orders..."
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Sent"
+msgstr ""
+
+#. Label of the submitted_on (Datetime) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Sent for Review On"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:54
+msgid "Sent for review"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:83
+msgid "Set Quotes Due By to a time in the future"
+msgstr ""
+
+#. Description of the 'Partnership' (Link) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Set automatically from the active partnership. Hidden from hotels."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:622
+msgid "Set the hotel's Territory to filter by delivery region"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:197
+msgid "Set when the discount ends: an end date, a number of units, or both"
+msgstr ""
+
+#. Label of the shelf_life_days (Int) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Shelf Life (Days)"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1151
+#: hat/public/js/hat.bundle.js:540
+msgid "Shelf life"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1202
+msgid "Show on map"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:438
+msgid "Show only {0}'s products"
+msgstr ""
+
+#. Label of the theme_rainbow (Check) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Show the rainbow line"
+msgstr ""
+
+#. Description of the 'Badge Name' (Data) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Shown on the distributor profile, the product cards, the distributor form, the dashboard and in notifications. Users see a change after they reload the page."
+msgstr ""
+
+#. Description of the 'Main Picture' (Attach Image) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Shown on the marketplace. Copied from the product while empty."
+msgstr ""
+
+#. Description of the 'Website' (Section Break) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Shown on the public website (contact page, footer, legal pages). Empty fields are not shown."
+msgstr ""
+
+#. Description of the 'What it proves' (Small Text) field in DocType 'HAT
+#. Certification'
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+msgid "Shown to hotels when they hover the badge."
+msgstr ""
+
+#. Label of the site_visit_done (Check) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Site visit done"
+msgstr ""
+
+#. Option for the 'Greys' (Select) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Slate"
+msgstr ""
+
+#. Description of the 'Greys' (Select) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Slate: the website's blue-tinted greys. Neutral: Frappe's."
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:300
+msgid "Some orders were not placed"
+msgstr ""
+
+#. Description of the 'Issued By' (Data) field in DocType 'HAT Certification'
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+msgid "Standard or body behind it, e.g. EU Regulation 2018/848, ISO, Codex Alimentarius"
+msgstr ""
+
+#. Label of the star_rating (Select) field in DocType 'HAT Join Request'
+#. Label of the hotel_stars (Data) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/public/js/hat.bundle.js:1206
+msgid "Stars"
+msgstr ""
+
+#. Label of the start_date (Date) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Start Date"
+msgstr ""
+
+#. Label of the discount_from (Date) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Starts On"
+msgstr ""
+
+#. Label of the status (Select) field in DocType 'HAT Contact Message'
+#. Label of the status (Select) field in DocType 'HAT Join Request'
+#. Label of the status (Select) field in DocType 'HAT Order Request'
+#. Label of the status (Select) field in DocType 'HAT Partnership'
+#. Label of the status (Select) field in DocType 'HAT Quote'
+#. Label of the status (Select) field in DocType 'HAT Quote Request'
+#. Label of the status (Select) field in DocType 'HATix Verification Request'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:33
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:26
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:91
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:33
+#: hat/public/js/hat.bundle.js:1270
+msgid "Status"
+msgstr ""
+
+#. Label of the storage (Select) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1150
+#: hat/public/js/hat.bundle.js:539
+msgid "Storage"
+msgstr ""
+
+#. Label of the subject (Data) field in DocType 'HAT Contact Message'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+msgid "Subject"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:21
+#: hat/hatix/doctype/hat_quote/hat_quote.js:26
+msgid "Submit Quote"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Submitted"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:46
+msgid "Submitted. You can still change prices until {0}."
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:157
+msgid "Subtotal"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:35
+msgid "Supplier cards"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Suspended"
+msgstr ""
+
+#. Name of a role
+#: hat/hatix/doctype/hat_allergen/hat_allergen.json
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "System Manager"
+msgstr ""
+
+#. Label of the data_sheet (Attach) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Technical Data Sheet"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1144
+#: hat/public/js/hat.bundle.js:692
+msgid "Technical data sheet"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Terminated"
+msgstr ""
+
+#. Label of the terms_section (Section Break) field in DocType 'HAT
+#. Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Terms"
+msgstr ""
+
+#. Label of the terms (Text Editor) field in DocType 'HAT Partnership'
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+msgid "Terms & Conditions"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:979
+msgid "Thank you for your review"
+msgstr ""
+
+#. Description of the 'Allergens' (Section Break) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "The 14 allergens food labels must show. Declare them so chefs can filter on them."
+msgstr ""
+
+#. Description of the 'Theme' (Section Break) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "The Hatix look in the desk and on the login page. Users see changes after they reload the page."
+msgstr ""
+
+#. Description of the 'Distributor Verification' (Section Break) field in
+#. DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "The badge distributors need to publish listings and to be seen by hotels. They apply with a verification request; approval gives the badge for a year."
+msgstr ""
+
+#: hat/cart.py:193
+msgid "The cart is empty"
+msgstr ""
+
+#. Description of the 'Document' (Attach) field in DocType 'HAT Listing
+#. Certification'
+#: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
+msgid "The certificate (PDF or picture). Hotels who can see the listing can open it."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:168
+msgid "The cheapest price per product is selected. Pick another distributor or 'None' to leave a product out. One order is sent to each selected distributor."
+msgstr ""
+
+#. Description of the 'Legal Entity' (Data) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "The company that runs Hatix, as named in the terms and the privacy policy."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:64
+msgid "The deadline for quote request {0} has passed"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:202
+msgid "The discount can't end before it starts"
+msgstr ""
+
+#. Description of the 'For the First … Units' (Float) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "The discount ends once this many units are ordered with it (orders sent to you). Leave empty to end it by date only."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:195
+msgid "The discount must be more than 0% and less than 100%"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:137
+msgid "The discount on {0} has ended or has too few units left, so the price is updated."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:114
+msgid "The distributor sees it."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:50
+msgid "The hotel chose other quotes this time."
+msgstr ""
+
+#. Description of the 'Ends On' (Date) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "The last day of the discount. Leave empty to end it by units only."
+msgstr ""
+
+#. Description of the 'Listing Discount %' (Percent) field in DocType 'HAT
+#. Order Request Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "The listing's own discount this line got. Counts towards a discount limited to a number of units."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:199
+msgid "The number of discounted units can't be negative"
+msgstr ""
+
+#. Description of the 'Brand' (Link) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "The producer, e.g. Ronnefeldt or Nurellari (not you, the distributor). Missing? Create it from the field."
+msgstr ""
+
+#. Description of the 'Product' (Link) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "The product from the Hatix catalogue. Can't find it? Use Create Product."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:84
+msgid "The profile could not be loaded."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:90
+msgid "The profile shows the saved listing. Save to see your changes."
+msgstr ""
+
+#. Description of the 'Button gradient: end' (Color) field in DocType 'HAT
+#. Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "The same colour twice gives a plain button."
+msgstr ""
+
+#. Description of the 'Show the rainbow line' (Check) field in DocType 'HAT
+#. Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "The thin blue, purple and pink line along the top of the screen."
+msgstr ""
+
+#: hat/verification.py:191
+msgid "The {0} badge of {1} has expired."
+msgstr ""
+
+#. Label of the theme_section (Section Break) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Theme"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1348
+msgid "This distributor is not available."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1173
+msgid "This hotel is not available."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:951
+msgid "This listing is not on the marketplace"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:162
+msgid "This offer is no longer on the marketplace. Here are the other offers for {0}."
+msgstr ""
+
+#. Description of the 'From Quantity' (Float) field in DocType 'HAT Listing
+#. Price Tier'
+#: hat/hatix/doctype/hat_listing_price_tier/hat_listing_price_tier.json
+msgid "This price applies from this quantity up to the next row's quantity."
+msgstr ""
+
+#: hat/cart.py:157
+msgid "This product is no longer in the cart"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:919
+msgid "This product is not on the marketplace"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:81
+msgid "This product is not on the marketplace."
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:63
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:202
+msgid "This request is already {0}."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:220
+msgid "This request is {0}."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:140
+msgid "This request is {0}: it can't be changed."
+msgstr ""
+
+#. Description of the 'Checklist' (Section Break) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Tick each check when it is done. Approve works only when all four are ticked."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:227
+msgid "Tick every check first. Not done yet: {0}."
+msgstr ""
+
+#. Description of the 'Verified by Hatix' (Check) field in DocType 'HAT Listing
+#. Certification'
+#: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
+msgid "Ticked by Hatix after checking the document. Cleared when the number, date or document changes."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:153
+msgid "Times hotel users opened this listing"
+msgstr ""
+
+#. Label of the title (Data) field in DocType 'HAT Listing'
+#. Label of the title (Data) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:89
+msgid "Title"
+msgstr ""
+
+#: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.js:12
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:12
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:12
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:12
+msgid "To Date"
+msgstr ""
+
+#. Description of the 'Ratings in the Last 12 Months' (Section Break) field in
+#. DocType 'HATix Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "To judge whether the distributor still meets the conditions (few complaints, deliveries on time)."
+msgstr ""
+
+#. Description of the 'Starts On' (Date) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Today if left empty."
+msgstr ""
+
+#. Label of a chart in the Hatix Workspace
+#: hat/hatix/workspace/hatix/hatix.json
+msgid "Top Distributors by Sales"
+msgstr ""
+
+#. Label of the total_amount (Currency) field in DocType 'HAT Order Request'
+#. Label of the total_amount (Currency) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/page/hat_cart/hat_cart.js:97 hat/public/js/hat.bundle.js:1270
+msgid "Total"
+msgstr ""
+
+#. Label of the request_type (Select) field in DocType 'HAT Order Request'
+#. Label of the request_type (Select) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Type"
+msgstr ""
+
+#. Label of the uom (Link) field in DocType 'HAT Order Request Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:116
+msgid "UOM"
+msgstr ""
+
+#: hat/cart.py:225
+msgid "Unexpected error; Hatix support can see it in the Error Log"
+msgstr ""
+
+#. Label of the uom (Link) field in DocType 'HAT Listing'
+#. Label of the uom (Link) field in DocType 'HAT Quote Item'
+#. Label of the uom (Link) field in DocType 'HAT Quote Request Item'
+#: hat/hatix/doctype/hat_listing/hat_listing.js:255
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/public/js/hat.bundle.js:665
+msgid "Unit"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:161
+msgid "Units ordered"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing_list.js:4
+msgid "Unpublished"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:169
+msgid "Untick Contains None of the 14 Allergens, or remove the allergens it contains"
+msgstr ""
+
+#. Description of the 'Pictures' (Table) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Up to 10 more pictures, shown on the product page: other angles, the pack, the label."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:966
+msgid "Update review"
+msgstr ""
+
+#. Description of the 'Documents' (Section Break) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Upload what supports your request: an extract from the business register (QKB), and proofs of your right to distribute such as a contract with the manufacturer or brand, wholesale purchase invoices or certificates of origin. PDF or JPG, at most 10 MB each. Hatix staff decide what is enough."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:144
+msgid "Use Send for Review to send the request."
+msgstr ""
+
+#. Label of the theme_enabled (Check) field in DocType 'HAT Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Use the Hatix theme"
+msgstr ""
+
+#. Description of the 'Default Commission Rate' (Percent) field in DocType 'HAT
+#. Settings'
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+msgid "Used for categories that have no commission rate below, when the order has no active partnership."
+msgstr ""
+
+#. Label of the user (Link) field in DocType 'HAT Join Request'
+#. Label of the user (Link) field in DocType 'HAT Listing View'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+msgid "User"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:74
+msgid "User exists"
+msgstr ""
+
+#. Label of the valid_until (Date) field in DocType 'HAT Listing Certification'
+#: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
+msgid "Valid Until"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:430
+msgid "Valid until {0}"
+msgstr ""
+
+#. Label of the attribute_value (Data) field in DocType 'HAT Listing Attribute'
+#: hat/hatix/doctype/hat_listing_attribute/hat_listing_attribute.json
+msgid "Value"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:223
+msgid "Values already used for {0}:"
+msgstr ""
+
+#. Label of the variant_tab (Tab Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Variant"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Verification Requests"
+msgstr ""
+
+#. Label of the verified_until (Date) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Verified Until"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:144
+msgid "Verified by HATix"
+msgstr ""
+
+#. Label of the verified (Check) field in DocType 'HAT Listing Certification'
+#: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
+#: hat/public/js/hat.bundle.js:424 hat/public/js/hat.bundle.js:431
+msgid "Verified by Hatix"
+msgstr ""
+
+#. Label of the views (Int) field in DocType 'HAT Listing View'
+#: hat/hatix/doctype/hat_listing/hat_listing.js:153
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+msgid "Views"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:168
+msgid "Views are counted when a hotel opens the listing from the marketplace. Hotel names are not shown."
+msgstr ""
+
+#. Description of the 'Published' (Check) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Visible to hotels. Only distributors verified by Hatix can publish."
+msgstr ""
+
+#. Label of the site_visit_notes (Small Text) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Visit Notes"
+msgstr ""
+
+#. Description of the 'Site visit done' (Check) field in DocType 'HATix
+#. Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Visit to the warehouse or distribution point."
+msgstr ""
+
+#. Label of the site_visit_by (Link) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Visited By"
+msgstr ""
+
+#. Label of the site_visit_on (Date) field in DocType 'HATix Verification
+#. Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Visited On"
+msgstr ""
+
+#. Label of the website (Data) field in DocType 'HAT Certification'
+#. Label of the website_section (Section Break) field in DocType 'HAT Settings'
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_settings/hat_settings.json
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Website"
+msgstr ""
+
+#. Description of the 'Language' (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "Website language the request was sent in."
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:157
+msgid "Welcome email not sent"
+msgstr ""
+
+#. Label of the supplies (Small Text) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "What They Supply"
+msgstr ""
+
+#. Description of the 'Includes' (Small Text) field in DocType 'HAT Allergen'
+#: hat/hatix/doctype/hat_allergen/hat_allergen.json
+msgid "What it covers, shown to hotels on hover, e.g. wheat, rye, barley, oats."
+msgstr ""
+
+#. Label of the description (Small Text) field in DocType 'HAT Certification'
+#: hat/hatix/doctype/hat_certification/hat_certification.json
+msgid "What it proves"
+msgstr ""
+
+#. Description of the 'Attributes' (Section Break) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "What makes this offer one variant of the product, e.g. Type = Burger Plus, Weight = 92 g. Leave empty if the listing is the product itself."
+msgstr ""
+
+#. Label of the completeness_html (HTML) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "What's Missing"
+msgstr ""
+
+#. Description of the 'Accepted Terms On' (Datetime) field in DocType 'HAT Join
+#. Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "When the visitor accepted the terms and the privacy policy."
+msgstr ""
+
+#. Option for the 'Document Type' (Select) field in DocType 'HAT Verification
+#. Document'
+#: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
+msgid "Wholesale Purchase Invoice"
+msgstr ""
+
+#. Description of the 'Minimum Order Quantity' (Float) field in DocType 'HAT
+#. Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "With Price on Quantity: the first range's From Quantity."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1450
+msgid "With your hotel"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:30
+msgid "Withdraw"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:32
+msgid "Withdraw this quote?"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Withdrawn"
+msgstr ""
+
+#: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:164
+msgid "Without Image"
+msgstr ""
+
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:137
+msgid "Without Quotes"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1389
+msgid "Write a review"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:161
+msgid "Wrong file type"
+msgstr ""
+
+#. Label of the fee_paid (Check) field in DocType 'HATix Verification Request'
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+msgid "Yearly fee paid"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:593
+msgid "You can only act for your own hotel"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:252
+msgid "You can still send; the distributor may ask you to add more."
+msgstr ""
+
+#: hat/hatix/page/hat_distributor/hat_distributor.py:70
+msgid "You cannot see this distributor"
+msgstr ""
+
+#: hat/hatix/page/hat_hotel/hat_hotel.py:69
+msgid "You cannot see this hotel"
+msgstr ""
+
+#: hat/storage.py:193 hat/storage.py:196
+msgid "You don't have permission to access this file"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:81
+msgid "Your cart is empty."
+msgstr ""
+
+#. Description of the 'Title' (Data) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "Your offer as hotels see it, e.g. pack size or brand details. For a variant, left as it is, it becomes the product name with the attribute values, e.g. Brioche Burger Plus 92 g."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:370
+msgid "Your partner price / unit"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:178
+msgid "Your request for the {0} badge is not sent yet. Add your documents and send it for review."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:248
+msgid "Your request for the {0} badge was approved. It is valid until {1}."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:266
+#: hat/public/js/hat.bundle.js:171
+msgid "Your request for the {0} badge was rejected: {1}"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1459
+msgid "Your review"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:185
+msgid "Your {0} badge ended on {1}. Renew it now, or your listings will be hidden from hotels."
+msgstr ""
+
+#: hat/verification.py:167
+msgid "Your {0} badge ends in {1} days. Renew it from your dashboard."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:192
+msgid "Your {0} badge ends on {1}."
+msgstr ""
+
+#: hat/verification.py:185
+msgid "Your {0} badge has expired. Your listings are hidden from hotels until you renew it."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:283
+msgid "Your {0} badge was revoked: {1}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:9
+msgid "distributor"
+msgstr ""
+
+#. Description of the 'Title' (Data) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "e.g. Drinks for the summer season"
+msgstr ""
+
+#. Description of the 'Remarks' (Small Text) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "e.g. brand offered, alternative pack size"
+msgstr ""
+
+#. Option for the 'Language' (Select) field in DocType 'HAT Contact Message'
+#. Option for the 'Language' (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "en"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:406
+#: hat/hatix/page/hat_product/hat_product.js:148
+#: hat/public/js/hat.bundle.js:631
+msgid "from"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:449
+msgid "from hotels"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:110
+msgid "further notice"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:9
+msgid "hotel"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:522
+msgid "lead time {0} days"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:180
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:423
+msgid "min. {0}"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:421
+#: hat/hatix/page/hat_product/hat_product.js:275
+msgid "per {0}"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:284
+msgid "public price"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:396
+msgid "public price {0}"
+msgstr ""
+
+#. Option for the 'Language' (Select) field in DocType 'HAT Contact Message'
+#. Option for the 'Language' (Select) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+msgid "sq"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:190
+#: hat/public/js/hat.bundle.js:409
+msgid "until {0}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:71
+msgid "{0} already has a user. Link that user to the hotel or distributor by hand."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:96
+msgid "{0} already has an open request: {1}."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:258
+msgid "{0} already offers this variant of {1} in listing {2}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:261
+msgid "{0} already offers {1} in listing {2}. To offer another variant, add its attributes."
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:208
+msgid "{0} asks for the {1} badge ({2})"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:124
+msgid "{0} below the minimum order of {1}"
+msgstr ""
+
+#: hat/users.py:41
+msgid "{0} can belong to one hotel or one distributor, not both. Keep only the Hotel or the Distributor role."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:174
+msgid "{0} can't be both in Contains and May Contain Traces"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:99
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:424
+#: hat/hatix/page/hat_product/hat_product.js:366
+#: hat/public/js/hat.bundle.js:540 hat/public/js/hat.bundle.js:667
+msgid "{0} days"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:176
+msgid "{0} distributors"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:201
+msgid "{0} does not list {1} in its delivery coverage"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:71
+msgid "{0} does not supply the products in this request, or doesn't have the {1} badge"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:106
+msgid "{0} has already quoted on this request: {1}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.py:54
+msgid "{0} has already reviewed {1}: edit review {2} instead"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:107
+msgid "{0} has the {1} badge until {2}. It can be renewed from 30 days before that date."
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:110
+#: hat/hatix/doctype/hat_listing/hat_listing.py:645
+msgid "{0} is a category; choose one of its product groups"
+msgstr ""
+
+#: hat/hatix/doctype/hat_partnership/hat_partnership.py:59
+msgid "{0} is already an active partnership between this distributor and hotel"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:278
+msgid "{0} is no longer offered by Hatix"
+msgstr ""
+
+#: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:90
+#: hat/hatix/page/hat_distributor/hat_distributor.py:59
+msgid "{0} is not a distributor"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:595
+#: hat/hatix/page/hat_hotel/hat_hotel.py:62
+msgid "{0} is not a hotel"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:143
+msgid "{0} is not a valid barcode: it needs 8, 12, 13 or 14 digits with a correct check digit"
+msgstr ""
+
+#: hat/users.py:59
+msgid "{0} is not a {1}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1046
+msgid "{0} is not published"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1048
+msgid "{0} is out of stock"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:249
+msgid "{0} is {1} below its minimum order of {2}."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:412
+msgid "{0} left"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:55
+msgid "{0} lines in the cart"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:184
+msgid "{0} must be a PDF or a picture"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:359
+msgid "{0} must be a number from {1} to {2}"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:237
+msgid "{0} of {1} offers"
+msgstr ""
+
+#: hat/hatix/page/hat_product/hat_product.js:173
+msgid "{0} offers"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:389
+msgid "{0} other offers"
+msgstr ""
+
+#: hat/hatix/page/hat_marketplace/hat_marketplace.js:422
+msgid "{0} pcs"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:676
+msgid "{0} pieces per {1} · {2} per piece"
+msgstr ""
+
+#: hat/hatix/page/hat_cart/hat_cart.js:93
+msgid "{0} products from {1} distributors"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1051
+msgid "{0} ratings"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:192
+msgid "{0} units left"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:196
+msgid "{0} until {1}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_partnership/hat_partnership.py:69
+msgid "{0} {1} must be in the {2} group"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.js:122
+#, python-format
+msgid "{0}% complete"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:408
+#, python-format
+msgid "{0}% off"
+msgstr ""
+
+#: hat/commission.py:104
+msgid "{0}: category {1} is listed twice"
+msgstr ""
+
+#: hat/commission.py:107
+msgid "{0}: row {1}: the rate must be between 0 and 100"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:193
+msgid "{0}: your quote was awarded"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:195
+msgid "{0}: your quote was not selected"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:213
+msgid "{0}: {1} is below the minimum order of {2}"
+msgstr ""
+
+#: hat/notifications.py:91
+msgid "{distributor} delivered {order}"
+msgstr ""
+
+#: hat/notifications.py:89
+msgid "{distributor} sent a quote for {order}"
+msgstr ""
+
+#: hat/notifications.py:94
+msgid "{hotel} cancelled {order}"
+msgstr ""
+
+#: hat/notifications.py:92
+msgid "{hotel} confirmed receipt of {order}"
+msgstr ""
+
+#: hat/notifications.py:116
+msgid "{hotel} rated order {order}: {stars}/5"
+msgstr ""
+
+#: hat/notifications.py:114
+msgid "{hotel} updated its review: {stars}/5"
+msgstr ""
+
+#: hat/notifications.py:95
+msgid "{order} is now {status}"
+msgstr ""
+
+#: hat/notifications.py:90
+msgid "{order} was accepted"
+msgstr ""
+
+#: hat/notifications.py:93
+msgid "{order} was declined"
+msgstr ""
+

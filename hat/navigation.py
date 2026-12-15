@@ -12,7 +12,7 @@ Hatix is the site's default app.
 
 import frappe
 
-HAT_MODULE = "Hospitality and Tourism Academy"
+HAT_MODULE = "Hatix"
 MODULE_PROFILE = "Hatix"
 MARKETPLACE_ROLES = frozenset(("Hotel", "Distributor"))
 # Roles that need the rest of the desk (ERPNext, settings) as well

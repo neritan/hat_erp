@@ -76,7 +76,7 @@ def next_verified_until(current_until, approved_on=None):
 @frappe.whitelist()
 def get_statuses() -> list:
 	"""The dashboard: one status per distributor the user represents (their User Permissions)."""
-	from hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request import (
+	from hat.hatix.doctype.hat_quote_request.hat_quote_request import (
 		get_user_distributors,
 	)
 
@@ -87,7 +87,7 @@ def get_statuses() -> list:
 @frappe.whitelist()
 def get_status(distributor: str | None = None) -> dict | None:
 	"""What the distributor's dashboard shows: the badge, its end date and the open request."""
-	from hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request import (
+	from hat.hatix.doctype.hat_quote_request.hat_quote_request import (
 		get_user_distributors,
 	)
 
@@ -218,8 +218,8 @@ def distributor_query(
 	"""Link search for the Distributor of a verification request: a distributor user gets their own,
 	HAT staff every distributor. Frappe's own search filters Supplier on `disabled`, a back-office
 	field distributors may not read (hat/install.py BACK_OFFICE_TABS), so it fails for them."""
-	from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import STAFF_ROLES
-	from hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request import (
+	from hat.hatix.doctype.hat_listing.hat_listing import STAFF_ROLES
+	from hat.hatix.doctype.hat_quote_request.hat_quote_request import (
 		get_user_distributors,
 	)
 

@@ -9,8 +9,8 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, now_datetime
 
 from hat import cart, reviews
-from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import add_to_order
-from hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request import make_quote
+from hat.hatix.doctype.hat_listing.hat_listing import add_to_order
+from hat.hatix.doctype.hat_quote_request.hat_quote_request import make_quote
 from hat.tests.test_cart import make_distributor, make_hotel, make_listing, make_user
 from hat.tests.test_reports import make_order
 

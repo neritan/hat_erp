@@ -8,7 +8,7 @@ taken over all of them. Distributors can read their ratings but not write them.
 import frappe
 from frappe import _
 
-from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import resolve_hotel
+from hat.hatix.doctype.hat_listing.hat_listing import resolve_hotel
 
 RATING_FIELDS = ("rating", "quality", "delivery", "communication", "comment")
 

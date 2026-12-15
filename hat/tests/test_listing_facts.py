@@ -5,7 +5,7 @@ import frappe
 from frappe.model.workflow import apply_workflow
 from frappe.tests import IntegrationTestCase
 
-from hat.hospitality_and_tourism_academy.doctype.hat_listing import hat_listing as marketplace
+from hat.hatix.doctype.hat_listing import hat_listing as marketplace
 from hat.tests.test_cart import make_distributor, make_file, make_hotel, make_listing, make_user
 
 PREFIX = "_Test HAT Facts"

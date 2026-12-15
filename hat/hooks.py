@@ -123,16 +123,16 @@ after_migrate = "hat.install.after_migrate"
 boot_session = "hat.boot.boot_session"
 
 permission_query_conditions = {
-	"HAT Listing": "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing.get_permission_query_conditions",
-	"HAT Quote Request": "hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.get_permission_query_conditions",
-	"HAT Quote": "hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.get_quote_permission_query_conditions",
+	"HAT Listing": "hat.hatix.doctype.hat_listing.hat_listing.get_permission_query_conditions",
+	"HAT Quote Request": "hat.hatix.doctype.hat_quote_request.hat_quote_request.get_permission_query_conditions",
+	"HAT Quote": "hat.hatix.doctype.hat_quote_request.hat_quote_request.get_quote_permission_query_conditions",
 }
 
 has_permission = {
-	"HAT Listing": "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing.has_permission",
-	"HAT Quote Request": "hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.has_permission",
-	"HAT Quote": "hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.has_quote_permission",
-	"Number Card": "hat.hospitality_and_tourism_academy.doctype.hat_partnership.hat_partnership.number_card_permission",
+	"HAT Listing": "hat.hatix.doctype.hat_listing.hat_listing.has_permission",
+	"HAT Quote Request": "hat.hatix.doctype.hat_quote_request.hat_quote_request.has_permission",
+	"HAT Quote": "hat.hatix.doctype.hat_quote_request.hat_quote_request.has_quote_permission",
+	"Number Card": "hat.hatix.doctype.hat_partnership.hat_partnership.number_card_permission",
 	# Hotels and distributors only see Hatix, and can't add workspaces (hat/navigation.py)
 	"Workspace": "hat.navigation.desk_layout_permission",
 	"Workspace Sidebar": "hat.navigation.desk_layout_permission",
@@ -141,9 +141,7 @@ has_permission = {
 }
 
 scheduler_events = {
-	"hourly": [
-		"hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.close_expired_requests"
-	],
+	"hourly": ["hat.hatix.doctype.hat_quote_request.hat_quote_request.close_expired_requests"],
 	"daily": [
 		"hat.website.delete_old_messages",
 		"hat.cart.empty_unused_carts",
@@ -152,13 +150,13 @@ scheduler_events = {
 }
 
 override_doctype_dashboards = {
-	"Item": "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing.get_item_dashboard",
+	"Item": "hat.hatix.doctype.hat_listing.hat_listing.get_item_dashboard",
 }
 
 # Hotels and distributors only see Hatix in the desk (see hat/navigation.py)
 doc_events = {
 	"Item": {
-		"before_insert": "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing.set_item_code",
+		"before_insert": "hat.hatix.doctype.hat_listing.hat_listing.set_item_code",
 	},
 	"Supplier": {
 		"validate": ["hat.commission.validate_distributor", "hat.verification.validate_supplier"],

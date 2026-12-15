@@ -7,7 +7,7 @@ import frappe
 # The desk sidebar ships twice: Frappe 17 reads the module `Sidebar`, Frappe 16 (the deployed
 # ERPNext image) reads the app-level `Workspace Sidebar`. Both must list the same entries.
 V17 = (
-	"hospitality_and_tourism_academy",
+	"hatix",
 	"sidebar",
 	"hatix",
 	"hatix.json",
