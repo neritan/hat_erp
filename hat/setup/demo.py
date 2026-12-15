@@ -164,6 +164,37 @@ NAME_ICONS = [
 	("housekeeping", "trash-2"),
 ]
 
+# Service and building companies that answer hotel projects (renovations, events): design,
+# building work, electrical. Also created alone by create_service_companies.
+# name: (city, categories, coverage, minimum order)
+SERVICE_COMPANIES = {
+	"Studio Adria Arkitekturë sh.p.k.": (
+		"Tiranë",
+		["Projektim Arkitektural & Interior Design", "Projektim & Realizim"],
+		ALL_COUNTIES,
+		0,
+	),
+	"Rinovim Bregdeti sh.p.k.": (
+		"Durrës",
+		["Ndërtim & Rinovim"],  # general contractor: every building category
+		["Durrës", "Tiranë", "Lezhë", "Fier", "Vlorë"],
+		0,
+	),
+	"Banjo & Pllaka Durrës sh.p.k.": (
+		"Durrës",
+		["Pllaka & Banjo", "Hidraulikë & Ngrohje"],
+		["Durrës", "Tiranë", "Elbasan"],
+		0,
+	),
+	"Parket Lux sh.p.k.": ("Tiranë", ["Dysheme & Parket", "Bojatisje & Suva"], ALL_COUNTIES, 0),
+	"Elektro Instal sh.p.k.": (
+		"Tiranë",
+		["Punime & Mirëmbajtje Elektrike", "Kondicionim & Ventilim"],
+		["Tiranë", "Durrës", "Elbasan", "Fier"],
+		0,
+	),
+}
+
 # name: (city, categories, coverage, minimum order)
 DISTRIBUTORS = {
 	"Pije Shqiptare Distribution sh.p.k.": (
@@ -201,6 +232,7 @@ DISTRIBUTORS = {
 	"Gastro Equipment Albania sh.p.k.": ("Durrës", [KITCHEN], ALL_COUNTIES, 0),
 	"Linen Hotel Durrës sh.p.k.": ("Durrës", [ROOMS], ALL_COUNTIES, 20000),
 	"Fiskal Tech sh.p.k.": ("Tiranë", [TECH], ALL_COUNTIES, 0),
+	**SERVICE_COMPANIES,
 }
 
 # name: (county, city, stars, type, rooms, latitude, longitude)
@@ -734,6 +766,21 @@ QUOTE_REQUESTS = [
 ]
 
 # Logins to try the marketplace as each actor
+SERVICE_USERS = [
+	(
+		"demo.architect@example.com",
+		"Demo",
+		"Architect",
+		"Distributor",
+		"Supplier",
+		"Studio Adria Arkitekturë sh.p.k.",
+	),
+	("demo.builder@example.com", "Demo", "Builder", "Distributor", "Supplier", "Rinovim Bregdeti sh.p.k."),
+	("demo.tiles@example.com", "Demo", "Tiles", "Distributor", "Supplier", "Banjo & Pllaka Durrës sh.p.k."),
+	("demo.floors@example.com", "Demo", "Floors", "Distributor", "Supplier", "Parket Lux sh.p.k."),
+	("demo.electric@example.com", "Demo", "Electric", "Distributor", "Supplier", "Elektro Instal sh.p.k."),
+]
+
 USERS = [
 	("demo.hotel@example.com", "Demo", "Hotel", "Hotel", "Customer", "Grand Hotel Bulevardi"),
 	(
@@ -745,6 +792,7 @@ USERS = [
 		"Pije Shqiptare Distribution sh.p.k.",
 	),
 	("demo.hotel2@example.com", "Demo", "Hotel 2", "Hotel", "Customer", "Hotel Riviera Vlorë"),
+	*SERVICE_USERS,
 ]
 
 
@@ -776,6 +824,20 @@ def create_demo():
 		f"{sum(len(v) for v in listings.values())} listings, {len(PARTNERSHIPS)} partnerships, "
 		f"{len(QUOTE_REQUESTS)} quote requests. "
 		f"Logins: {', '.join(u[0] for u in USERS)} / {DEMO_PASSWORD}"
+	)
+
+
+def create_service_companies():
+	"""Only the service and building companies and their logins, for trying hotel projects on a
+	site without the rest of the demo: bench --site X execute hat.setup.demo.create_service_companies"""
+	for name, spec in SERVICE_COMPANIES.items():
+		create_distributor(name, *spec)
+	for spec in SERVICE_USERS:
+		create_user(*spec)
+	frappe.db.commit()
+	print(
+		f"HAT demo: {len(SERVICE_COMPANIES)} service companies. "
+		f"Logins: {', '.join(u[0] for u in SERVICE_USERS)} / {DEMO_PASSWORD}"
 	)
 
 

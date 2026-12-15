@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "creation": "2026-12-15 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "item_group",
+  "description",
+  "qty",
+  "uom",
+  "attachment",
+  "award_section",
+  "awarded_distributor",
+  "awarded_price",
+  "awarded_quote"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Part",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "e.g. Bathrooms, Sound & lights, Interior design"
+  },
+  {
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "Item Group",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Leave empty if you are not sure: Hatix helps you choose it"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4,
+   "description": "What you need, as precisely as you can"
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Optional, e.g. 20 rooms, 200 guests"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "Unit",
+   "options": "UOM",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Attachment",
+   "description": "A photo, plan or document for this part"
+  },
+  {
+   "fieldname": "award_section",
+   "fieldtype": "Section Break",
+   "label": "Award"
+  },
+  {
+   "fieldname": "awarded_distributor",
+   "fieldtype": "Link",
+   "label": "Awarded To",
+   "options": "Supplier",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "awarded_price",
+   "fieldtype": "Currency",
+   "label": "Awarded Price",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "awarded_quote",
+   "fieldtype": "Link",
+   "label": "Awarded Quote",
+   "options": "HAT Quote",
+   "read_only": 1,
+   "permlevel": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hatix",
+ "name": "HAT Quote Request Part",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

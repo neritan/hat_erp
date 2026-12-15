@@ -5,6 +5,7 @@
  "engine": "InnoDB",
  "field_order": [
   "title",
+  "request_kind",
   "hotel",
   "hotel_name",
   "hotel_city",
@@ -16,8 +17,23 @@
   "required_by",
   "delivery_address",
   "quote_count",
+  "audience",
+  "invited_distributors",
+  "project_section",
+  "brief",
+  "column_break_project",
+  "venue",
+  "start_date",
+  "end_date",
+  "budget",
+  "site_visit",
+  "site_visit_date",
+  "parts_section",
+  "parts",
   "items_section",
   "items",
+  "questions_section",
+  "questions_html",
   "notes_section",
   "notes"
  ],
@@ -29,6 +45,16 @@
    "reqd": 1,
    "in_list_view": 1,
    "description": "e.g. Drinks for the summer season"
+  },
+  {
+   "fieldname": "request_kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Products\nProject",
+   "default": "Products",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Products: a list of products and quantities. Project: a renovation, an event or another job, described in parts"
   },
   {
    "fieldname": "hotel",
@@ -77,7 +103,7 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Draft\nOpen\nClosed\nAwarded\nCancelled",
+   "options": "Draft\nWith Hatix\nOpen\nClosed\nAwarded\nCancelled",
    "default": "Draft",
    "read_only": 1,
    "in_list_view": 1,
@@ -111,16 +137,111 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "audience",
+   "fieldtype": "Select",
+   "label": "Send To",
+   "options": "Open\nSelected",
+   "default": "Open",
+   "description": "Open: every distributor that supplies these categories. Selected: only the distributors you choose"
+  },
+  {
+   "fieldname": "invited_distributors",
+   "fieldtype": "Table MultiSelect",
+   "label": "Distributors",
+   "options": "HAT Quote Request Distributor",
+   "depends_on": "eval:doc.audience=='Selected'",
+   "mandatory_depends_on": "eval:doc.audience=='Selected'"
+  },
+  {
+   "fieldname": "project_section",
+   "fieldtype": "Section Break",
+   "label": "Project",
+   "depends_on": "eval:doc.request_kind=='Project'"
+  },
+  {
+   "fieldname": "brief",
+   "fieldtype": "Text Editor",
+   "label": "Brief",
+   "mandatory_depends_on": "eval:doc.request_kind=='Project'",
+   "description": "What the project is, why, and the result you expect"
+  },
+  {
+   "fieldname": "column_break_project",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "venue",
+   "fieldtype": "Data",
+   "label": "Where",
+   "description": "Leave empty if it is at the hotel"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "description": "Or the date of the event"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "budget",
+   "fieldtype": "Currency",
+   "label": "Budget",
+   "description": "Optional. Distributors see it"
+  },
+  {
+   "fieldname": "site_visit",
+   "fieldtype": "Select",
+   "label": "Site Visit",
+   "options": "Not needed\nOn request\nOn a set date",
+   "default": "Not needed"
+  },
+  {
+   "fieldname": "site_visit_date",
+   "fieldtype": "Datetime",
+   "label": "Site Visit Date",
+   "depends_on": "eval:doc.site_visit=='On a set date'",
+   "mandatory_depends_on": "eval:doc.request_kind=='Project' && doc.site_visit=='On a set date'"
+  },
+  {
+   "fieldname": "parts_section",
+   "fieldtype": "Section Break",
+   "label": "Parts",
+   "depends_on": "eval:doc.request_kind=='Project'",
+   "description": "Split the project into the parts a distributor can price. Attach photos and plans to a part or to the request"
+  },
+  {
+   "fieldname": "parts",
+   "fieldtype": "Table",
+   "label": "Parts",
+   "options": "HAT Quote Request Part"
+  },
+  {
    "fieldname": "items_section",
    "fieldtype": "Section Break",
-   "label": "Products"
+   "label": "Products",
+   "description": "For a project, optional: products you already know you need"
   },
   {
    "fieldname": "items",
    "fieldtype": "Table",
    "label": "Products",
-   "options": "HAT Quote Request Item",
-   "reqd": 1
+   "options": "HAT Quote Request Item"
+  },
+  {
+   "fieldname": "questions_section",
+   "fieldtype": "Section Break",
+   "label": "Questions & Site Visits",
+   "depends_on": "eval:!doc.__islocal && !['Draft','With Hatix'].includes(doc.status)",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "questions_html",
+   "fieldtype": "HTML",
+   "label": "Questions"
   },
   {
    "fieldname": "notes_section",
@@ -135,7 +256,7 @@
   }
  ],
  "links": [],
- "modified": "2026-10-09 18:00:00.000000",
+ "modified": "2026-12-15 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Quote Request",
