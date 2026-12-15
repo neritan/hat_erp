@@ -6,8 +6,8 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, today
 
 from hat import cart
-from hat.hospitality_and_tourism_academy.doctype.hat_listing import hat_listing as marketplace
-from hat.hospitality_and_tourism_academy.doctype.hat_quote.hat_quote import get_quote_lines
+from hat.hatix.doctype.hat_listing import hat_listing as marketplace
+from hat.hatix.doctype.hat_quote.hat_quote import get_quote_lines
 from hat.tests.test_cart import make_distributor, make_hotel, make_user
 
 PREFIX = "_Test HAT Qty"

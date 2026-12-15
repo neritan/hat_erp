@@ -60,7 +60,7 @@ commission and ratings work as today.
 - `HAT Partnership` — `discount_percentage` and `categories` give the partner price.
 - `HAT Order Request` (+ Item) — the order; the hotel's *Draft* requests act as the cart.
 
-**New DocType: `HAT Listing`** (module *Hospitality and Tourism Academy*, autoname `LST-.#####`)
+**New DocType: `HAT Listing`** (module *Hatix*, autoname `LST-.#####`)
 | Field | Type | Notes |
 |---|---|---|
 | item | Link Item, required | **Product** from the catalogue |

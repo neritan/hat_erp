@@ -15,7 +15,7 @@ from functools import cache
 import frappe
 from frappe.utils import add_days, now_datetime, today
 
-from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import next_item_code
+from hat.hatix.doctype.hat_listing.hat_listing import next_item_code
 from hat.setup.catalogue import CATALOGUE, CATEGORY_CODES
 
 DEMO_PASSWORD = "HatDemo2026!"
@@ -978,7 +978,7 @@ def create_rating(distributor, hotel, rating, quality, delivery, communication, 
 
 def create_quote_request(hotel, title, days, products, distributors, outcome):
 	"""A hotel's request with the distributors' quotes at their marketplace prices."""
-	from hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request import make_quote
+	from hat.hatix.doctype.hat_quote_request.hat_quote_request import make_quote
 
 	if frappe.db.exists("HAT Quote Request", {"hotel": hotel, "title": title}):
 		return

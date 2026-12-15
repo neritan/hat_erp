@@ -1,0 +1,1228 @@
+"""amended_from"" field must be present to do an amendment.","Fusha ""amended_from"" duhet të jetë e pranishme për të bërë një korrigjim."
++ Add / Remove Fields,+ Shto / Hiq fusha
+1 hour ago,1 orë më parë
+1 minute ago,1 minutë më parë
+1 month ago,1 muaj më parë
+1 row from {0},1 rresht nga {0},User removed row from child table
+1 row to {0},1 rresht te {0},User added row to child table
+1 week ago,1 javë më parë
+1 year ago,1 vit më parë
+A private workspace is yours alone. Only you can see it.,Një hapësirë pune private është vetëm e juaja. Vetëm ju mund ta shihni.
+A standard workspace is shipped by the app; changes are saved as customizations.,Një hapësirë pune standarde vjen me aplikacionin; ndryshimet ruhen si personalizime.
+A standard workspace stays in the module that ships it.,Një hapësirë pune standarde mbetet në modulin që e sjell.
+API Access,Qasja API
+API Key,Çelësi API
+API Key cannot be regenerated,Çelësi API nuk mund të rigjenerohet
+API Secret,Sekreti API
+Access,Qasja
+Accounts Manager,Menaxher i llogarive
+Accounts User,Përdorues i llogarive
+Active Sessions,Seancat aktive
+Activity,Aktiviteti
+Add Column,Shto kolonë
+Add Tags,Shto etiketa,Button in list view actions menu
+Add a Filter,Shto një filtër
+Add a link to your own private workspaces in the user menu.,Shtoni në menynë e përdoruesit një lidhje drejt hapësirave tuaja private të punës.
+Add a row above the current row,Shto një rresht mbi rreshtin aktual
+Add a row at the bottom,Shto një rresht në fund
+Add a row at the top,Shto një rresht në krye
+Add a row below the current row,Shto një rresht poshtë rreshtit aktual
+Add attachment,Shto bashkëngjitje
+Add multiple,Shto disa
+Add row,Shto rresht
+Add to ToDo,Shto te detyrat
+Add to the Sidebar,Shto në shiritin anësor
+Add to the dock,Shto në dok
+Add to this activity by mailing to {0},Shtoni në këtë aktivitet duke dërguar email te {0}
+Add {0},Shto {0},Primary action in list view
+Add {0} to a module,Shto {0} në një modul
+Added {0} to {1},{0} u shtua te {1}
+Address Line 1,Rreshti 1 i adresës
+Address Line 2,Rreshti 2 i adresës
+Address Title,Titulli i adresës
+Address Type,Lloji i adresës
+Advanced Search,Kërkim i avancuar
+After,Pas
+All,Të gjitha
+All Day,Gjithë ditën
+All Submissions,Të gjitha paraqitjet
+All apps,Të gjitha aplikacionet
+Allow Modules,Lejo modulet
+Allow bulk actions,Lejo veprimet në grup
+Allow notifications,Lejo njoftimet
+Allow user to login only after this hour (0-24),Lejo përdoruesin të hyjë vetëm pas kësaj ore (0-24)
+Allow user to login only before this hour (0-24),Lejo përdoruesin të hyjë vetëm para kësaj ore (0-24)
+Allowed In Mentions,Lejohet në përmendje
+"Allowing DocType, DocType. Be careful!","Po lejohet DocType, DocType. Kini kujdes!"
+Already amended as {0},Është korrigjuar tashmë si {0}
+Also adding the dependent currency field {0},Po shtohet edhe fusha e varur e monedhës {0}
+Also adding the status dependency field {0},Po shtohet edhe fusha e varur e statusit {0}
+Amend,Korrigjo
+Amending,Po korrigjohet,Freeze message while amending a document
+An error occurred while setting Session Defaults,Ndodhi një gabim gjatë ruajtjes së parazgjedhjeve të seancës
+Ancestors Of,Paraardhësit e
+App,Aplikacioni
+Appearance,Pamja
+Apply Assignment Rule,Zbato rregullin e caktimit,Button in list view actions menu
+Apply Filters,Zbato filtrat
+Apps,Aplikacionet
+Are you sure you want to clear the assignments?,Jeni i sigurt që doni të pastroni caktimet?
+Are you sure you want to delete all {0} rows?,Jeni i sigurt që doni të fshini të gjithë {0} rreshtat?
+Are you sure you want to delete the attachment?,Jeni i sigurt që doni të fshini bashkëngjitjen?
+Are you sure you want to log out?,Jeni i sigurt që doni të dilni?
+Are you sure you want to merge {0} with {1}?,Jeni i sigurt që doni të bashkoni {0} me {1}?
+Arrange,Rregullo
+Arranging,Rregullimi
+Assign To,Cakto te
+Assign To User Group,Cakto te grupi i përdoruesve
+Assign a user,Cakto një përdorues
+Assign to me,Cakto mua
+Assigned To,Caktuar te
+Assigning...,Po caktohet...
+Assignments,Caktimet
+Attach,Bashkëngjit
+Attach a web link,Bashkëngjit një lidhje web
+Attachment Limit Reached,U arrit kufiri i bashkëngjitjeve
+Attempting Connection to QZ Tray...,Po provohet lidhja me QZ Tray...
+Attempting to launch QZ Tray...,Po provohet nisja e QZ Tray...
+Auto follow documents that are assigned to you,Ndiq automatikisht dokumentet që ju caktohen
+Auto follow documents that are shared with you,Ndiq automatikisht dokumentet që ndahen me ju
+Auto follow documents that you Like,Ndiq automatikisht dokumentet që pëlqeni
+Auto follow documents that you comment on,Ndiq automatikisht dokumentet ku komentoni
+Auto follow documents that you create,Ndiq automatikisht dokumentet që krijoni
+Automatic,Automatik
+Back,Prapa
+Back to sign in,Kthehu te hyrja
+Background Tasks,Detyrat në sfond
+Basic Info,Informacioni bazë
+Before,Para
+Between,Ndërmjet
+Billing,Faturimi
+Bio,Biografia
+Birth Date,Data e lindjes
+Block Modules,Blloko modulet
+Bring every entry back onto the dock.,Ktheni çdo hyrje në dok.
+Browser not supported,Shfletuesi nuk mbështetet
+Bulk Edit,Ndryshim në grup
+Bulk Edit {0},Ndrysho në grup: {0}
+Bypass Restricted IP Address Check If Two Factor Auth Enabled,Anashkalo kontrollin e IP-së së kufizuar nëse është aktivizuar vërtetimi me dy faktorë
+Calendar View,Pamja e kalendarit
+Camera,Kamera
+Cancel,Anulo
+Cancel All,Anulo të gjitha
+Cancel All Documents,Anulo të gjitha dokumentet
+Cancel {0} documents?,Të anulohen {0} dokumente?,Title of confirmation dialog
+Cancelling,Po anulohet,Freeze message while cancelling a document
+Cannot import table with more than 5000 rows.,Nuk mund të importohet një tabelë me më shumë se 5000 rreshta.
+Cannot remove ID field,Fusha ID nuk mund të hiqet
+Change Password,Ndrysho fjalëkalimin
+Chart Type,Lloji i grafikut
+Checking one moment,"Po kontrollohet, një moment"
+Choose a block or continue typing,Zgjidhni një bllok ose vazhdoni të shkruani
+City/Town,Qyteti
+Clear,Pastro
+Clear Assignment,Pastro caktimin,Button in list view actions menu
+Clear Customizations,Pastro personalizimet
+Clear Filters,Pastro filtrat
+Clear Link,Pastro lidhjen
+Clear the filters to see all records.,Pastroni filtrat për të parë të gjitha regjistrimet.
+Click on a file to select it.,Klikoni mbi një skedar për ta zgjedhur.
+Click on the {0} menu to edit,Klikoni në menynë {0} për të ndryshuar
+Click on {0} to edit,Klikoni mbi {0} për të ndryshuar
+Click to sort by {0},Kliko për të renditur sipas {0}
+Code Editor Type,Lloji i redaktorit të kodit
+Collapse sidebar,Palos shiritin anësor
+Collapsible,I palosshëm
+Company Name,Emri i kompanisë
+Complete By,Përfundo deri më
+Configure,Konfiguro
+Configure Chart,Konfiguro grafikun
+Configure search settings,Konfiguro cilësimet e kërkimit
+Confirm,Konfirmo
+Connected to QZ Tray!,U lidh me QZ Tray!
+Connections,Lidhjet
+Contact Details,Detajet e kontaktit
+Contact Numbers,Numrat e kontaktit
+Continue,Vazhdo
+Control who can see this workspace and how it appears.,Kontrolloni kush mund ta shohë këtë hapësirë pune dhe si shfaqet.
+Copied {0} {1} to clipboard,{0} {1} u kopjua
+Copy file URL to clipboard,Kopjo URL-në e skedarit
+Copy to Clipboard,Kopjo
+Could not load the dock. Please try again.,Doku nuk u ngarkua. Ju lutemi provoni përsëri.
+Could not load the sidebar. Please try again.,Shiriti anësor nuk u ngarkua. Ju lutemi provoni përsëri.
+Could not open Settings. Please refresh the page.,Cilësimet nuk u hapën. Ju lutemi rifreskoni faqen.
+Could not open the dock manager. Please refresh the page.,Menaxhuesi i dokut nuk u hap. Ju lutemi rifreskoni faqen.
+Could not open the sidebar editor. Please refresh the page.,Redaktori i shiritit anësor nuk u hap. Ju lutemi rifreskoni faqen.
+County,Qarku
+Create a new document,Krijo një dokument të ri,Description of a list view shortcut
+Create a new {0},Krijo një {0}
+Create your first {0} to get started.,Krijoni një {0} për të filluar.
+Created By,Krijuar nga
+Created By You,Krijuar nga ju
+Created By {0},Krijuar nga {0}
+Creating {0},Po krijohet {0}
+Crop,Prit
+Current,Aktual
+Customizations Discarded,Personalizimet u hodhën poshtë
+Customize,Personalizo
+Customize Quick Filters,Personalizo filtrat e shpejtë,Customize qucik filters of List View
+Daily,Ditore
+Dark,E errët
+Dashboard View,Pamja e panelit
+Default App,Aplikacioni i parazgjedhur
+Default Workspace,Hapësira e punës e parazgjedhur
+Defaults,Parazgjedhjet
+Delete,Fshi
+Delete All,Fshi të gjitha
+Delete All Documents,Fshi të gjitha dokumentet
+Delete all,Fshi të gjitha
+Delete all {0} rows,Fshi të gjithë {0} rreshtat
+Delete attachment,Fshi bashkëngjitjen
+Delete comment?,Të fshihet komenti?
+Delete row,Fshi rreshtin
+Delete the <b>{0}</b> workspace? This cannot be undone.,Të fshihet hapësira e punës <b>{0}</b>? Ky veprim nuk mund të zhbëhet.
+Delete {0} item permanently?,Të fshihet përgjithmonë {0} regjistrim?,Title of confirmation dialog
+Delete {0} items permanently?,Të fshihen përgjithmonë {0} regjistrime?,Title of confirmation dialog
+Delete {0} rows,Fshi {0} rreshta
+Deleting documents...,Po fshihen dokumentet...
+Department,Departamenti
+Deprecated,I vjetëruar
+Descendants Of,Pasardhësit e
+Descendants Of (inclusive),Pasardhësit e (përfshirë)
+Designation,Pozicioni
+Desk Settings,Cilësimet e Desk
+Desk Theme,Tema e Desk
+Desk User,Përdorues i Desk
+Didn't receive the link?,Nuk e morët lidhjen?
+Discard,Hidh poshtë
+Discard {0},Hidh poshtë {0}
+Dismiss,Mbyll
+Do not edit headers which are preset in the template,Mos ndryshoni titujt që janë të paracaktuar në shabllon
+Do you want to cancel all linked documents?,Doni të anuloni të gjitha dokumentet e lidhura?
+Do you want to delete {0} along with all linked documents?,Doni të fshini {0} së bashku me të gjitha dokumentet e lidhura?
+Dock updated,Doku u përditësua
+Dock updated for everyone,Doku u përditësua për të gjithë
+Document Follow,Ndjekja e dokumentit
+Document has been cancelled,Dokumenti është anuluar
+Document has been submitted,Dokumenti është paraqitur
+Document is in draft state,Dokumenti është në gjendje draft
+Document renamed from {0} to {1},Dokumenti u riemërtua nga {0} në {1}
+Document renaming from {0} to {1} has been queued,Riemërtimi i dokumentit nga {0} në {1} u vendos në radhë
+Documentation,Dokumentacioni
+Don't have an account?,Nuk keni llogari?
+Done,U krye
+Download,Shkarko
+Drag,Tërhiq
+Drag and drop files here or upload from,Tërhiqni dhe lëshoni skedarët këtu ose ngarkojini nga
+Drag to reorder. The eye takes an entry off the dock.,Tërhiqni për të ndryshuar renditjen. Syri e heq një hyrje nga doku.
+"Draw it as a row with its entries nested under it, rather than as a heading over them.","Shfaqe si rresht me hyrjet e vendosura nën të, në vend të një titulli mbi to."
+Drop files here,Lëshoni skedarët këtu
+Drop this arrangement and go back to {0}.,Hiqni këtë rregullim dhe kthehuni te {0}.
+Duplicate,Dyfisho
+Duplicate current row,Dyfisho rreshtin aktual
+Duplicate row,Dyfisho rreshtin
+Duplicate rows,Dyfisho rreshtat
+Duplicate {0} rows,Dyfisho {0} rreshta
+Edit,Ndrysho
+Edit DocType,Ndrysho DocType
+Edit Filter,Ndrysho filtrin
+Edit Filters,Ndrysho filtrat
+Edit Section,Ndrysho seksionin
+Edit Sidebar,Ndrysho shiritin anësor
+Edit row,Ndrysho rreshtin
+Edit {0},Ndrysho {0}
+Edit {0} rows,Ndrysho {0} rreshta
+Email Address,Adresa e email-it
+Email IDs,Adresat e email-it
+Email Signature,Nënshkrimi i email-it
+Enabled,Aktivizuar
+Enter Value,Vendosni vlerën,Title of prompt dialog
+Enter your password,Vendosni fjalëkalimin
+Entries,Hyrjet
+Equals,Është e barabartë me
+Error,Gabim
+Events,Ngjarjet
+Everyone,Të gjithë
+Everyone is back on the dock this app ships,Të gjithë janë sërish në dokun që sjell ky aplikacion
+Expand sidebar,Zgjero shiritin anësor
+Export,Eksporto
+Export all matching rows?,Të eksportohen të gjithë rreshtat që përputhen?
+Export all {0} rows?,Të eksportohen të gjithë {0} rreshtat?
+Export to app,Eksporto në aplikacion
+Exported to the app,U eksportua në aplikacion
+External Link,Lidhje e jashtme
+Fax,Faks
+Field,Fusha
+Field {0} not found.,Fusha {0} nuk u gjet.
+Fields,Fushat
+"File ""{0}"" was skipped because of invalid file type","Skedari ""{0}"" u anashkalua sepse lloji i skedarit nuk është i vlefshëm"
+File upload failed.,Ngarkimi i skedarit dështoi.
+Filtered by: {0}.,Filtruar sipas: {0}.
+Filters {0},Filtrat {0}
+Filters:,Filtrat:
+Find {0} in {1},Gjej {0} në {1}
+Follow,Ndiq
+"For comparison, use >5, <10 or =324.
+For ranges, use 5:10 (for values between 5 & 10).","Për krahasim, përdorni >5, <10 ose =324.
+Për intervale, përdorni 5:10 (për vlera ndërmjet 5 dhe 10)."
+For everyone,Për të gjithë
+For {0},Për {0}
+Forgot Password?,Keni harruar fjalëkalimin?
+Forgot password?,Keni harruar fjalëkalimin?
+Form Settings,Cilësimet e formularit
+Free,I lirë,Image Cropper
+Frequency,Frekuenca
+Full Name,Emri i plotë
+Full Page,Faqe e plotë
+Gantt View,Pamja Gantt
+Gender,Gjinia
+Generate Keys,Gjenero çelësat
+Get your globally recognized avatar from Gravatar.com,Merrni avatarin tuaj të njohur globalisht nga Gravatar.com
+Go,Shko
+Go to next record,Shko te regjistrimi tjetër
+Go to previous record,Shko te regjistrimi i mëparshëm
+Google Contacts,Kontaktet e Google
+Google Contacts Id,ID e Kontakteve të Google
+Google Drive,Google Drive
+Greater Than,Më i madh se
+Greater Than Or Equal To,Më i madh ose i barabartë me
+Help,Ndihmë
+Hide,Fshih
+High,E lartë
+Home Settings,Cilësimet e kreut
+Hourly,Çdo orë
+How it reads on the rail.,Si shfaqet në shirit.
+Icon,Ikona
+"If left empty, the default workspace will be the last visited workspace","Nëse lihet bosh, hapësira e parazgjedhur e punës do të jetë e fundit që keni vizituar"
+"If no Print Format is selected, the default template for this report will be used.","Nëse nuk zgjidhet asnjë format printimi, do të përdoret shablloni i parazgjedhur për këtë raport."
+Image,Imazhi
+Image View,Pamja me imazhe
+Impersonated by {0},Imituar nga {0}
+Import,Importo,Button in list view menu
+In,Në
+"In {0}, {1} is required in every row.","Në {0}, {1} kërkohet në çdo rresht."
+"In {0}, {1} is required in row {2}.","Në {0}, {1} kërkohet në rreshtin {2}."
+"In {0}, {1} is required in rows {2}.","Në {0}, {1} kërkohet në rreshtat {2}."
+"In {0}, {1} is required in {2} rows.","Në {0}, {1} kërkohet në {2} rreshta."
+Inbox View,Pamja e kutisë postare
+Include filters,Përfshi filtrat
+Indent,Dhëmbëzo
+Index,Indeksi
+Insert Column Before {0},Fut kolonë para {0}
+Integrations,Integrimet
+Interests,Interesat
+"Invalid ""depends_on"" expression","Shprehje ""depends_on"" e pavlefshme"
+"Invalid ""mandatory_depends_on"" expression","Shprehje ""mandatory_depends_on"" e pavlefshme"
+Invalid Login Token,Token hyrjeje i pavlefshëm
+Invalid Request,Kërkesë e pavlefshme
+Invalid column,Kolonë e pavlefshme
+Invalid filter: {0},Filtër i pavlefshëm: {0}
+Is,Është
+Is Primary Contact,Është kontakti kryesor
+Its sidebar is derived from the module that owns it.,Shiriti i saj anësor rrjedh nga moduli që e zotëron.
+Javascript is disabled on your browser,JavaScript është çaktivizuar në shfletuesin tuaj
+Jump to field,Shko te fusha
+Just for me,Vetëm për mua
+Kanban View,Pamja Kanban
+Kind,Lloji
+Label,Etiketa
+Landscape,Horizontale
+Last 14 Days,14 ditët e fundit
+Last 6 Months,6 muajt e fundit
+Last 7 Days,7 ditët e fundit
+Last 90 Days,90 ditët e fundit
+Last Active,Aktiv së fundmi
+Last Edited By You,Ndryshuar së fundmi nga ju
+Last Edited By {0},Ndryshuar së fundmi nga {0}
+Last IP,IP-ja e fundit
+Last Known Versions,Versionet e fundit të njohura
+Last Login,Hyrja e fundit
+Last Month,Muajin e kaluar
+Last Password Reset Date,Data e rivendosjes së fundit të fjalëkalimit
+Last Quarter,Tremujorin e kaluar
+Last Reset Password Key Generated On,Çelësi i fundit i rivendosjes së fjalëkalimit u gjenerua më
+Last Week,Javën e kaluar
+Last Year,Vitin e kaluar
+Leave it empty to keep the one it inherits.,Lëreni bosh për të mbajtur atë që trashëgon.
+Leaves the desk. It has no sidebar.,Del nga Desk. Nuk ka shirit anësor.
+Less Than,Më i vogël se
+Less Than Or Equal To,Më i vogël ose i barabartë me
+Let's Get Started,Le të fillojmë
+Let's setup your account.,Le të konfigurojmë llogarinë tuaj.
+Letter Head,Kryetabela
+Library,Biblioteka
+Light,E çelët
+Like,Pëlqe
+Liked by me,Pëlqyer nga unë
+Link,Lidhje
+Link To,Lidhur me
+Link Type,Lloji i lidhjes
+Links,Lidhjet
+Links To,Lidhet me
+List,Lista
+List Settings,Cilësimet e listës
+List View,Pamja e listës
+List View Settings,Cilësimet e pamjes së listës
+List virtualization failed to load. Rendering full list.,Virtualizimi i listës nuk u ngarkua. Po shfaqet lista e plotë.
+Load More,Ngarko më shumë
+Load More Communications,Ngarko më shumë komunikime,Form timeline
+Load more,Ngarko më shumë
+Loading,Po ngarkohet
+Loading preview...,Po ngarkohet pamja paraprake...
+Loading...,Po ngarkohet...
+Location,Vendndodhja
+Login After,Hyrje pas
+Login Before,Hyrje para
+Login Failed please try again,"Hyrja dështoi, ju lutemi provoni përsëri"
+Login To {0},Hyni në {0}
+Login with Email Link,Hyni me lidhje në email
+Login with LDAP,Hyni me LDAP
+Login with password,Hyni me fjalëkalim
+Login with {0},Hyni me {0}
+Logout,Dil
+Logout From All Devices After Changing Password,Dil nga të gjitha pajisjet pas ndryshimit të fjalëkalimit
+Logs,Regjistrat
+Low,E ulët
+Maintenance Manager,Menaxher i mirëmbajtjes
+Maintenance User,Përdorues i mirëmbajtjes
+Manage,Menaxho
+Manage Dock,Menaxho dokun
+Manage Workspaces,Menaxho hapësirat e punës
+Manage {0} Dock,Menaxho dokun e {0}
+Manage {0} Sidebar,Menaxho shiritin anësor të {0}
+Map View,Pamja e hartës
+Mark all as read,Shëno të gjitha si të lexuara
+Maximum attachment limit of {0} has been reached.,U arrit kufiri maksimal prej {0} bashkëngjitjesh.
+Me,Unë
+Medium,Mesatare
+Merge with existing,Bashko me ekzistuesin
+Middle Name,Emri i dytë
+Missing Fields,Fusha që mungojnë
+Mobile,Celulari
+Mobile No,Nr. i celularit
+Module,Moduli
+Module Profile,Profili i moduleve
+Modules,Modulet
+Modules HTML,HTML i moduleve
+More Information,Më shumë informacion
+Most Used,Më të përdorurat
+Move cursor to above row,Lëviz kursorin te rreshti sipër
+Move cursor to below row,Lëviz kursorin te rreshti poshtë
+Move cursor to next column,Lëviz kursorin te kolona tjetër
+Move cursor to previous column,Lëviz kursorin te kolona e mëparshme
+Mute Sounds,Hiq tingujt
+My Device,Pajisja ime
+My Space,Hapësira ime
+Navigate list down,Lëviz poshtë në listë,Description of a list view shortcut
+Navigate list up,Lëviz lart në listë,Description of a list view shortcut
+Navigation Settings,Cilësimet e navigimit
+New Email,Email i ri
+New Event,Ngjarje e re
+New Name,Emri i ri
+New Report name,Emri i raportit të ri
+New Workspace,Hapësirë e re pune
+New {0},Krijo {0}
+Next 14 Days,14 ditët e ardhshme
+Next 30 Days,30 ditët e ardhshme
+Next 6 Months,6 muajt e ardhshëm
+Next 7 Days,7 ditët e ardhshme
+Next Document,Dokumenti tjetër
+Next Month,Muajin e ardhshëm
+Next Quarter,Tremujorin e ardhshëm
+Next Week,Javën e ardhshme
+Next Year,Vitin e ardhshëm
+No,Jo
+No New Notifications,Asnjë njoftim i ri
+No Results found,Nuk u gjet asnjë rezultat
+No Tags,Asnjë etiketë
+No Upcoming Events,Asnjë ngjarje e ardhshme
+No active user found with email address {0},Nuk u gjet asnjë përdorues aktiv me adresën e email-it {0}
+No attachments,Asnjë bashkëngjitje
+No changes in document,Asnjë ndryshim në dokument
+No changes made,Nuk u bë asnjë ndryshim
+No documents found tagged with {0},Nuk u gjet asnjë dokument me etiketën {0}
+No editable fields available for bulk edit.,Nuk ka fusha që mund të ndryshohen në grup.
+No filters found,Nuk u gjet asnjë filtër
+No filters selected,Nuk është zgjedhur asnjë filtër
+No matching entries in the current results,Asnjë hyrje që përputhet në rezultatet aktuale
+No module,Pa modul
+No other document types.,Asnjë lloj tjetër dokumenti.
+No permission to '{0}' {1},Nuk keni leje për '{0}' {1},"{0} = verb, {1} = object"
+No pinned document types.,Asnjë lloj dokumenti i fiksuar.
+No private workspaces yet,Ende asnjë hapësirë private pune
+No records tagged.,Asnjë regjistrim me etiketë.
+No rows,Asnjë rresht
+No rows selected,Nuk është zgjedhur asnjë rresht
+No workspaces in this module.,Asnjë hapësirë pune në këtë modul.
+No {0} created,Nuk u krijua asnjë {0}
+No {0} found,Nuk u gjet asnjë {0}
+Not Ancestors Of,Jo paraardhës i
+Not Descendants Of,Jo pasardhës i
+Not Equals,Nuk është e barabartë me
+Not In,Jo në
+Not Like,Jo si
+Not Permitted,Nuk lejohet
+Not Saved,Pa ruajtur
+Not Set,Pa vendosur
+Not in any app,Në asnjë aplikacion
+Not permitted to view {0},Nuk keni leje të shihni {0}
+Not permitted. {0}.,Nuk lejohet. {0}.
+Nothing has been added yet.,Ende nuk është shtuar asgjë.
+Nothing left to navigate to,Nuk ka ku të shkohet më
+Nothing on the dock,Asgjë në dok
+Nothing on the sidebar,Asgjë në shiritin anësor
+Nothing to show,Asgjë për të shfaqur
+Notification,Njoftimi
+Notification Settings,Cilësimet e njoftimeve
+Notification categories,Kategoritë e njoftimeve
+Notifications,Njoftimet
+Notifications Disabled,Njoftimet janë çaktivizuar
+Office,Zyra
+On or After,Më ose pas
+On or Before,Më ose para
+Onboarding Status,Statusi i fillimit
+Only files up to {0} MB are supported for preview.,Pamja paraprake mbështetet vetëm për skedarë deri në {0} MB.
+Only to you,Vetëm për ju
+Open Frappe CRM,Hap Frappe CRM
+Open Frappe Helpdesk,Hap Frappe Helpdesk
+Open Link,Hap lidhjen
+Open file,Hap skedarin
+Open file in new tab,Hap skedarin në skedë të re
+Open linked documents in a side panel instead of navigating away from the report.,Hapni dokumentet e lidhura në një panel anësor në vend që të largoheni nga raporti.
+Open list item,Hap elementin e listës,Description of a list view shortcut
+Open the app dock,Hap dokun e aplikacioneve
+Open {0},Hap {0}
+Open {0} Workspace,Hap hapësirën e punës {0}
+Opens the module's home and shows its sidebar.,Hap faqen kryesore të modulit dhe shfaq shiritin e tij anësor.
+Optimize,Optimizo
+Orientation,Orientimi
+Owner,Pronari
+Page Size,Madhësia e faqes
+Parent,Prindi
+Passive,Pasiv
+Password,Fjalëkalimi
+Password missing in Email Account,Mungon fjalëkalimi në llogarinë e email-it
+Permanent,E përhershme
+Permanently Cancel {0}?,Të anulohet përgjithmonë {0}?
+Permanently Discard {0}?,Të hidhet poshtë përgjithmonë {0}?
+Permanently Submit {0}?,Të paraqitet përgjithmonë {0}?
+Personal,Personale
+Pick Columns,Zgjidh kolonat
+Pick something for it to open.,Zgjidhni çfarë do të hapë.
+Pin,Fikso
+Pinned,Të fiksuara
+Plant,Fabrika
+Please check your email.,Ju lutemi kontrolloni email-in tuaj.
+Please enter a valid URL,Ju lutemi vendosni një URL të vlefshme
+Please enter the password for: <b>{0}</b>,Ju lutemi vendosni fjalëkalimin për: <b>{0}</b>,Email Account
+"Please enter your email, we'll send you password reset link",Vendosni email-in tuaj dhe do t'ju dërgojmë lidhjen për rivendosjen e fjalëkalimit
+Please fill the following mandatory fields before saving:,Ju lutemi plotësoni fushat e detyrueshme më poshtë përpara se të ruani:
+Please save before attaching.,Ju lutemi ruajeni përpara se të bashkëngjitni.
+Please save the document before assignment,Ju lutemi ruajeni dokumentin përpara caktimit
+Please save the document before removing assignment,Ju lutemi ruajeni dokumentin përpara heqjes së caktimit
+Please save the report first,Ju lutemi ruajeni raportin fillimisht
+Please select a file first.,Ju lutemi zgjidhni fillimisht një skedar.
+Portrait,Vertikale
+Postal,Postare
+Postal Code,Kodi postar
+Preferred Billing Address,Adresa e preferuar e faturimit
+Preferred Shipping Address,Adresa e preferuar e dërgesës
+Preview,Pamja paraprake
+Preview not available for this file type.,Pamja paraprake nuk është e disponueshme për këtë lloj skedari.
+Previous Document,Dokumenti i mëparshëm
+Previous Submission,Paraqitja e mëparshme
+Print,Printo
+Print Format,Formati i printimit
+Print Sent to the printer!,U dërgua te printeri!
+Print Settings,Cilësimet e printimit
+Print document,Printo dokumentin
+Priority,Përparësia
+Private,Private
+Pulled from Google Contacts,Marrë nga Kontaktet e Google
+Purchase Manager,Menaxher i blerjeve
+Purchase Master Manager,Menaxher i të dhënave kryesore të blerjeve
+Purchase User,Përdorues i blerjeve
+QZ Tray Failed:,QZ Tray dështoi:
+Raw Printing Settings,Cilësimet e printimit të papërpunuar
+Re: {0},Re: {0}
+Redirect URL,URL e ridrejtimit
+Redirect to the selected app after login,Ridrejto te aplikacioni i zgjedhur pas hyrjes
+Redo,Ribëj
+Redo last action,Ribëj veprimin e fundit
+Reference,Referenca
+Refresh,Rifresko
+Refreshing,Po rifreskohet,Document count in list view
+Reload List,Ringarko listën
+Remind Me,Më kujto
+Remove Filter,Hiq filtrin
+Rename,Riemërto
+Rename Entry,Riemërto hyrjen
+Repeat,Përsërit
+Repeats {0},Përsëritet {0}
+Reply,Përgjigju
+Report,Raporti
+Report Settings,Cilësimet e raportit
+Report View,Pamja e raportit
+Report bug,Raporto një gabim
+Report was not saved (there were errors),Raporti nuk u ruajt (pati gabime)
+Report {0},Raporti {0}
+Report:,Raporti:
+Represents a User in the system.,Përfaqëson një përdorues në sistem.
+Resend,Ridërgo
+Reset,Rivendos
+Reset Fields,Rivendos fushat
+Reset Password Key,Çelësi i rivendosjes së fjalëkalimit
+Reset for everyone,Rivendos për të gjithë
+Reset to Standard,Rikthe në standard
+Resizing preview...,Po ndryshohet madhësia e pamjes paraprake...
+Rest of the day,Pjesa tjetër e ditës
+Restrict IP,Kufizo IP-në
+Restrictions,Kufizimet,Title of message showing restrictions in list view
+Role,Roli
+Role Permissions Manager,Menaxheri i lejeve të roleve,Button in list view menu
+Role Profile,Profili i roleve
+Role Profiles,Profilet e roleve
+Roles,Rolet
+Roles & Permissions,Rolet dhe lejet
+Roles Assigned,Rolet e caktuara
+Roles HTML,HTML i roleve
+Sales Manager,Menaxher i shitjeve
+Sales Master Manager,Menaxher i të dhënave kryesore të shitjeve
+Sales User,Përdorues i shitjeve
+"Sales without complexity, lock-in and per-user costs. Try it for free!","Shitje pa ndërlikime, pa lidhje detyruese dhe pa kosto për përdorues. Provojeni falas!"
+Salutation,Trajtesa
+Save,Ruaj
+Save As,Ruaj si
+Save Layout,Ruaj paraqitjen
+Save the document to attach files.,Ruajeni dokumentin për të bashkëngjitur skedarë.
+Saved,U ruajt
+Saving,Po ruhet
+Saving Changes...,Po ruhen ndryshimet...
+Search,Kërko
+Search Results,Rezultatet e kërkimit
+Search by filename or extension,Kërko sipas emrit ose prapashtesës së skedarit
+Search for anything,Kërkoni çdo gjë
+Searching ...,Po kërkohet ...
+Section,Seksioni
+Security Settings,Cilësimet e sigurisë
+See all Activity,Shih gjithë aktivitetin
+See on Website,Shih në faqen web
+Select All,Zgjidh të gjitha
+Select Column,Zgjidh kolonën
+Select Columns,Zgjidh kolonat
+Select Field,Zgjidh fushën
+Select Fields (Up to {0}),Zgjidh fushat (deri në {0})
+Select Filters,Zgjidh filtrat
+Select list item,Zgjidh elementin e listës,Description of a list view shortcut
+Select multiple list items,Zgjidh disa elemente të listës,Description of a list view shortcut
+Send Link,Dërgo lidhjen
+Send Me A Copy of Outgoing Emails,Më dërgo një kopje të email-eve dalëse
+Send Notifications For Documents Followed By Me,Dërgo njoftime për dokumentet që ndjek
+Send Notifications For Email Threads,Dërgo njoftime për bisedat me email
+Send Welcome Email,Dërgo email mirëseardhjeje
+Send login link,Dërgo lidhjen e hyrjes
+Server error during upload. The file might be corrupted.,Gabim i serverit gjatë ngarkimit. Skedari mund të jetë i dëmtuar.
+Session Defaults,Parazgjedhjet e seancës
+Session Defaults Saved,Parazgjedhjet e seancës u ruajtën
+Session Expired,Seanca skadoi
+Sessions,Seancat
+Set,I vendosur,Field value is set
+Set <strong>{0}</strong> = <em>?</em> to auto complete,Vendosni <strong>{0}</strong> = <em>?</em> për plotësim automatik
+Set New Password,Vendos fjalëkalim të ri
+Set all private,Bëji të gjitha private
+Set all public,Bëji të gjitha publike
+Setting,Cilësimi
+Settings,Cilësimet
+Setup Auto Email,Konfiguro email-in automatik
+Share With,Ndaj me
+Share {0} with,Ndaj {0} me
+Shared,E ndarë
+Ship this off by default,Fike si parazgjedhje
+Ship with the app,Dërgoje me aplikacionin
+Shipping,Dërgesa
+Shop,Dyqani
+Show,Shfaq
+Show Arrow,Shfaq shigjetën
+Show Links,Shfaq lidhjet
+Show My Space,Shfaq Hapësirën time
+Show Totals,Shfaq totalet
+Show absolute datetime in timeline,Shfaq datën dhe orën e plotë në kronologji
+Show all activity,Shfaq gjithë aktivitetin
+Show dashboard,Shfaq panelin
+Show more,Shfaq më shumë
+Show navigation buttons,Shfaq butonat e navigimit
+Show search bar,Shfaq shiritin e kërkimit
+Show sidebar,Shfaq shiritin anësor
+Show timeline,Shfaq kronologjinë
+Show view switcher,Shfaq ndërruesin e pamjeve
+Showing only Numeric fields from Report,Po shfaqen vetëm fushat numerike nga raporti
+Showing {0} of {1} columns.,Po shfaqen {0} nga {1} kolona.
+Showing {0} of {1} rows and {2} of {3} columns.,Po shfaqen {0} nga {1} rreshta dhe {2} nga {3} kolona.
+Showing {0} of {1} rows.,Po shfaqen {0} nga {1} rreshta.
+Sidebar Menu,Menyja e shiritit anësor
+Sidebar is no longer shipped with {0},Shiriti anësor nuk vjen më me {0}
+Sidebar reset for everyone,Shiriti anësor u rivendos për të gjithë
+Sidebar reset to the site's,Shiriti anësor u rivendos sipas faqes
+Sidebar saved to its app,Shiriti anësor u ruajt në aplikacionin e tij
+Sidebar updated,Shiriti anësor u përditësua
+Sidebar updated for everyone,Shiriti anësor u përditësua për të gjithë
+Sign In,Hyr
+Sign Up,Regjistrohu
+Sign up,Regjistrohu
+Signup Disabled,Regjistrimi është çaktivizuar
+Signups have been disabled for this website.,Regjistrimet janë çaktivizuar për këtë faqe.
+Simultaneous Sessions,Seanca të njëkohshme
+Size exceeds the maximum allowed file size.,Madhësia tejkalon madhësinë maksimale të lejuar të skedarit.
+Social Logins,Hyrjet me rrjete sociale
+Spacer,Hapësirë boshe
+Split view in reports,Pamje e ndarë në raporte
+Standard,Standard
+Start Closed,Fillo të mbyllur
+State/Province,Shteti/Krahina
+Stores the datetime when the last reset password key was generated.,Ruan datën dhe orën kur u gjenerua çelësi i fundit i rivendosjes së fjalëkalimit.
+Submit,Paraqit,Button in list view actions menu
+Submit this document to confirm,Paraqiteni këtë dokument për ta konfirmuar
+Submit {0} documents?,Të paraqiten {0} dokumente?,Title of confirmation dialog
+Submitting,Po paraqitet,Freeze message while submitting a document
+Subsidiary,Filial
+Success,Sukses
+"Support without complexity, lock-in and per-user costs. Try it for free!","Mbështetje pa ndërlikime, pa lidhje detyruese dhe pa kosto për përdorues. Provojeni falas!"
+Switch theme,Ndrysho temën
+Switch to CRM,Kalo te CRM
+Switch to Frappe CRM,Kalo te Frappe CRM
+Switch to Helpdesk,Kalo te Helpdesk
+Sync with Google Contacts,Sinkronizo me Kontaktet e Google
+Table updated,Tabela u përditësua
+Tags,Etiketat
+Templates,Shabllonet
+The CSV format is case sensitive,Formati CSV dallon shkronjat e mëdha nga të voglat
+"The application has been updated to a new version, please refresh this page","Aplikacioni është përditësuar në një version të ri, ju lutemi rifreskoni faqen"
+The count shown is an estimated count. Click here to see the accurate count.,Numri i shfaqur është i përafërt. Klikoni këtu për të parë numrin e saktë.
+The dock as this arrangement leaves it.,Doku siç e lë ky rregullim.
+The link you trying to login is invalid or expired.,Lidhja me të cilën po përpiqeni të hyni është e pavlefshme ose ka skaduar.
+The sidebar as this arrangement leaves it.,Shiriti anësor siç e lë ky rregullim.
+The title of a standard workspace is managed by the app.,Titulli i një hapësire pune standarde menaxhohet nga aplikacioni.
+The workspace list may not load. Please refresh the page.,Lista e hapësirave të punës mund të mos ngarkohet. Ju lutemi rifreskoni faqen.
+There are no upcoming events for you.,Nuk keni ngjarje të ardhshme.
+There is already a section called {0}.,Ekziston tashmë një seksion me emrin {0}.
+There were errors,Pati gabime
+Third Party Authentication,Vërtetim nga palë të treta
+This DocType is deprecated and may be removed in a future release,Ky DocType është i vjetëruar dhe mund të hiqet në një version të ardhshëm
+This Month,Këtë muaj
+This Quarter,Këtë tremujor
+This Week,Këtë javë
+This Year,Këtë vit
+This app has nothing to arrange,Ky aplikacion nuk ka asgjë për të rregulluar
+This cannot be undone,Ky veprim nuk mund të zhbëhet
+"This document is already amended, you cannot ammend it again","Ky dokument është korrigjuar tashmë, nuk mund ta korrigjoni përsëri"
+This form has been modified after you have loaded it,Ky formular është ndryshuar pasi e ngarkuat
+This form is not editable due to a Workflow.,Ky formular nuk mund të ndryshohet për shkak të rrjedhës së punës.
+This module has nothing to arrange,Ky modul nuk ka asgjë për të rregulluar
+Time Zone,Zona kohore
+Timespan,Periudha
+To a group of users,Për një grup përdoruesish
+To enable it follow the instructions in the following link: {0},"Për ta aktivizuar, ndiqni udhëzimet në lidhjen e mëposhtme: {0}"
+To everyone,Për të gjithë
+Today,Sot
+Toggle Chart,Shfaq/fshih grafikun
+Toggle Sidebar,Shfaq/fshih shiritin anësor
+Toggle sidebar,Shfaq/fshih shiritin anësor
+Tomorrow,Nesër
+Totals,Totalet
+Totals Row,Rreshti i totaleve
+Translate values,Përkthe vlerat
+Tree,Pema
+Tree View,Pamja e pemës
+Unable to load attachments.,Bashkëngjitjet nuk u ngarkuan.
+Unchanged,Pa ndryshim
+Undo,Zhbëj
+Undo last action,Zhbëj veprimin e fundit
+Unfollow,Mos ndiq
+Unpin,Hiq fiksimin
+Unpublish,Hiq publikimin
+Unselect All,Hiq zgjedhjen e të gjithave
+Unsubscribed,Çregjistruar
+Upcoming events,Ngjarjet e ardhshme
+Update {0} rows,Përditëso {0} rreshta
+Updated To A New Version 🎉,U përditësua në një version të ri 🎉
+Updated {0} selected {1}. Save the form to keep changes.,U përditësuan {0} {1} të zgjedhura. Ruani formularin për të mbajtur ndryshimet.
+Updating,Po përditësohet,Freeze message while updating a document
+Updating related fields...,Po përditësohen fushat e lidhura...
+Upload,Ngarko
+Upload Failed,Ngarkimi dështoi
+Upload file,Ngarko skedar
+Upload {0} files,Ngarko {0} skedarë
+Uploading,Po ngarkohet
+Use ampersand to match multiple terms,Përdorni & për të gjetur disa terma njëherësh
+User Changed,Përdoruesi ndryshoi
+User Defaults,Parazgjedhjet e përdoruesit
+User Details,Detajet e përdoruesit
+User Emails,Email-et e përdoruesit
+User Id,ID e përdoruesit
+User Image,Imazhi i përdoruesit
+User Menu,Menyja e përdoruesit
+User Permissions,Lejet e përdoruesit
+User Type,Lloji i përdoruesit
+Username,Emri i përdoruesit
+Users with any of these roles can see this workspace,Përdoruesit me cilindo nga këto role mund ta shohin këtë hapësirë pune
+Verify,Verifiko
+Verify Password,Verifiko fjalëkalimin
+Version Updated,Versioni u përditësua
+View Audit Trail,Shih historikun e auditimit
+View Full Log,Shih regjistrin e plotë
+Visit,Vizito
+Warehouse,Magazina
+Web address,Adresa web
+Weekly,Javore
+Welcome to the {0} workspace,Mirë se vini në hapësirën e punës {0}
+Welcome! Please sign in to continue.,Mirë se vini! Ju lutemi hyni për të vazhduar.
+What it opens,Çfarë hap
+Which module's sidebar this workspace appears in,Në shiritin anësor të cilit modul shfaqet kjo hapësirë pune
+Who can see this workspace,Kush mund ta shohë këtë hapësirë pune
+Width (px),Gjerësia (px)
+With Letter Head,Me kryetabelë
+Workspace,Hapësira e punës
+Workspace reset to standard,Hapësira e punës u rikthye në standard
+Workspace updated,Hapësira e punës u përditësua
+Workspace {0} created,Hapësira e punës {0} u krijua
+Workspace {0} deleted,Hapësira e punës {0} u fshi
+X Axis Field,Fusha e boshtit X
+XMLHttpRequest Error,Gabim XMLHttpRequest
+Y Axis Fields,Fushat e boshtit Y
+Yes,Po
+Yesterday,Dje
+You Liked,Ju pëlqyet
+You added 1 row to {0},Shtuat 1 rresht te {0}
+You added {0} rows to {1},Shtuat {0} rreshta te {1}
+You attached {0},Bashkëngjitët {0},Form timeline
+You can also drag column borders directly in the list view to resize,Mund t'i tërhiqni edhe kufijtë e kolonave direkt në pamjen e listës për të ndryshuar madhësinë
+You cancelled this document,Anuluat këtë dokument,Form timeline
+You cancelled this document {1},Anuluat këtë dokument {1},Form timeline
+You changed the value of {0},Ndryshuat vlerën e {0}
+You changed the value of {0} {1},Ndryshuat vlerën e {0} {1}
+You changed the values for {0},Ndryshuat vlerat për {0}
+You changed the values for {0} {1},Ndryshuat vlerat për {0} {1}
+You changed {0} to {1},Ndryshuat {0} në {1},Form timeline
+You created this,E krijuat ju
+You created this document {0},Krijuat këtë dokument {0},Form timeline
+You do not have permissions to cancel all linked documents.,Nuk keni leje për të anuluar të gjitha dokumentet e lidhura.
+You have no new notifications,Nuk keni njoftime të reja
+You have not entered a value. The field will be set to empty.,Nuk keni vendosur vlerë. Fusha do të lihet bosh.
+You last edited this,E ndryshuat së fundmi ju
+You need to enable JavaScript for your app to work.,Duhet të aktivizoni JavaScript që aplikacioni të funksionojë.
+You removed 1 row from {0},Hoqët 1 rresht nga {0}
+You removed attachment {0},Hoqët bashkëngjitjen {0},Form timeline
+You removed {0} rows from {1},Hoqët {0} rreshta nga {1}
+You submitted this document,Paraqitët këtë dokument,Form timeline
+You submitted this document {0},Paraqitët këtë dokument {0},Form timeline
+You viewed this,E patë ju
+Your session has expired due to inactivity. Please log in again to continue.,Seanca juaj skadoi për shkak të mosveprimit. Ju lutemi hyni përsëri për të vazhduar.
+[Action taken by {0}],[Veprim i kryer nga {0}]
+and {0} more,dhe {0} të tjerë
+app ships this off,aplikacioni e sjell të fikur
+ascending,në rritje
+calendar,kalendari
+descending,në zbritje
+e.g.,p.sh.
+email inbox,kutia postare e email-it
+empty,bosh,Comparison value is empty
+found,gjetur
+hub,qendra
+is disabled,është çaktivizuar
+is enabled,është aktivizuar
+just now,tani
+new,i ri
+now,tani
+result,rezultat
+results,rezultate
+row,rresht
+rows,rreshta
+the app,aplikacioni
+the sidebar generated from this module's contents,shiriti anësor i krijuar nga përmbajtja e këtij moduli
+the site's,i faqes
+to open Awesome Bar,për të hapur shiritin e kërkimit
+use % as wildcard,përdorni % si karakter të çfarëdoshëm
+values separated by commas,vlera të ndara me presje
+via {0},nëpërmjet {0}
+what the apps ship,çfarë sjellin aplikacionet
+yesterday,dje
+{0} Chart,Grafiku {0}
+{0} Dashboard,Paneli {0}
+{0} Fields,Fushat e {0}
+{0} Liked,{0} pëlqeu
+{0} List,Lista e {0}
+{0} List View Settings,Cilësimet e pamjes së listës së {0}
+{0} Web page views,{0} shikime të faqes web
+{0} added 1 row to {1},{0} shtoi 1 rresht te {1}
+{0} added {1} rows to {2},{0} shtoi {1} rreshta te {2}
+{0} are currently {1},{0} janë aktualisht {1}
+{0} attached {1},{0} bashkëngjiti {1},Form timeline
+{0} cancelled this document,{0} anuloi këtë dokument
+{0} cancelled this document {1},{0} anuloi këtë dokument {1},Form timeline
+{0} changed the value of {1},{0} ndryshoi vlerën e {1}
+{0} changed the value of {1} {2},{0} ndryshoi vlerën e {1} {2}
+{0} changed the values for {1},{0} ndryshoi vlerat për {1}
+{0} changed the values for {1} {2},{0} ndryshoi vlerat për {1} {2}
+{0} changed {1} to {2},{0} ndryshoi {1} në {2},Form timeline
+{0} contains {1},{0} përmban {1}
+{0} created this,{0} e krijoi
+{0} created this document {1},{0} krijoi këtë dokument {1},Form timeline
+{0} days ago,{0} ditë më parë
+{0} does not contain {1},{0} nuk përmban {1}
+{0} equals {1},{0} është e barabartë me {1}
+{0} from {1} to {2},{0} nga {1} në {2}
+{0} from {1} to {2} in row #{3},{0} nga {1} në {2} në rreshtin #{3}
+{0} h,{0} o
+{0} hours ago,{0} orë më parë
+{0} is a descendant of {1},{0} është pasardhës i {1}
+{0} is after {1},{0} është pas {1}
+{0} is already on the sidebar,{0} është tashmë në shiritin anësor
+{0} is an ancestor of {1},{0} është paraardhës i {1}
+{0} is back to standard,{0} u rikthye në standard
+{0} is before {1},{0} është para {1}
+{0} is between {1},{0} është ndërmjet {1}
+{0} is between {1} and {2},{0} është ndërmjet {1} dhe {2}
+{0} is currently {1},{0} është aktualisht {1}
+{0} is disabled,{0} është çaktivizuar
+{0} is enabled,{0} është aktivizuar
+{0} is equal to {1},{0} është e barabartë me {1}
+{0} is greater than or equal to {1},{0} është më e madhe ose e barabartë me {1}
+{0} is greater than {1},{0} është më e madhe se {1}
+{0} is less than or equal to {1},{0} është më e vogël ose e barabartë me {1}
+{0} is less than {1},{0} është më e vogël se {1}
+{0} is like {1},{0} është si {1}
+{0} is not a descendant of {1},{0} nuk është pasardhës i {1}
+{0} is not an ancestor of {1},{0} nuk është paraardhës i {1}
+{0} is not equal to {1},{0} nuk është e barabartë me {1}
+{0} is not like {1},{0} nuk është si {1}
+{0} is not one of {1},{0} nuk është një nga {1}
+{0} is not set,{0} nuk është vendosur
+{0} is on or after {1},{0} është më ose pas {1}
+{0} is on or before {1},{0} është më ose para {1}
+{0} is one of {1},{0} është një nga {1}
+{0} is required.,{0} është e detyrueshme.
+{0} is set,{0} është vendosur
+{0} is within {1},{0} është brenda {1}
+{0} is {1},{0} është {1}
+{0} items selected,{0} elemente të zgjedhura
+{0} last edited this,{0} e ndryshoi së fundmi
+{0} minutes ago,{0} minuta më parë
+{0} months ago,{0} muaj më parë
+{0} of this app's modules are on no tier at all,{0} nga modulet e këtij aplikacioni nuk janë në asnjë nivel
+{0} of {1},{0} nga {1}
+{0} of {1} ({2} rows with children),{0} nga {1} ({2} rreshta me nënelemente)
+{0} of {1} records match (filtered on visible rows only),{0} nga {1} regjistrime përputhen (filtruar vetëm në rreshtat e dukshëm)
+{0} removed 1 row from {1},{0} hoqi 1 rresht nga {1}
+{0} removed attachment {1},{0} hoqi bashkëngjitjen {1},Form timeline
+{0} removed {1} rows from {2},{0} hoqi {1} rreshta nga {2}
+{0} rows from {1},{0} rreshta nga {1},User removed rows from child table
+{0} rows to {1},{0} rreshta te {1},User added rows to child table
+{0} submitted this document,{0} paraqiti këtë dokument
+{0} submitted this document {1},{0} paraqiti këtë dokument {1},Form timeline
+{0} unread notifications,{0} njoftime të palexuara
+{0} viewed this,{0} e pa
+{0} w,{0} j
+"{0} was hidden, and is back on the sidebar",{0} ishte fshehur dhe është sërish në shiritin anësor
+{0} weeks ago,{0} javë më parë
+"{0} workspace(s) in this module, which this site owns.","{0} hapësira pune në këtë modul, që i zotëron kjo faqe."
+"{0} workspace(s) in this module, which {1} ships.","{0} hapësira pune në këtë modul, që i sjell {1}."
+{0} y,{0} v
+{0} years ago,{0} vjet më parë
+{0} {1} is linked with the following documents: {2},{0} {1} është i lidhur me dokumentet e mëposhtme: {2}
+{0} {1} is linked with the following submitted documents: {2},{0} {1} është i lidhur me dokumentet e paraqitura të mëposhtme: {2}
+{0}: {1} did not match any results.,{0}: {1} nuk përputhet me asnjë rezultat.
+{} Complete,{} përfunduar
+← Back to upload files,← Kthehu te ngarkimi i skedarëve
+"A Product or a Service that is bought, sold or kept in stock.","Një mall ose shërbim që blihet, shitet ose mbahet në stok."
+A quality inspection must be completed before generating a Delivery Note for this item.,Duhet të kryhet një inspektim cilësie përpara krijimit të fletë-dorëzimit për këtë artikull.
+A quality inspection must be completed before generating a Purchase Receipt for this item.,Duhet të kryhet një inspektim cilësie përpara krijimit të fletë-pranimit të blerjes për këtë artikull.
+According to CEFACT/ICG/2010/IC013 or CEFACT/ICG/2010/IC010,Sipas CEFACT/ICG/2010/IC013 ose CEFACT/ICG/2010/IC010
+Account Manager,Menaxher i llogarisë
+Accounting,Kontabiliteti
+Accounts,Llogaritë
+Address & Contact,Adresa dhe kontakti
+Address HTML,HTML i adresës
+Address and Contact,Adresa dhe kontakti
+Address and Contacts,Adresa dhe kontaktet
+Alias,Pseudonimi
+All invoices and orders for this customer will be created in this currency.,Të gjitha faturat dhe porositë për këtë klient do të krijohen në këtë monedhë.
+Allow Alternative Item,Lejo artikull alternativ
+Allow Negative Stock,Lejo stok negativ
+Allow Purchase,Lejo blerjen
+Allow Sales,Lejo shitjen
+Allow purchase invoice creation without purchase order,Lejo krijimin e faturës së blerjes pa urdhër blerjeje
+Allow purchase invoice creation without purchase receipt,Lejo krijimin e faturës së blerjes pa fletë-pranim blerjeje
+Allow sales invoice creation without delivery note,Lejo krijimin e faturës së shitjes pa fletë-dorëzim
+Allow sales invoice creation without sales order,Lejo krijimin e faturës së shitjes pa porosi shitjeje
+Allow this item to be used in purchase transactions.,Lejo përdorimin e këtij artikulli në transaksionet e blerjes.
+Allow this item to be used in sales transactions.,Lejo përdorimin e këtij artikulli në transaksionet e shitjes.
+Allowed Items,Artikujt e lejuar
+Allowed to transact with,Lejohet të bëjë transaksione me
+An Item Group is a way to classify items based on types.,Grupi i artikujve është një mënyrë për të klasifikuar artikujt sipas llojit.
+Asset Category,Kategoria e aktivit
+Asset Naming Series,Seria e emërtimit të aktiveve
+Auto create assets on purchase,Krijo automatikisht aktive gjatë blerjes
+Auto re-order,Rifurnizim automatik
+Automatically Create New Batch,Krijo automatikisht lot të ri
+Average time taken by the supplier to deliver,Koha mesatare që i duhet furnitorit për të dorëzuar
+Barcodes,Barkodet
+Batch Number Series,Seria e numrave të lotit
+Billing Currency,Monedha e faturimit
+Block Supplier,Blloko furnitorin
+Blocks this customer from being used on any new transaction.,Bllokon përdorimin e këtij klienti në çdo transaksion të ri.
+Buyer of Goods and Services.,Blerës mallrash dhe shërbimesh.
+Check this to disallow fractions. (for Nos),Shënojeni për të mos lejuar thyesa. (për copë)
+Classification of Customers by region,Klasifikimi i klientëve sipas rajonit
+Commission paid to the Sales Partner on transactions with this customer.,Komisioni që i paguhet partnerit të shitjeve për transaksionet me këtë klient.
+Common Code,Kodi i përbashkët
+Company,Kompania
+Company Bank Account,Llogaria bankare e kompanisë
+Contact HTML,HTML i kontaktit
+Create Grouped Asset,Krijo aktiv të grupuar
+Creates a single grouped asset instead of individual assets when purchased in bulk.,Krijon një aktiv të vetëm të grupuar në vend të aktiveve të veçanta kur blihet me shumicë.
+Creates an Item Price automatically when the item is saved,Krijon automatikisht një çmim artikulli kur ruhet artikulli
+Credit & Overdue Limits,Kufijtë e kredisë dhe të vonesave
+Credit Limit,Kufiri i kredisë
+Credit Limits,Kufijtë e kredisë
+Current tier based on accumulated points. Updated automatically on each invoice.,Niveli aktual sipas pikëve të grumbulluara. Përditësohet automatikisht me çdo faturë.
+Customer,Klienti
+Customer Code,Kodi i klientit
+Customer Details,Detajet e klientit
+Customer Group,Grupi i klientëve
+Customer Group Name,Emri i grupit të klientëve
+Customer Items,Artikujt e klientit
+Customer Name,Emri i klientit
+Customer Numbers,Numrat e klientit
+Customer POS ID,ID e klientit në POS
+Customer Portal Users,Përdoruesit e portalit të klientit
+Customer Primary Address,Adresa kryesore e klientit
+Customer Primary Contact,Kontakti kryesor i klientit
+Customer Provided,Siguruar nga klienti
+Customer Type,Lloji i klientit
+Customs Tariff Number,Numri i tarifës doganore
+Default Accounts,Llogaritë e parazgjedhura
+Default BOM,BOM e parazgjedhur
+Default Item Manufacturer,Prodhuesi i parazgjedhur i artikullit
+Default Manufacturer Part No,Nr. i pjesës së prodhuesit të parazgjedhur
+Default Material Request Type,Lloji i parazgjedhur i kërkesës për material
+Default Payable Account,Llogaria e parazgjedhur e pagueshme
+Default Payment Terms Template,Shablloni i parazgjedhur i kushteve të pagesës
+Default Price List,Lista e parazgjedhur e çmimeve
+Default Purchase Unit of Measure,Njësia e parazgjedhur e matjes për blerje
+Default Sales Unit of Measure,Njësia e parazgjedhur e matjes për shitje
+Default Unit of Measure,Njësia e parazgjedhur e matjes
+Deferred Accounting,Kontabiliteti i shtyrë
+Delivered by Supplier (Drop Ship),Dorëzuar nga furnitori (dërgesë direkte)
+Delivery Manager,Menaxher i dorëzimeve
+Delivery User,Përdorues i dorëzimeve
+Determines which tax rules apply to this supplier,Përcakton cilat rregulla tatimore zbatohen për këtë furnitor
+Disabled items cannot be selected in any transaction.,Artikujt e çaktivizuar nuk mund të zgjidhen në asnjë transaksion.
+Employee,Punonjësi
+Enable Deferred Expense,Aktivizo shpenzimet e shtyra
+Enable Deferred Revenue,Aktivizo të ardhurat e shtyra
+Enable if this item is a company asset like machinery or furniture.,"Aktivizojeni nëse ky artikull është aktiv i kompanisë, si makineri ose mobilje."
+Enable if this item is provided by a customer and received via Stock Entry.,Aktivizojeni nëse ky artikull sigurohet nga një klient dhe merret nëpërmjet një regjistrimi stoku.
+Enable to reserve a small sample from each batch for any analysis arising ahead,Aktivizojeni për të ruajtur një mostër të vogël nga çdo lot për analiza të mundshme në të ardhmen
+End of Life,Fundi i jetës
+Fetched automatically on sales orders and invoices for this customer.,Merret automatikisht në porositë e shitjes dhe faturat për këtë klient.
+For reference,Për referencë
+Foreign Trade Details,Detajet e tregtisë së jashtme
+Fulfillment User,Përdorues i përmbushjes
+General Settings,Cilësimet e përgjithshme
+General information about your Supplier,Informacion i përgjithshëm për furnitorin tuaj
+Grant Commission,Jep komision
+HR Manager,Menaxher i burimeve njerëzore
+HR User,Përdorues i burimeve njerëzore
+Has Batch No,Ka numër loti
+Has Expiry Date,Ka datë skadence
+Has Serial No,Ka numër serial
+Has Variants,Ka variante
+Hold Type,Lloji i bllokimit
+"If this item has variants, then it cannot be selected in sales orders etc.","Nëse ky artikull ka variante, nuk mund të zgjidhet në porositë e shitjes etj."
+Include Item In Manufacturing,Përfshi artikullin në prodhim
+Individual,Individ
+Industry,Industria
+Inspection Required before Delivery,Kërkohet inspektim para dorëzimit
+Inspection Required before Purchase,Kërkohet inspektim para blerjes
+Internal Customer Accounting,Kontabiliteti i klientit të brendshëm
+Internal Supplier Details,Detajet e furnitorit të brendshëm
+Internal notes about this customer. Not visible on transactions or the portal.,Shënime të brendshme për këtë klient. Nuk shfaqen në transaksione apo në portal.
+Inventory,Inventari
+Inventory Settings,Cilësimet e inventarit
+Inventory Valuation,Vlerësimi i inventarit
+Invoices,Faturat
+Is Customer Provided Item,Është artikull i siguruar nga klienti
+Is Fixed Asset,Është aktiv i qëndrueshëm
+Is Frozen,Është i ngrirë
+Is Internal Customer,Është klient i brendshëm
+Is Internal Supplier,Është furnitor i brendshëm
+Is Subcontracted Item,Është artikull i nënkontraktuar
+Is Transporter,Është transportues
+Item Attribute,Atributi i artikullit
+Item Attributes,Atributet e artikullit
+Item Code,Kodi i artikullit
+Item Defaults,Parazgjedhjet e artikullit
+Item Group,Grupi i artikujve
+Item Group Defaults,Parazgjedhjet e grupit të artikujve
+Item Group Name,Emri i grupit të artikujve
+Item Manager,Menaxher i artikujve
+Item Name,Emri i artikullit
+Item Prices,Çmimet e artikullit
+Item Supplier,Furnitori i artikullit
+Item Tax,Tatimi i artikullit
+Last Purchase Rate,Çmimi i fundit i blerjes
+Lead,Klient i mundshëm
+Lead Time in days,Koha e dorëzimit në ditë
+Leave blank if the Supplier is blocked indefinitely,Lëreni bosh nëse furnitori është bllokuar për kohë të pacaktuar
+Loyalty Points,Pikët e besnikërisë
+Loyalty Program,Programi i besnikërisë
+Loyalty Program Tier,Niveli i programit të besnikërisë
+Maintain Stock,Mbaj stok
+Manufacture,Prodho
+Manufacturer,Prodhuesi
+Manufacturing,Prodhimi
+Manufacturing User,Përdorues i prodhimit
+Mark if this customer represents an internal company. Enables inter-company transactions.,Shënojeni nëse ky klient përfaqëson një kompani të brendshme. Aktivizon transaksionet ndërmjet kompanive.
+Market Segment,Segmenti i tregut
+Material Issue,Dalje materiali
+Material Transfer,Transferim materiali
+Max Discount (%),Zbritja maksimale (%)
+Max Sample Quantity,Sasia maksimale e mostrës
+Maximum sample quantity that can be retained,Sasia maksimale e mostrës që mund të ruhet
+Mention if non-standard receivable account applicable,Shënojeni nëse zbatohet një llogari e arkëtueshme jo standarde
+Minimum Order Qty,Sasia minimale e porosisë
+"Minimum quantity should be as per Stock UOM
+
+","Sasia minimale duhet të jetë sipas njësisë së matjes së stokut
+
+"
+Moving Average,Mesatarja lëvizëse
+Must be Whole Number,Duhet të jetë numër i plotë
+No of Months (Expense),Nr. i muajve (shpenzime)
+No of Months (Revenue),Nr. i muajve (të ardhura)
+Numbers this customer uses to identify your company in their own system.,Numrat që përdor ky klient për të identifikuar kompaninë tuaj në sistemin e vet.
+Old Parent,Prindi i vjetër
+Only leaf nodes are allowed in transaction,Në transaksione lejohen vetëm nyjet fundore
+Opening Stock,Stoku fillestar
+Opportunity,Mundësia
+Over Billing Allowance (%),Lejimi i faturimit të tepërt (%)
+Over Delivery/Receipt Allowance (%),Lejimi i dorëzimit/pranimit të tepërt (%)
+Parent Customer Group,Grupi prind i klientëve
+Parent Item Group,Grupi prind i artikujve
+Parent Supplier Group,Grupi prind i furnitorëve
+Parent Territory,Territori prind
+Payment Terms Template,Shablloni i kushteve të pagesës
+Payments,Pagesat
+Per-Company Accounts,Llogaritë sipas kompanisë
+Portal Users,Përdoruesit e portalit
+Pre-filled on payment entries for this customer. Must be a company account.,Plotësohet paraprakisht në pagesat për këtë klient. Duhet të jetë llogari e kompanisë.
+Prevent POs,Ndalo urdhrat e blerjes
+Prevent RFQs,Ndalo kërkesat për ofertë
+Price List,Lista e çmimeve
+Prices HTML,HTML i çmimeve
+Pricing,Çmimet
+Primary Address,Adresa kryesore
+Primary Address Preview,Pamja paraprake e adresës kryesore
+Primary Address and Contact,Adresa dhe kontakti kryesor
+Primary Contact,Kontakti kryesor
+Production Capacity,Kapaciteti i prodhimit
+Projects Manager,Menaxher i projekteve
+Projects User,Përdorues i projekteve
+Prospect,Klient perspektiv
+Purchase,Blerje
+Purchase Tax Withholding Category,Kategoria e mbajtjes së tatimit për blerjet
+Purchasing,Blerjet
+Quality,Cilësia
+Quality Inspection Template,Shablloni i inspektimit të cilësisë
+Quality Manager,Menaxher i cilësisë
+RFQ and Purchase Order Settings,Cilësimet e kërkesave për ofertë dhe urdhrave të blerjes
+Release Date,Data e publikimit
+Reorder level based on Warehouse,Niveli i rifurnizimit sipas magazinës
+Represents Company,Përfaqëson kompaninë
+"Reselect, if the chosen address is edited after save",Rizgjidheni nëse adresa e zgjedhur ndryshohet pas ruajtjes
+"Reselect, if the chosen contact is edited after save",Rizgjidheni nëse kontakti i zgjedhur ndryshohet pas ruajtjes
+Retain Sample,Ruaj mostër
+Safety Stock,Stoku i sigurisë
+Sales Partner,Partner shitjesh
+Sales Tax Withholding Category,Kategoria e mbajtjes së tatimit për shitjet
+Sales Team,Ekipi i shitjeve
+Select the group first to filter the applicable withholding categories below.,Zgjidhni fillimisht grupin për të filtruar më poshtë kategoritë e zbatueshme të mbajtjes së tatimit.
+"Select, to make the customer searchable with these fields","Zgjidhni, që klienti të mund të kërkohet me këto fusha"
+Serial Nos / Batches,Numrat serialë / lotet
+Serial Number Series,Seria e numrave serialë
+Shelf Life In Days,Afati i ruajtjes në ditë
+Split commission credit across multiple sales persons.,Ndaje komisionin ndërmjet disa shitësve.
+Standard Selling Rate,Çmimi standard i shitjes
+Stock Levels,Nivelet e stokut
+Stock Levels HTML,HTML i niveleve të stokut
+Stock Manager,Menaxher i stokut
+Stock User,Përdorues i stokut
+Supplier,Furnitori
+Supplier Details,Detajet e furnitorit
+Supplier Group,Grupi i furnitorëve
+Supplier Group Name,Emri i grupit të furnitorëve
+Supplier Name,Emri i furnitorit
+Supplier Numbers,Numrat e furnitorit
+Supplier Portal Users,Përdoruesit e portalit të furnitorit
+Supplier Type,Lloji i furnitorit
+Supplier of Goods or Services.,Furnitor mallrash ose shërbimesh.
+"Supplier's tax identification number (e.g. PAN, VAT, GST)","Numri i identifikimit tatimor i furnitorit (p.sh. NIPT, TVSH)"
+Support Team,Ekipi i mbështetjes
+TDS / withholding tax category applied when paying this supplier,Kategoria e mbajtjes së tatimit në burim që zbatohet kur paguhet ky furnitor
+TDS/TCS is calculated at the rate defined here on every payment from this customer.,TDS/TCS llogaritet me normën e përcaktuar këtu për çdo pagesë nga ky klient.
+Targets,Objektivat
+Tax,Tatimi
+Tax Category,Kategoria tatimore
+Tax ID,NIPT
+Tax Identification,Identifikimi tatimor
+Tax Withholding Category,Kategoria e mbajtjes së tatimit
+Tax Withholding Group,Grupi i mbajtjes së tatimit
+Taxes,Tatimet
+Territory,Territori
+Territory Manager,Menaxher territori
+Territory Name,Emri i territorit
+Territory Targets,Objektivat e territorit
+This is a root customer group and cannot be edited.,Ky është grupi rrënjë i klientëve dhe nuk mund të ndryshohet.
+This is a root supplier group and cannot be edited.,Ky është grupi rrënjë i furnitorëve dhe nuk mund të ndryshohet.
+Total Projected Qty,Sasia totale e parashikuar
+Track this item in batches. Cannot be changed after a stock transaction exists.,Gjurmojeni këtë artikull me lote. Nuk mund të ndryshohet pasi të ketë një transaksion stoku.
+UOM Conversion Details,Detajet e konvertimit të njësive të matjes
+UOM Name,Emri i njësisë së matjes
+Use Serial No Wise Valuation,Përdor vlerësimin sipas numrit serial
+Used for inter-company transactions,Përdoret për transaksionet ndërmjet kompanive
+Used to create an opening Stock Entry with the Valuation Rate when the item is saved,Përdoret për të krijuar një regjistrim stoku fillestar me çmimin e vlerësimit kur ruhet artikulli
+Valuation Method,Metoda e vlerësimit
+Valuation Rate,Çmimi i vlerësimit
+Variant Attributes,Atributet e variantit
+Variant Based On,Varianti bazuar në
+Variant Of,Variant i
+Warn POs,Paralajmëro për urdhrat e blerjes
+Warn RFQs,Paralajmëro për kërkesat për ofertë
+Warranty Period (in days),Periudha e garancisë (në ditë)
+Weight Per Unit,Pesha për njësi
+Weight UOM,Njësia e peshës
+"When enabled, transactions with this supplier will be blocked based on the Hold Type below","Kur aktivizohet, transaksionet me këtë furnitor do të bllokohen sipas llojit të bllokimit më poshtë"
+Will also apply for variants,Do të zbatohet edhe për variantet
+Will also apply for variants unless overridden,"Do të zbatohet edhe për variantet, përveç nëse mbishkruhet"
+Hotel Details,Detajet e hotelit
+Latitude,Gjerësia gjeografike
+Longitude,Gjatësia gjeografike
+Hotel Profile,Profili i hotelit
+"The badge is removed after this date plus the grace days in Hatix Settings, unless the distributor renews it.","Distinktivi hiqet pas kësaj date plus ditët e tolerancës në Cilësimet e Hatix, përveç nëse distributori e rinovon."
+Verification Request,Kërkesë për verifikim
+Distributor Details,Detajet e distributorit
+Delivery Coverage,Zona e shpërndarjes
+Minimum Order,Porosia minimale
+Average Rating from Hotels,Vlerësimi mesatar nga hotelet
+Number of Ratings,Numri i vlerësimeve
+Distributor Profile,Profili i distributorit
+Agreed Commission Rates,Normat e komisionit sipas marrëveshjes
+"Rates agreed with this distributor. They win over the category rates in Hatix Settings, for the category and every category under it.","Normat e rëna dakord me këtë distributor. Ato kanë përparësi ndaj normave të kategorive në Cilësimet e Hatix, për kategorinë dhe çdo kategori nën të."
+Agreed Reductions by Order Amount,"Uljet sipas vlerës së porosisë, sipas marrëveshjes"
+"If this distributor has rows here, they replace the reductions in Hatix Settings for its orders.","Nëse ky distributor ka rreshta këtu, ato zëvendësojnë uljet në Cilësimet e Hatix për porositë e tij."
+HAT Product Kind,Lloji i artikullit HAT
+"Food listings declare storage, shelf life and allergens; chemicals a safety data sheet. Empty: as the parent category.","Produktet ushqimore deklarojnë ruajtjen, afatin e ruajtjes dhe alergjenët; kimikatet një fletë të dhënash sigurie. Bosh: si kategoria prind."
+The hotel this user works for. A hotel user belongs to exactly one hotel.,Hoteli ku punon ky përdorues. Një përdorues hoteli i përket vetëm një hoteli.
+The distributor this user works for. A distributor user belongs to exactly one distributor.,Distributori ku punon ky përdorues. Një përdorues distributori i përket vetëm një distributori.
+"Albanian tax identification number, e.g. L12345678A","Numri i identifikimit tatimor shqiptar, p.sh. L12345678A"
+"Leave empty to number it automatically per category, like HAT-FB-0001","Lëreni bosh për ta numëruar automatikisht sipas kategorisë, si HAT-FB-0001"

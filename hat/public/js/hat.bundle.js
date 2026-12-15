@@ -257,7 +257,7 @@ frappe.dom.set_style(`
 
 frappe.provide("hat.marketplace");
 
-const LISTING_API = "hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing";
+const LISTING_API = "hat.hatix.doctype.hat_listing.hat_listing";
 
 // Ask for quantity (and hotel, for HAT staff) and add a listing to the hotel's draft order request.
 // `qty` pre-fills the quantity, e.g. from the marketplace's compact list.
@@ -862,7 +862,7 @@ hat.marketplace.request_quotes = (product, hotel) => {
 		primary_action_label: __("Add to Quote Request"),
 		primary_action: async ({ hotel, qty }) => {
 			const { message: request } = await frappe.call({
-				method: "hat.hospitality_and_tourism_academy.doctype.hat_quote_request.hat_quote_request.add_to_quote_request",
+				method: "hat.hatix.doctype.hat_quote_request.hat_quote_request.add_to_quote_request",
 				args: { item: product.name, qty, hotel },
 				freeze: true,
 			});
@@ -1164,7 +1164,7 @@ hat.profile.HotelView = class HotelView {
 		this.$body.html(`<div class="text-muted hat-profile-loading">${__("Loading…")}</div>`);
 		try {
 			const { message } = await frappe.call({
-				method: "hat.hospitality_and_tourism_academy.page.hat_hotel.hat_hotel.get_hotel",
+				method: "hat.hatix.page.hat_hotel.hat_hotel.get_hotel",
 				args: { hotel: name },
 			});
 			this.data = message;
@@ -1339,7 +1339,7 @@ hat.profile.DistributorView = class DistributorView {
 		this.$body.html(`<div class="text-muted hat-profile-loading">${__("Loading…")}</div>`);
 		try {
 			const { message } = await frappe.call({
-				method: "hat.hospitality_and_tourism_academy.page.hat_distributor.hat_distributor.get_distributor",
+				method: "hat.hatix.page.hat_distributor.hat_distributor.get_distributor",
 				args: { distributor: name },
 			});
 			this.data = message;

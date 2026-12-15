@@ -4,7 +4,7 @@
 import frappe
 from frappe.tests import IntegrationTestCase
 
-from hat.hospitality_and_tourism_academy.doctype.hat_listing.hat_listing import next_item_code
+from hat.hatix.doctype.hat_listing.hat_listing import next_item_code
 
 PREFIX = "_Test HAT Item Code"
 

@@ -6,7 +6,7 @@ from frappe.desk.query_report import run
 from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, today
 
-from hat.hospitality_and_tourism_academy.report.hatix_daily_activities.hatix_daily_activities import (
+from hat.hatix.report.hatix_daily_activities.hatix_daily_activities import (
 	execute as daily_activities,
 )
 from hat.tests.test_cart import make_distributor, make_hotel, make_listing, make_user

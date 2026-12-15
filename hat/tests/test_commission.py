@@ -8,7 +8,7 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, today
 
 from hat.commission import CATEGORY_RATE, DEFAULT_RATE, DISTRIBUTOR_RATE
-from hat.hospitality_and_tourism_academy.doctype.hat_listing import hat_listing as marketplace
+from hat.hatix.doctype.hat_listing import hat_listing as marketplace
 from hat.tests.test_cart import make_distributor, make_hotel, make_user
 
 PREFIX = "_Test HAT Commission"
