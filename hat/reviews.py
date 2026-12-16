@@ -18,7 +18,7 @@ def get_review(distributor: str, order_request: str | None = None, hotel: str | 
 	"""The hotel's review to edit: the order's rating, or the overall review when no order is given."""
 	hotel = resolve_hotel(hotel)
 	if not hotel:
-		frappe.throw(_("Only a hotel can review a distributor"), frappe.PermissionError)
+		frappe.throw(_("Only a client can review a distributor"), frappe.PermissionError)
 	distributor = get_distributor(distributor, order_request, hotel)
 	name = frappe.db.get_value("HAT Distributor Rating", review_filters(hotel, distributor, order_request))
 	review = {"hotel": hotel, "distributor": distributor, "order_request": order_request, "name": name}
@@ -42,7 +42,7 @@ def save_review(
 	"""Create or update the hotel's review; returns its name. Permissions and rules apply as in the form."""
 	hotel = resolve_hotel(hotel)
 	if not hotel:
-		frappe.throw(_("Only a hotel can review a distributor"), frappe.PermissionError)
+		frappe.throw(_("Only a client can review a distributor"), frappe.PermissionError)
 	distributor = get_distributor(distributor, order_request, hotel)
 	if not rating:
 		frappe.throw(_("Give at least one star"))
@@ -74,9 +74,7 @@ def get_distributor(distributor, order_request, hotel):
 		return distributor
 	order = frappe.db.get_value("HAT Order Request", order_request, ["hotel", "distributor"], as_dict=True)
 	if not order or order.hotel != hotel:
-		frappe.throw(
-			_("Order Request {0} is not one of your hotel's").format(order_request), frappe.PermissionError
-		)
+		frappe.throw(_("Order Request {0} is not one of yours").format(order_request), frappe.PermissionError)
 	return order.distributor
 
 

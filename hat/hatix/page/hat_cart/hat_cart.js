@@ -30,8 +30,8 @@ class HATCart {
 				fieldname: "hotel",
 				fieldtype: "Link",
 				options: "Customer",
-				label: __("Hotel"),
-				get_query: () => ({ filters: { customer_group: "Hotel" } }),
+				label: __("Client"),
+				get_query: () => ({ filters: hat.clients.filters() }),
 				change: () => this.refresh(),
 			});
 		}
@@ -58,7 +58,7 @@ class HATCart {
 		if (this.hotel_field && !this.hotel_field.get_value()) {
 			this.$body.html(
 				`<div class="hat-cart-empty text-muted">${__(
-					"Choose a hotel to see its cart."
+					"Choose a client to see its cart."
 				)}</div>`
 			);
 			this.page.clear_primary_action();

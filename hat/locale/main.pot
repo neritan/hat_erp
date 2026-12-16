@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hatix Marketplace VERSION\n"
 "Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 16:45+0000\n"
-"PO-Revision-Date: 2026-12-15 16:45+0000\n"
+"POT-Creation-Date: 2026-12-16 11:30+0000\n"
+"PO-Revision-Date: 2026-12-16 11:30+0000\n"
 "Last-Translator: neritan.milaqi@gmail.com\n"
 "Language-Team: neritan.milaqi@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -28,7 +28,7 @@ msgstr ""
 msgid "1 other offer"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1051
+#: hat/public/js/hat.bundle.js:1053
 msgid "1 rating"
 msgstr ""
 
@@ -62,23 +62,28 @@ msgstr ""
 msgid "A cart nobody changes for {0} days is emptied. This one on {1}."
 msgstr ""
 
-#. Description of the 'Discount' (Section Break) field in DocType 'HAT Listing'
-#: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "A discount for every hotel, e.g. a promotion. It ends on the end date or after the number of units, whichever comes first. A hotel with a partnership gets the bigger of the two discounts."
-msgstr ""
-
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:337
-msgid "A distributor"
-msgstr ""
-
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:114
-msgid "A distributor can't be removed once the request is published"
-msgstr ""
-
 #. Description of the 'Empty unused carts after (days)' (Int) field in DocType
 #. 'HAT Settings'
 #: hat/hatix/doctype/hat_settings/hat_settings.json
-msgid "A hotel's cart is emptied when nobody at the hotel has changed it for this many days. 0 keeps carts forever."
+msgid "A client's cart is emptied when nobody at that client has changed it for this many days. 0 keeps carts forever."
+msgstr ""
+
+#. Description of the 'Discount' (Section Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid "A discount for every client, e.g. a promotion. It ends on the end date or after the number of units, whichever comes first. A client with a partnership gets the bigger of the two discounts."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:338
+msgid "A distributor"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:119
+msgid "A distributor can't be removed once the request is published"
+msgstr ""
+
+#. Description of the 'Sector' (Data) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "A kind of client business, e.g. Hotel & Accommodation or Restaurant & Bar."
 msgstr ""
 
 #. Description of the 'Attachment' (Attach) field in DocType 'HAT Quote Request
@@ -87,23 +92,23 @@ msgstr ""
 msgid "A photo, plan or document for this part"
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:88
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:97
 msgid "A {0} named {1} already exists."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:59
+#: hat/hatix/doctype/hat_quote/hat_quote.py:61
 msgid "A {0} quote cannot be changed"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:258
+#: hat/hatix/doctype/hat_quote/hat_quote.py:260
 msgid "A {0} quote cannot be withdrawn"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:210
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:218
 msgid "A {0} request cannot be cancelled"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:509
+#: hat/public/js/hat.bundle.js:511
 msgid "About this distributor and reviews"
 msgstr ""
 
@@ -131,8 +136,8 @@ msgid "Accepted Terms On"
 msgstr ""
 
 #: hat/hatix/doctype/hat_quote/hat_quote.js:40
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:45
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:55
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:46
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:56
 msgid "Actions"
 msgstr ""
 
@@ -146,7 +151,7 @@ msgstr ""
 msgid "Active Partnerships"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:192
+#: hat/hatix/doctype/hat_quote/hat_quote.js:194
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:592
 msgid "Add"
 msgstr ""
@@ -157,44 +162,44 @@ msgid "Add Tags"
 msgstr ""
 
 #: hat/hatix/doctype/hat_quote/hat_quote.js:33
-#: hat/hatix/doctype/hat_quote/hat_quote.js:149
+#: hat/hatix/doctype/hat_quote/hat_quote.js:151
 msgid "Add Variant"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:58
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:62
 msgid "Add at least one part to the project"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:64
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:68
 msgid "Add at least one product"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:296
+#: hat/hatix/doctype/hat_listing/hat_listing.py:297
 msgid "Add at least one quantity range with its price"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:131
+#: hat/hatix/doctype/hat_listing/hat_listing.py:132
 msgid "Add at most {0} more pictures"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:30
 #: hat/hatix/doctype/hat_listing/hat_listing.js:31
 #: hat/hatix/doctype/hat_listing/hat_listing_list.js:33
-#: hat/public/js/hat.bundle.js:309
+#: hat/public/js/hat.bundle.js:311
 msgid "Add to Cart"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:862
+#: hat/public/js/hat.bundle.js:864
 msgid "Add to Quote Request"
 msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:487
 #: hat/hatix/page/hat_product/hat_product.js:336
-#: hat/public/js/hat.bundle.js:688
+#: hat/public/js/hat.bundle.js:690
 msgid "Add to cart"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:270
+#: hat/public/js/hat.bundle.js:272
 msgid "Add {0} to Cart"
 msgstr ""
 
@@ -202,11 +207,11 @@ msgstr ""
 msgid "Add {0} to your cart"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:318
+#: hat/public/js/hat.bundle.js:320
 msgid "Added to the cart ({0}). {1}"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:871
+#: hat/public/js/hat.bundle.js:873
 msgid "Added to {0}. Publish it when your list is ready."
 msgstr ""
 
@@ -218,27 +223,31 @@ msgstr ""
 #. Label of the discount_percentage (Percent) field in DocType 'HAT
 #. Partnership'
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
-msgid "Agreed Discount for Hotel"
+msgid "Agreed Discount for Client"
 msgstr ""
 
 #. Description of the 'NIPT' (Data) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Albanian tax number (NUIS) as typed on the website. Check it is active before approving. On approval it becomes the Tax ID of the hotel or distributor."
+msgid "Albanian tax number (NUIS) as typed on the website. Check it is active before approving. On approval it becomes the Tax ID of the client or distributor."
 msgstr ""
 
 #: hat/hatix/page/hat_product/hat_product.js:236
 msgid "All offers for {0}"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:512
+#: hat/public/js/hat.bundle.js:514
 msgid "All products from this distributor"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:482 hat/public/js/hat.bundle.js:1397
+#: hat/public/js/hat.bundle.js:484 hat/public/js/hat.bundle.js:1405
 msgid "All regions"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1502
+#: hat/public/js/hat.bundle.js:1411
+msgid "All sectors"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1516
 msgid "All {0} products"
 msgstr ""
 
@@ -252,16 +261,16 @@ msgstr ""
 #. Label of the allergens_section (Section Break) field in DocType 'HAT
 #. Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/public/js/hat.bundle.js:544 hat/public/js/hat.bundle.js:549
+#: hat/public/js/hat.bundle.js:546 hat/public/js/hat.bundle.js:551
 msgid "Allergens"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1152
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1161
 msgid "Allergens declared"
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:84
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:91
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:93
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:100
 msgid "Already registered"
 msgstr ""
 
@@ -288,9 +297,9 @@ msgstr ""
 
 #. Label of the answer (Text) field in DocType 'HAT Quote Question'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:356
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:436
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:444
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:357
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:439
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:447
 msgid "Answer"
 msgstr ""
 
@@ -311,12 +320,7 @@ msgstr ""
 
 #. Description of the 'Remarks' (Small Text) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
-msgid "Anything else the hotel should know about this offer"
-msgstr ""
-
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Apartments"
+msgid "Anything else the client should know about this offer"
 msgstr ""
 
 #. Description of the 'Category' (Link) field in DocType 'HAT Category
@@ -325,7 +329,7 @@ msgstr ""
 msgid "Applies to this category and every category under it that has no row of its own."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:200
+#: hat/public/js/hat.bundle.js:202
 msgid "Apply for {0}"
 msgstr ""
 
@@ -351,21 +355,21 @@ msgstr ""
 
 #. Description of the 'Dietary Tag' (Data) field in DocType 'HAT Dietary Tag'
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
-msgid "As hotels see it on the listing, e.g. Vegan, Gluten-free, Halal."
+msgid "As clients see it on the listing, e.g. Vegan, Gluten-free, Halal."
 msgstr ""
 
 #. Description of the 'Certification' (Data) field in DocType 'HAT
 #. Certification'
 #: hat/hatix/doctype/hat_certification/hat_certification.json
-msgid "As hotels will see it on the badge, e.g. EU Organic, HACCP, CE Marking"
+msgid "As clients will see it on the badge, e.g. EU Organic, HACCP, CE Marking"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:230
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:231
 msgid "As requested"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:368
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:429
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:369
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:432
 msgid "Ask a Question"
 msgstr ""
 
@@ -375,8 +379,8 @@ msgstr ""
 msgid "Ask all distributors of this category for a price"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:373
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:429
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:374
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:432
 msgid "Ask for a Site Visit"
 msgstr ""
 
@@ -385,7 +389,7 @@ msgstr ""
 msgid "Asked By"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1137
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1146
 msgid "At least one gallery picture"
 msgstr ""
 
@@ -404,7 +408,7 @@ msgstr ""
 msgid "Attribute Values"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:219
+#: hat/hatix/doctype/hat_listing/hat_listing.py:220
 msgid "Attribute {0} is entered twice"
 msgstr ""
 
@@ -431,7 +435,7 @@ msgstr ""
 msgid "Available only"
 msgstr ""
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:66
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:88
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:95
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:136
 msgid "Average Order"
@@ -450,7 +454,7 @@ msgstr ""
 msgid "Award"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:248
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:249
 msgid "Award & Send Orders"
 msgstr ""
 
@@ -458,7 +462,7 @@ msgstr ""
 #. Option for the 'Status' (Select) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:131
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:138
 msgid "Awarded"
 msgstr ""
 
@@ -499,7 +503,7 @@ msgstr ""
 #. Part'
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
 #: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:104
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:111
 msgid "Awarded To"
 msgstr ""
 
@@ -509,20 +513,20 @@ msgstr ""
 msgid "Awarded Variant"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:395
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:403
 msgid "Awarded from quote request {0}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:89
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:90
 msgid "Awarded. Orders were sent to the selected distributors."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:54
+#: hat/hatix/doctype/hat_quote/hat_quote.js:56
 msgid "Awarded: an order was sent to you for the products you won."
 msgstr ""
 
 #: hat/hatix/page/hat_product/hat_product.js:83
-#: hat/public/js/hat.bundle.js:1350
+#: hat/public/js/hat.bundle.js:1358
 msgid "Back to the Marketplace"
 msgstr ""
 
@@ -531,13 +535,8 @@ msgstr ""
 msgid "Badge Name"
 msgstr ""
 
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Bar"
-msgstr ""
-
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1147
-#: hat/public/js/hat.bundle.js:536
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1156
+#: hat/public/js/hat.bundle.js:538
 msgid "Barcode"
 msgstr ""
 
@@ -554,7 +553,7 @@ msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:458
 #: hat/hatix/page/hat_product/hat_product.js:340
-#: hat/public/js/hat.bundle.js:654
+#: hat/public/js/hat.bundle.js:656
 msgid "Best price"
 msgstr ""
 
@@ -568,14 +567,9 @@ msgstr ""
 msgid "Between 0 and 1. The rate is multiplied by (1 − coefficient): 8% with 0.09 gives 7.28%."
 msgstr ""
 
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Boutique Hotel"
-msgstr ""
-
 #. Label of the brand (Link) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/public/js/hat.bundle.js:660
+#: hat/public/js/hat.bundle.js:662
 msgid "Brand"
 msgstr ""
 
@@ -584,8 +578,8 @@ msgstr ""
 msgid "Brand, pack size… Filled from the listing; type it when you offer something you have not listed"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:187
-msgid "Brand, pack size… as the hotel will see it"
+#: hat/hatix/doctype/hat_quote/hat_quote.js:189
+msgid "Brand, pack size… as the client will see it"
 msgstr ""
 
 #. Label of the brief (Text Editor) field in DocType 'HAT Quote Request'
@@ -626,15 +620,15 @@ msgstr ""
 msgid "Can Supply"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:505
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:508
 msgid "Cancel"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:50
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:51
 msgid "Cancel Request"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:52
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:53
 msgid "Cancel this quote request?"
 msgstr ""
 
@@ -727,7 +721,7 @@ msgstr ""
 
 #. Description of the 'Certificates' (Table) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "Certificates of this product (organic, HACCP, Halal, CE…). Attach the document: hotels can open it, and Hatix verifies it. Missing a certification in the list? Ask Hatix."
+msgid "Certificates of this product (organic, HACCP, Halal, CE…). Attach the document: clients can open it, and Hatix verifies it. Missing a certification in the list? Ask Hatix."
 msgstr ""
 
 #. Label of the certification_name (Data) field in DocType 'HAT Certification'
@@ -738,13 +732,13 @@ msgstr ""
 msgid "Certification"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:274
+#: hat/hatix/doctype/hat_listing/hat_listing.py:275
 msgid "Certification {0} is entered twice"
 msgstr ""
 
 #. Label of the certifications_tab (Tab Break) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/public/js/hat.bundle.js:726
+#: hat/public/js/hat.bundle.js:728
 msgid "Certifications"
 msgstr ""
 
@@ -781,30 +775,30 @@ msgid "Chilled"
 msgstr ""
 
 #: hat/hatix/page/hat_cart/hat_cart.js:60
-msgid "Choose a hotel to see its cart."
+msgid "Choose a client to see its cart."
 msgstr ""
 
 #: hat/hatix/report/utils.py:29
 msgid "Choose a period of at most {0} days"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:348
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:356
 msgid "Choose a quote for at least one product or part"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:260
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:261
 msgid "Choose a quote for at least one product or part."
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:326
+#: hat/hatix/doctype/hat_listing/hat_listing.py:327
 msgid "Choose an attribute from the list, e.g. Type, Weight or Flavour"
 msgstr ""
 
-#: hat/website/__init__.py:176
-msgid "Choose hotel or distributor."
+#: hat/website/__init__.py:180
+msgid "Choose client or distributor."
 msgstr ""
 
-#: hat/users.py:55
+#: hat/users.py:57
 msgid "Choose the {0} that {1} belongs to."
 msgstr ""
 
@@ -819,7 +813,93 @@ msgstr ""
 msgid "Clear all filters"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:43
+#. Label of the hotel (Link) field in DocType 'HAT Distributor Rating'
+#. Option for the 'Join As' (Select) field in DocType 'HAT Join Request'
+#. Label of the hotel_section (Section Break) field in DocType 'HAT Join
+#. Request'
+#. Label of the customer (Link) field in DocType 'HAT Join Request'
+#. Label of the hotel (Link) field in DocType 'HAT Listing View'
+#. Label of the hotel (Link) field in DocType 'HAT Order Request'
+#. Label of the hotel (Link) field in DocType 'HAT Partnership'
+#. Label of the hotel (Link) field in DocType 'HAT Quote'
+#. Label of the hotel (Link) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/page/hat_cart/hat_cart.js:33
+#: hat/hatix/page/hat_hotel/hat_hotel.js:8
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:19
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:64
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:19
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:93
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:19
+#: hat/public/js/hat.bundle.js:277 hat/public/js/hat.bundle.js:855
+msgid "Client"
+msgstr ""
+
+#. Label of the hotel_name (Data) field in DocType 'HAT Order Request'
+#. Label of the hotel_name (Data) field in DocType 'HAT Partnership'
+#. Label of the hotel_name (Data) field in DocType 'HAT Quote'
+#. Label of the hotel_name (Data) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Client Name"
+msgstr ""
+
+#. Label of the client_sector (Link) field in DocType 'HAT Order Request'
+#. Label of the client_sector (Link) field in DocType 'HAT Quote'
+#. Label of the client_sector (Link) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Client Sector"
+msgstr ""
+
+#. Label of the client_type (Link) field in DocType 'HAT Order Request'
+#. Label of the client_type (Link) field in DocType 'HAT Quote'
+#. Label of the client_type (Link) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Client Type"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a number card in the Hatix Workspace
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/doctype/hat_listing/hat_listing.js:154
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:136
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:92
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Clients"
+msgstr ""
+
+#. Description of the 'Customer Group' (Link) field in DocType 'HAT Client
+#. Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Clients of this sector are in this group, under Commercial. Hatix sets it from the sector."
+msgstr ""
+
+#. Description of the 'Has Seats' (Check) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Clients of this sector give their number of seats (or guests)."
+msgstr ""
+
+#. Description of the 'Has Stars and Rooms' (Check) field in DocType 'HAT
+#. Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Clients of this sector give their star rating and number of rooms."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:44
 msgid "Close"
 msgstr ""
 
@@ -830,13 +910,13 @@ msgstr ""
 msgid "Closed"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:84
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:85
 msgid "Closed for new quotes. Compare and award the quotes received ({0})."
 msgstr ""
 
 #. Label of the comment (Small Text) field in DocType 'HAT Distributor Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/public/js/hat.bundle.js:962
+#: hat/public/js/hat.bundle.js:964
 msgid "Comment"
 msgstr ""
 
@@ -890,7 +970,7 @@ msgstr ""
 #. Label of the communication (Rating) field in DocType 'HAT Distributor
 #. Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/public/js/hat.bundle.js:955 hat/public/js/hat.bundle.js:1405
+#: hat/public/js/hat.bundle.js:957 hat/public/js/hat.bundle.js:1419
 msgid "Communication"
 msgstr ""
 
@@ -898,12 +978,12 @@ msgstr ""
 msgid "Compact list"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:38
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:39
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:40
 msgid "Compare & Award"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:245
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:246
 msgid "Compare quotes: {0}"
 msgstr ""
 
@@ -913,11 +993,11 @@ msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
-#: hat/public/js/hat.bundle.js:1257
+#: hat/public/js/hat.bundle.js:1265
 msgid "Completed"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1437
+#: hat/public/js/hat.bundle.js:1451
 msgid "Completed orders to rate"
 msgstr ""
 
@@ -950,7 +1030,7 @@ msgstr ""
 
 #. Label of the allergens (Table MultiSelect) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/public/js/hat.bundle.js:546
+#: hat/public/js/hat.bundle.js:548
 msgid "Contains"
 msgstr ""
 
@@ -988,7 +1068,7 @@ msgstr ""
 msgid "Country of Origin"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1143
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1152
 msgid "Country of origin"
 msgstr ""
 
@@ -1005,7 +1085,7 @@ msgstr ""
 msgid "Create the {0} {1} and a user for {2}? They get an email to set their password."
 msgstr ""
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:92
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:99
 msgid "Created"
 msgstr ""
 
@@ -1017,6 +1097,11 @@ msgstr ""
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:126
 msgid "Currency"
+msgstr ""
+
+#. Label of the customer_group (Link) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Customer Group"
 msgstr ""
 
 #. Label of a Sidebar Item
@@ -1032,11 +1117,11 @@ msgstr ""
 #: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:65
-#: hat/public/js/hat.bundle.js:1269
+#: hat/public/js/hat.bundle.js:1277
 msgid "Date"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:431
+#: hat/public/js/hat.bundle.js:433
 msgid "Declared by the distributor"
 msgstr ""
 
@@ -1051,11 +1136,11 @@ msgstr ""
 msgid "Delivered"
 msgstr ""
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:63
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:85
 msgid "Delivered / Completed"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:481 hat/public/js/hat.bundle.js:1396
+#: hat/public/js/hat.bundle.js:483 hat/public/js/hat.bundle.js:1404
 msgid "Delivers to"
 msgstr ""
 
@@ -1064,16 +1149,16 @@ msgstr ""
 msgid "Delivers to my region"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:455 hat/public/js/hat.bundle.js:1379
+#: hat/public/js/hat.bundle.js:457 hat/public/js/hat.bundle.js:1387
 msgid "Delivers to your region"
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:123
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:134
 msgid "Delivers to: {0}"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:135
-#: hat/public/js/hat.bundle.js:948 hat/public/js/hat.bundle.js:1404
+#: hat/public/js/hat.bundle.js:950 hat/public/js/hat.bundle.js:1418
 msgid "Delivery"
 msgstr ""
 
@@ -1133,7 +1218,7 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1139
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1148
 msgid "Description of {0} characters or more"
 msgstr ""
 
@@ -1151,12 +1236,16 @@ msgid "Dietary Tag"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:154
-msgid "Different hotels that viewed it"
+msgid "Different clients that viewed it"
 msgstr ""
 
 #. Label of the disabled (Check) field in DocType 'HAT Certification'
+#. Label of the disabled (Check) field in DocType 'HAT Client Sector'
+#. Label of the disabled (Check) field in DocType 'HAT Client Type'
 #. Label of the disabled (Check) field in DocType 'HAT Dietary Tag'
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 msgid "Disabled"
 msgstr ""
@@ -1187,6 +1276,8 @@ msgstr ""
 #. Request'
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
@@ -1199,12 +1290,12 @@ msgstr ""
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
 #: hat/hatix/page/hat_distributor/hat_distributor.js:8
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:169
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:26
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:42
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:5
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:103
-#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:26
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:42
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:84
-#: hat/public/js/hat.bundle.js:739 hat/public/js/hat.bundle.js:1269
+#: hat/public/js/hat.bundle.js:741 hat/public/js/hat.bundle.js:1277
 msgid "Distributor"
 msgstr ""
 
@@ -1254,14 +1345,14 @@ msgstr ""
 #. Label of a shortcut in the Hatix Workspace
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:68
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:90
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:170
 #: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
 #: hat/workspace_sidebar/hatix.json
 msgid "Distributors"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:486
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:489
 msgid "Distributors per product or part"
 msgstr ""
 
@@ -1310,12 +1401,12 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:69
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:70
 msgid "Draft: distributors see it once you publish."
 msgstr ""
 
 #: hat/hatix/doctype/hat_quote/hat_quote.js:47
-msgid "Draft: the hotel sees your quote once you submit it. Due by {0}."
+msgid "Draft: the client sees your quote once you submit it. Due by {0}."
 msgstr ""
 
 #. Description of the 'Value' (Data) field in DocType 'HAT Listing Attribute'
@@ -1327,7 +1418,7 @@ msgstr ""
 msgid "Edit and send again"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1389
+#: hat/public/js/hat.bundle.js:1397
 msgid "Edit your review"
 msgstr ""
 
@@ -1351,7 +1442,7 @@ msgstr ""
 msgid "End Date"
 msgstr ""
 
-#: hat/hatix/doctype/hat_partnership/hat_partnership.py:43
+#: hat/hatix/doctype/hat_partnership/hat_partnership.py:45
 msgid "End Date cannot be before Start Date"
 msgstr ""
 
@@ -1360,32 +1451,32 @@ msgstr ""
 msgid "Ends On"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:205
+#: hat/hatix/doctype/hat_quote/hat_quote.py:207
 msgid "Enter a price for at least one product or part you can supply"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:119
+#: hat/hatix/doctype/hat_listing/hat_listing.py:120
 msgid "Enter a price, or set Price Type to Price on Request"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:200
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:205
 msgid "Enter a rate for item rows {0} before the request is quoted"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:351
+#: hat/hatix/doctype/hat_listing/hat_listing.py:352
 msgid "Enter a value for {0}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:199
+#: hat/hatix/doctype/hat_quote/hat_quote.py:201
 msgid "Enter the price for the whole project, or untick Only as a Whole"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:192
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:193
 msgid "Every part to one distributor, at its price for the whole project"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:126
-msgid "Everything hotels look for is there."
+msgid "Everything clients look for is there."
 msgstr ""
 
 #: hat/hatix/page/hat_cart/hat_cart.js:98
@@ -1398,8 +1489,8 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:288
-msgid "Expired, so not shown to hotels: {0}"
+#: hat/hatix/doctype/hat_listing/hat_listing.py:289
+msgid "Expired, so not shown to clients: {0}"
 msgstr ""
 
 #. Label of the facts_tab (Tab Break) field in DocType 'HAT Listing'
@@ -1438,7 +1529,7 @@ msgstr ""
 msgid "Filter"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:815
+#: hat/hatix/doctype/hat_listing/hat_listing.py:816
 msgid "Filters can only be on listings"
 msgstr ""
 
@@ -1447,7 +1538,7 @@ msgstr ""
 msgid "First Name"
 msgstr ""
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:99
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:106
 msgid "First Quote After (Hours)"
 msgstr ""
 
@@ -1534,16 +1625,16 @@ msgid "General"
 msgstr ""
 
 #: hat/public/js/hat.bundle.js:199
-msgid "Get the {0} badge to publish your listings and to be seen by hotels."
+msgid "Get the {0} badge to publish your listings and to be seen by clients."
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:166
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:178
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:257
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:275
 msgid "Give a reason."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:969 hat/reviews.py:48
+#: hat/public/js/hat.bundle.js:971 hat/reviews.py:48
 msgid "Give at least one star"
 msgstr ""
 
@@ -1587,6 +1678,16 @@ msgstr ""
 #. Name of a DocType
 #: hat/hatix/doctype/hat_certification/hat_certification.json
 msgid "HAT Certification"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "HAT Client Sector"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+msgid "HAT Client Type"
 msgstr ""
 
 #. Label of the commission_section (Section Break) field in DocType 'HAT Order
@@ -1729,6 +1830,11 @@ msgid "HAT Quote Request Part"
 msgstr ""
 
 #. Name of a DocType
+#: hat/hatix/doctype/hat_sector_served/hat_sector_served.json
+msgid "HAT Sector Served"
+msgstr ""
+
+#. Name of a DocType
 #: hat/hatix/doctype/hat_settings/hat_settings.json
 msgid "HAT Settings"
 msgstr ""
@@ -1736,6 +1842,8 @@ msgstr ""
 #. Name of a role
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
@@ -1766,6 +1874,16 @@ msgstr ""
 msgid "Has Image"
 msgstr ""
 
+#. Label of the has_seats (Check) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Has Seats"
+msgstr ""
+
+#. Label of the has_stars_rooms (Check) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Has Stars and Rooms"
+msgstr ""
+
 #. Label of a Desktop Icon
 #. Title of a Sidebar
 #. Name of a Workspace
@@ -1786,7 +1904,7 @@ msgstr ""
 msgid "Hatix Daily Activities"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1232
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1241
 msgid "Hatix Marketplace"
 msgstr ""
 
@@ -1841,69 +1959,26 @@ msgid "Home"
 msgstr ""
 
 #. Name of a role
-#. Label of the hotel (Link) field in DocType 'HAT Distributor Rating'
-#. Option for the 'Join As' (Select) field in DocType 'HAT Join Request'
-#. Label of the hotel_section (Section Break) field in DocType 'HAT Join
-#. Request'
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#. Label of the customer (Link) field in DocType 'HAT Join Request'
-#. Label of the hotel (Link) field in DocType 'HAT Listing View'
-#. Label of the hotel (Link) field in DocType 'HAT Order Request'
-#. Label of the hotel (Link) field in DocType 'HAT Partnership'
-#. Label of the hotel (Link) field in DocType 'HAT Quote'
-#. Label of the hotel (Link) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
-#: hat/hatix/doctype/hat_partnership/hat_partnership.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/page/hat_cart/hat_cart.js:33
-#: hat/hatix/page/hat_hotel/hat_hotel.js:8
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:19
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:60
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:19
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:90
-#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:19
-#: hat/public/js/hat.bundle.js:275 hat/public/js/hat.bundle.js:853
 msgid "Hotel"
 msgstr ""
 
-#. Label of the hotel_name (Data) field in DocType 'HAT Order Request'
-#. Label of the hotel_name (Data) field in DocType 'HAT Partnership'
-#. Label of the hotel_name (Data) field in DocType 'HAT Quote'
-#. Label of the hotel_name (Data) field in DocType 'HAT Quote Request'
-#: hat/hatix/doctype/hat_order_request/hat_order_request.json
-#: hat/hatix/doctype/hat_partnership/hat_partnership.json
-#: hat/hatix/doctype/hat_quote/hat_quote.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-msgid "Hotel Name"
-msgstr ""
-
-#. Label of a Sidebar Item
-#. Label of a number card in the Hatix Workspace
-#. Label of a shortcut in the Hatix Workspace
-#. Label of a Workspace Sidebar Item
-#: hat/hatix/doctype/hat_listing/hat_listing.js:154
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:114
-#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:92
-#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
-#: hat/workspace_sidebar/hatix.json
-msgid "Hotels"
-msgstr ""
-
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:149
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:156
 msgid "Hours to First Quote"
 msgstr ""
 
 #. Description of the 'Completeness' (Percent) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "How complete the listing is for hotels. Complete listings come first on the marketplace."
+msgid "How complete the listing is for clients. Complete listings come first on the marketplace."
 msgstr ""
 
 #. Description of the 'Grace Days after Expiry' (Int) field in DocType 'HAT
@@ -1914,7 +1989,7 @@ msgstr ""
 
 #. Description of the 'Pieces per Unit' (Int) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "How many pieces one unit holds, e.g. 48 in a box. Hotels see the price per piece."
+msgid "How many pieces one unit holds, e.g. 48 in a box. Clients see the price per piece."
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:156
@@ -1922,7 +1997,7 @@ msgid "In carts"
 msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:450
-#: hat/public/js/hat.bundle.js:652
+#: hat/public/js/hat.bundle.js:654
 msgid "In stock"
 msgstr ""
 
@@ -1949,7 +2024,7 @@ msgstr ""
 msgid "Insights"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1192
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1201
 msgid "Insights are for the distributor"
 msgstr ""
 
@@ -1958,7 +2033,7 @@ msgstr ""
 msgid "Issued By"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:428
+#: hat/public/js/hat.bundle.js:430
 msgid "Issued by {0}"
 msgstr ""
 
@@ -1978,7 +2053,7 @@ msgstr ""
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:94
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:101
 #: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
 msgid "Items"
 msgstr ""
@@ -2030,11 +2105,11 @@ msgstr ""
 msgid "Last Name"
 msgstr ""
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:69
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:91
 msgid "Last Request"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1260 hat/public/js/hat.bundle.js:1455
+#: hat/public/js/hat.bundle.js:1268 hat/public/js/hat.bundle.js:1469
 msgid "Last request"
 msgstr ""
 
@@ -2042,9 +2117,9 @@ msgstr ""
 msgid "Lead Time (Days)"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1142
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1151
 #: hat/hatix/page/hat_product/hat_product.js:380
-#: hat/public/js/hat.bundle.js:667
+#: hat/public/js/hat.bundle.js:669
 msgid "Lead time"
 msgstr ""
 
@@ -2056,13 +2131,13 @@ msgstr ""
 
 #. Description of the 'Where' (Data) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-msgid "Leave empty if it is at the hotel"
+msgid "Leave empty if it is at the client's own premises"
 msgstr ""
 
 #. Description of the 'Valid Until' (Date) field in DocType 'HAT Listing
 #. Certification'
 #: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
-msgid "Leave empty if the certificate doesn't expire. Expired certificates are not shown to hotels."
+msgid "Leave empty if the certificate doesn't expire. Expired certificates are not shown to clients."
 msgstr ""
 
 #. Description of the 'Category' (Link) field in DocType 'HAT Quote Request
@@ -2090,7 +2165,7 @@ msgstr ""
 #. Label of the listing (Link) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
 #: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
-#: hat/hatix/doctype/hat_quote/hat_quote.js:166
+#: hat/hatix/doctype/hat_quote/hat_quote.js:168
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 #: hat/hatix/page/hat_product/hat_product.js:376
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:87
@@ -2121,7 +2196,7 @@ msgid "Load more products"
 msgstr ""
 
 #: hat/hatix/page/hat_product/hat_product.js:72
-#: hat/public/js/hat.bundle.js:1164 hat/public/js/hat.bundle.js:1339
+#: hat/public/js/hat.bundle.js:1166 hat/public/js/hat.bundle.js:1347
 msgid "Loading…"
 msgstr ""
 
@@ -2130,7 +2205,7 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:96
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:103
 msgid "Lowest Quote"
 msgstr ""
 
@@ -2143,7 +2218,7 @@ msgstr ""
 msgid "Main Picture"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1136
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1145
 msgid "Main picture"
 msgstr ""
 
@@ -2154,8 +2229,8 @@ msgstr ""
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:8
 #: hat/hatix/page/hat_product/hat_product.js:29
 #: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
-#: hat/public/js/hat.bundle.js:582 hat/public/js/hat.bundle.js:897
-#: hat/public/js/hat.bundle.js:900 hat/workspace_sidebar/hatix.json
+#: hat/public/js/hat.bundle.js:584 hat/public/js/hat.bundle.js:899
+#: hat/public/js/hat.bundle.js:902 hat/workspace_sidebar/hatix.json
 msgid "Marketplace"
 msgstr ""
 
@@ -2170,7 +2245,7 @@ msgstr ""
 msgid "May Contain Traces"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:554
+#: hat/public/js/hat.bundle.js:556
 msgid "May contain traces"
 msgstr ""
 
@@ -2178,7 +2253,7 @@ msgstr ""
 #. Label of the message (Text) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:405
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:406
 msgid "Message"
 msgstr ""
 
@@ -2192,7 +2267,7 @@ msgid "Minimum Qty"
 msgstr ""
 
 #: hat/hatix/page/hat_product/hat_product.js:379
-#: hat/public/js/hat.bundle.js:666
+#: hat/public/js/hat.bundle.js:668
 msgid "Minimum order"
 msgstr ""
 
@@ -2200,15 +2275,15 @@ msgstr ""
 msgid "Minimum order reached"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:485 hat/public/js/hat.bundle.js:1400
+#: hat/public/js/hat.bundle.js:487 hat/public/js/hat.bundle.js:1414
 msgid "Minimum order value"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:289
+#: hat/public/js/hat.bundle.js:291
 msgid "Minimum order: {0}"
 msgstr ""
 
-#: hat/users.py:56
+#: hat/users.py:58
 msgid "Missing {0}"
 msgstr ""
 
@@ -2232,7 +2307,7 @@ msgstr ""
 
 #. Label of the nipt (Data) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
-#: hat/website/__init__.py:182
+#: hat/website/__init__.py:186
 msgid "NIPT"
 msgstr ""
 
@@ -2242,7 +2317,7 @@ msgstr ""
 msgid "NIPT active in the business register (QKB)"
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:81
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:90
 msgid "NIPT {0} already belongs to {1}."
 msgstr ""
 
@@ -2252,7 +2327,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1301
+#: hat/public/js/hat.bundle.js:1309
 msgid "Needed by"
 msgstr ""
 
@@ -2278,15 +2353,15 @@ msgstr ""
 msgid "New order {order} from {hotel}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:192
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:200
 msgid "New project from {0}: {1}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:251
+#: hat/hatix/doctype/hat_quote/hat_quote.py:253
 msgid "New quote from {0} for {1}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:194
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:202
 msgid "New quote request from {0}: {1}"
 msgstr ""
 
@@ -2294,7 +2369,7 @@ msgstr ""
 msgid "New request for quotation {order} from {hotel}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:55
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:64
 msgid "New request to join as {0}: {1}"
 msgstr ""
 
@@ -2306,7 +2381,7 @@ msgstr ""
 msgid "No Category"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:181
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:182
 msgid "No category yet"
 msgstr ""
 
@@ -2314,7 +2389,7 @@ msgstr ""
 msgid "No longer available"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:167
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:172
 msgid "No longer available on the marketplace: {0}"
 msgstr ""
 
@@ -2331,7 +2406,7 @@ msgstr ""
 msgid "No other offers for {0}."
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:154
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:166
 msgid "No outgoing email account is set up, so the welcome email can't be sent. Send {0} a password reset link once email works."
 msgstr ""
 
@@ -2339,20 +2414,20 @@ msgstr ""
 msgid "No products match these filters."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:387
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:388
 msgid "No questions yet."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:100
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:101
 msgid "No quotes have been submitted yet."
 msgstr ""
 
 #: hat/hatix/page/hat_product/hat_product.js:329
-#: hat/public/js/hat.bundle.js:452 hat/public/js/hat.bundle.js:1046
+#: hat/public/js/hat.bundle.js:454 hat/public/js/hat.bundle.js:1048
 msgid "No ratings yet"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1532
+#: hat/public/js/hat.bundle.js:1546
 msgid "No reviews yet."
 msgstr ""
 
@@ -2360,26 +2435,26 @@ msgstr ""
 msgid "No variants of {0} yet. Add the attributes that make your offer different, e.g. Type, Weight or Flavour."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:429
+#: hat/public/js/hat.bundle.js:431
 msgid "No. {0}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:470
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:473
 msgid "Nobody on Hatix supplies these yet, so no one will price them:"
 msgstr ""
 
 #. Option for the 'Commission Type' (Select) field in DocType 'HAT Partnership'
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:289
-#: hat/public/js/hat.bundle.js:486 hat/public/js/hat.bundle.js:1401
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:290
+#: hat/public/js/hat.bundle.js:488 hat/public/js/hat.bundle.js:1415
 msgid "None"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:544
+#: hat/public/js/hat.bundle.js:546
 msgid "None of the 14 allergens"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:155
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:160
 msgid "None of the chosen distributors can receive requests yet"
 msgstr ""
 
@@ -2394,11 +2469,11 @@ msgstr ""
 msgid "Not allowed"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:550
+#: hat/public/js/hat.bundle.js:552
 msgid "Not declared: ask the distributor"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:457 hat/public/js/hat.bundle.js:1381
+#: hat/public/js/hat.bundle.js:459 hat/public/js/hat.bundle.js:1389
 msgid "Not in your region"
 msgstr ""
 
@@ -2407,7 +2482,7 @@ msgstr ""
 msgid "Not needed"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:639
+#: hat/hatix/doctype/hat_listing/hat_listing.py:640
 msgid "Not permitted to create products"
 msgstr ""
 
@@ -2416,14 +2491,14 @@ msgid "Not placed, still in the cart"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:89
-msgid "Not published: hotels don't see this listing on the marketplace yet."
+msgid "Not published: clients don't see this listing on the marketplace yet."
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:194
 msgid "Not running: it hasn't started yet, it has ended, or all its units are ordered."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1460
+#: hat/public/js/hat.bundle.js:1474
 msgid "Not yet"
 msgstr ""
 
@@ -2451,7 +2526,7 @@ msgstr ""
 
 #. Label of the notes (Text) field in DocType 'HAT Quote'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
-msgid "Notes for the Hotel"
+msgid "Notes for the Client"
 msgstr ""
 
 #: hat/hatix/page/hat_cart/hat_cart.js:272
@@ -2488,7 +2563,7 @@ msgstr ""
 msgid "One of the 14 allergens food labels must show (EU Regulation 1169/2011), e.g. Milk, Peanuts."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:168
+#: hat/hatix/doctype/hat_quote/hat_quote.js:170
 msgid "One of your listings of this product; leave empty to type the variant"
 msgstr ""
 
@@ -2503,7 +2578,7 @@ msgstr ""
 msgid "One row per quantity range: the price applies from its From Quantity up to the next row's. The whole ordered quantity gets the price of its range."
 msgstr ""
 
-#: hat/users.py:44
+#: hat/users.py:46
 msgid "One structure per user"
 msgstr ""
 
@@ -2516,23 +2591,23 @@ msgstr ""
 msgid "Only Without Image"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:244
+#: hat/hatix/doctype/hat_quote/hat_quote.py:246
 msgid "Only a Draft quote can be submitted"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:133
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:138
 msgid "Only a Draft request can be published"
 msgstr ""
 
 #: hat/reviews.py:21 hat/reviews.py:45
-msgid "Only a hotel can review a distributor"
+msgid "Only a client can review a distributor"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:283
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:291
 msgid "Only an Open or Closed request can be awarded"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:202
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:210
 msgid "Only an Open request can be closed"
 msgstr ""
 
@@ -2545,7 +2620,7 @@ msgstr ""
 msgid "Only as a Whole"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:166
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:167
 msgid "Only as a whole"
 msgstr ""
 
@@ -2553,7 +2628,7 @@ msgstr ""
 msgid "Only completed order requests can be rated"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:125
+#: hat/hatix/doctype/hat_listing/hat_listing.py:126
 msgid "Only distributors with the {0} badge can publish listings. Untick Published to save it, and apply for the badge from the dashboard of {1}."
 msgstr ""
 
@@ -2562,10 +2637,10 @@ msgstr ""
 #. Option for the 'Send To' (Select) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:62
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:103
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:125
-#: hat/public/js/hat.bundle.js:1256
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:84
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:125
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:132
+#: hat/public/js/hat.bundle.js:1264
 msgid "Open"
 msgstr ""
 
@@ -2579,11 +2654,11 @@ msgstr ""
 msgid "Open Quote Requests"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:77
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:78
 msgid "Open for quotes until {0}. Quotes received: {1}."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1298
+#: hat/public/js/hat.bundle.js:1306
 msgid "Open quote requests"
 msgstr ""
 
@@ -2616,7 +2691,7 @@ msgstr ""
 #. Description of the 'Price for the Whole Project' (Currency) field in DocType
 #. 'HAT Quote'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
-msgid "Optional: your price if the hotel gives you every part, excluding VAT"
+msgid "Optional: your price if the client gives you every part, excluding VAT"
 msgstr ""
 
 #. Description of the 'Start Date' (Date) field in DocType 'HAT Quote Request'
@@ -2632,13 +2707,13 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:67
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:89
 msgid "Order Lines"
 msgstr ""
 
 #. Label of the order_request (Link) field in DocType 'HAT Distributor Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/public/js/hat.bundle.js:1269
+#: hat/public/js/hat.bundle.js:1277
 msgid "Order Request"
 msgstr ""
 
@@ -2647,11 +2722,11 @@ msgid "Order Request {0} has already been rated"
 msgstr ""
 
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.py:66
-msgid "Order Request {0} is not between this hotel and distributor"
+msgid "Order Request {0} is not between this client and distributor"
 msgstr ""
 
-#: hat/reviews.py:78
-msgid "Order Request {0} is not one of your hotel's"
+#: hat/reviews.py:77
+msgid "Order Request {0} is not one of yours"
 msgstr ""
 
 #. Label of a Sidebar Item
@@ -2687,12 +2762,12 @@ msgstr ""
 msgid "Order only this"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1524
+#: hat/public/js/hat.bundle.js:1538
 msgid "Order rating"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1253 hat/public/js/hat.bundle.js:1255
-#: hat/public/js/hat.bundle.js:1452
+#: hat/public/js/hat.bundle.js:1261 hat/public/js/hat.bundle.js:1263
+#: hat/public/js/hat.bundle.js:1466
 msgid "Order requests"
 msgstr ""
 
@@ -2717,16 +2792,16 @@ msgstr ""
 #. Description of the 'Review Type' (Select) field in DocType 'HAT Distributor
 #. Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-msgid "Order: a rating of one completed order. Overall: the hotel's general review of the distributor (one per hotel)."
+msgid "Order: a rating of one completed order. Overall: the client's general review of the distributor (one per client)."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1258 hat/public/js/hat.bundle.js:1453
+#: hat/public/js/hat.bundle.js:1266 hat/public/js/hat.bundle.js:1467
 msgid "Ordered"
 msgstr ""
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:65
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:80
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:91
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:87
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:102
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:113
 msgid "Ordered Value"
 msgstr ""
 
@@ -2741,18 +2816,18 @@ msgstr ""
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
 #: hat/workspace_sidebar/hatix.json
-msgid "Orders by Hotel"
+msgid "Orders by Client"
 msgstr ""
 
 #: hat/hatix/page/hat_cart/hat_cart.js:300
 msgid "Orders placed"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:272
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:273
 msgid "Orders sent"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:534
+#: hat/public/js/hat.bundle.js:536
 msgid "Origin"
 msgstr ""
 
@@ -2771,7 +2846,7 @@ msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:445
 #: hat/hatix/page/hat_product/hat_product.js:332
-#: hat/public/js/hat.bundle.js:653 hat/public/js/hat.bundle.js:1494
+#: hat/public/js/hat.bundle.js:655 hat/public/js/hat.bundle.js:1508
 msgid "Out of stock"
 msgstr ""
 
@@ -2787,7 +2862,7 @@ msgstr ""
 #. Option for the 'Review Type' (Select) field in DocType 'HAT Distributor
 #. Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/public/js/hat.bundle.js:933
+#: hat/public/js/hat.bundle.js:935
 msgid "Overall"
 msgstr ""
 
@@ -2796,7 +2871,7 @@ msgstr ""
 msgid "Overall Rating"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1524
+#: hat/public/js/hat.bundle.js:1538
 msgid "Overall review"
 msgstr ""
 
@@ -2809,7 +2884,7 @@ msgstr ""
 #. Description of the 'Documents' (Section Break) field in DocType 'HAT
 #. Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "PDF or picture. Hotels open them from the listing."
+msgid "PDF or picture. Clients open them from the listing."
 msgstr ""
 
 #. Label of the fee_paid_on (Date) field in DocType 'HATix Verification
@@ -2825,27 +2900,27 @@ msgstr ""
 msgid "Part"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:288
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:289
 msgid "Part or product"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:82
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:86
 msgid "Part {0}: the quantity can't be negative"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:353
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:361
 msgid "Part {0}: {1} has no category yet. Set it (Hatix can help) before the award."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:337
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:345
 msgid "Part {0}: {1} has no price for {2}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:77
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:81
 msgid "Part {0}: {1} is a category; choose one of its groups"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:343
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:351
 msgid "Part {0}: {1} takes this project only as a whole"
 msgstr ""
 
@@ -2871,12 +2946,12 @@ msgstr ""
 #. Request'
 #. Label of the parts (Table) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:211
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:212
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 msgid "Parts"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:108
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:113
 msgid "Parts can only be changed while the request is a Draft"
 msgstr ""
 
@@ -2910,7 +2985,7 @@ msgstr ""
 
 #. Description of the 'Attribute Values' (Table) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "Pick an attribute and type its value. Use the spelling other distributors use (shown above), so hotels can compare your offer with theirs."
+msgid "Pick an attribute and type its value. Use the spelling other distributors use (shown above), so clients can compare your offer with theirs."
 msgstr ""
 
 #. Label of the image (Attach Image) field in DocType 'HAT Listing Image'
@@ -2928,12 +3003,12 @@ msgstr ""
 msgid "Pieces per Unit"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1147
-#: hat/public/js/hat.bundle.js:531
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1156
+#: hat/public/js/hat.bundle.js:533
 msgid "Pieces per unit"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:148
+#: hat/hatix/doctype/hat_listing/hat_listing.py:149
 msgid "Pieces per unit and shelf life can't be negative"
 msgstr ""
 
@@ -2967,11 +3042,11 @@ msgstr ""
 msgid "Placing orders..."
 msgstr ""
 
-#: hat/website/__init__.py:185
+#: hat/website/__init__.py:189
 msgid "Please accept the terms and the privacy policy."
 msgstr ""
 
-#: hat/website/__init__.py:182
+#: hat/website/__init__.py:186
 msgid "Please enter a valid NIPT: a letter, 8 digits and a letter, e.g. L12345678A."
 msgstr ""
 
@@ -2979,17 +3054,17 @@ msgstr ""
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: hat/website/__init__.py:178 hat/website/__init__.py:232
+#: hat/website/__init__.py:182 hat/website/__init__.py:249
 msgid "Please fill in the required fields."
 msgstr ""
 
 #. Label of the preferred_date (Datetime) field in DocType 'HAT Quote Question'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:416
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:419
 msgid "Preferred Date"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:344
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:345
 msgid "Preferred date: {0}"
 msgstr ""
 
@@ -3004,7 +3079,7 @@ msgstr ""
 msgid "Price"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:370
+#: hat/public/js/hat.bundle.js:372
 msgid "Price / unit"
 msgstr ""
 
@@ -3024,15 +3099,15 @@ msgstr ""
 msgid "Price by Quantity"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:302
+#: hat/hatix/doctype/hat_listing/hat_listing.py:303
 msgid "Price by Quantity row {0}: From Quantity must be more than 0"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:304
+#: hat/hatix/doctype/hat_listing/hat_listing.py:305
 msgid "Price by Quantity row {0}: enter a price per unit"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:307
+#: hat/hatix/doctype/hat_listing/hat_listing.py:308
 msgid "Price by Quantity: two rows start at quantity {0}"
 msgstr ""
 
@@ -3056,11 +3131,11 @@ msgstr ""
 #: hat/hatix/page/hat_product/hat_product.js:151
 #: hat/hatix/page/hat_product/hat_product.js:400
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:43
-#: hat/public/js/hat.bundle.js:628 hat/public/js/hat.bundle.js:1478
+#: hat/public/js/hat.bundle.js:630 hat/public/js/hat.bundle.js:1492
 msgid "Price on request"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:376
+#: hat/public/js/hat.bundle.js:378
 msgid "Price on request: the distributor will send you a quote."
 msgstr ""
 
@@ -3087,12 +3162,12 @@ msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:196
 #: hat/hatix/page/hat_product/hat_product.js:39
-msgid "Prices for hotel"
+msgid "Prices for client"
 msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:322
 #: hat/hatix/page/hat_product/hat_product.js:178
-#: hat/public/js/hat.bundle.js:683
+#: hat/public/js/hat.bundle.js:685
 msgid "Prices for {0}."
 msgstr ""
 
@@ -3105,7 +3180,7 @@ msgstr ""
 #. Label of the item (Link) field in DocType 'HAT Quote Request Item'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:288
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:289
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
 #: hat/hatix/page/hat_cart/hat_cart.js:149
 #: hat/hatix/page/hat_product/hat_product.js:10
@@ -3145,11 +3220,11 @@ msgstr ""
 msgid "Product Name"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:725
+#: hat/public/js/hat.bundle.js:727
 msgid "Product facts"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:941 hat/public/js/hat.bundle.js:1403
+#: hat/public/js/hat.bundle.js:943 hat/public/js/hat.bundle.js:1417
 msgid "Product quality"
 msgstr ""
 
@@ -3157,13 +3232,13 @@ msgstr ""
 #. Label of the items_section (Section Break) field in DocType 'HAT Quote
 #. Request'
 #. Label of the items (Table) field in DocType 'HAT Quote Request'
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:214
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:215
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/public/js/hat.bundle.js:1506
+#: hat/public/js/hat.bundle.js:1520
 msgid "Products"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:106
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:111
 msgid "Products can only be changed while the request is a Draft"
 msgstr ""
 
@@ -3190,17 +3265,8 @@ msgstr ""
 msgid "Project Parts"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:145
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:150
 msgid "Project from {0} needs categories: {1}"
-msgstr ""
-
-#. Label of the hotel_type (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Property Type"
-msgstr ""
-
-#: hat/public/js/hat.bundle.js:1205
-msgid "Property type"
 msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'HAT Partnership'
@@ -3214,25 +3280,25 @@ msgstr ""
 
 #. Description of the 'Price' (Currency) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "Public price per unit. Hotels with a partnership see their discounted price. With Price on Quantity: the first range's price."
+msgid "Public price per unit. Clients with a partnership see their discounted price. With Price on Quantity: the first range's price."
 msgstr ""
 
 #: hat/hatix/page/hat_product/hat_product.js:179
-#: hat/public/js/hat.bundle.js:683
+#: hat/public/js/hat.bundle.js:685
 msgid "Public prices."
 msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:327
-msgid "Public prices. Choose a hotel to see its partner prices."
+msgid "Public prices. Choose a client to see its partner prices."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:30
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:35
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:500
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:31
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:36
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:503
 msgid "Publish"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:497
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:500
 msgid "Publish this request?"
 msgstr ""
 
@@ -3249,7 +3315,7 @@ msgstr ""
 msgid "Published Listings"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:160
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:165
 msgid "Published to {0} distributors"
 msgstr ""
 
@@ -3265,18 +3331,18 @@ msgstr ""
 #: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
 #: hat/hatix/page/hat_cart/hat_cart.js:151
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:570
-#: hat/public/js/hat.bundle.js:369 hat/public/js/hat.bundle.js:860
+#: hat/public/js/hat.bundle.js:371 hat/public/js/hat.bundle.js:862
 msgid "Quantity"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:285
+#: hat/public/js/hat.bundle.js:287
 msgid "Quantity ({0})"
 msgstr ""
 
 #. Option for the 'Kind' (Select) field in DocType 'HAT Quote Question'
 #. Label of the question (Text) field in DocType 'HAT Quote Question'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:405
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:406
 msgid "Question"
 msgstr ""
 
@@ -3291,7 +3357,7 @@ msgstr ""
 msgid "Questions & Site Visits"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:725
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:741
 msgid "Questions can only be asked while the request is open"
 msgstr ""
 
@@ -3306,7 +3372,7 @@ msgstr ""
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:84
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:85
 msgid "Quote Request"
 msgstr ""
 
@@ -3322,8 +3388,8 @@ msgstr ""
 #. Label of a shortcut in the Hatix Workspace
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:82
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:115
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:123
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:122
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:130
 #: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
 #: hat/workspace_sidebar/hatix.json
 msgid "Quote Requests"
@@ -3340,15 +3406,15 @@ msgstr ""
 msgid "Quote Requests per Month"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:624
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:637
 msgid "Quote request {0}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:63
+#: hat/hatix/doctype/hat_quote/hat_quote.py:65
 msgid "Quote request {0} is not open for quotes"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:291
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:292
 msgid "Quote total"
 msgstr ""
 
@@ -3359,7 +3425,7 @@ msgstr ""
 
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:95
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:102
 #: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
 msgid "Quotes"
 msgstr ""
@@ -3368,7 +3434,7 @@ msgstr ""
 #. Label of the quote_deadline (Datetime) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:93
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:100
 msgid "Quotes Due By"
 msgstr ""
 
@@ -3381,18 +3447,18 @@ msgstr ""
 msgid "Quotes Sent"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1301
+#: hat/public/js/hat.bundle.js:1309
 msgid "Quotes due by"
 msgstr ""
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:143
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:150
 msgid "Quotes per Request"
 msgstr ""
 
 #. Label of the rate (Currency) field in DocType 'HAT Order Request Item'
 #. Label of the rate (Currency) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
-#: hat/hatix/doctype/hat_quote/hat_quote.js:189
+#: hat/hatix/doctype/hat_quote/hat_quote.js:191
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 msgid "Rate"
 msgstr ""
@@ -3403,18 +3469,18 @@ msgstr ""
 msgid "Rate From"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:927
+#: hat/public/js/hat.bundle.js:929
 msgid "Rate order {0}"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:996
+#: hat/public/js/hat.bundle.js:998
 msgid "Rate this order"
 msgstr ""
 
 #: hat/hatix/page/hat_product/hat_product.js:377
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:123
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:104
-#: hat/public/js/hat.bundle.js:479 hat/public/js/hat.bundle.js:1394
+#: hat/public/js/hat.bundle.js:481 hat/public/js/hat.bundle.js:1402
 msgid "Rating"
 msgstr ""
 
@@ -3475,7 +3541,7 @@ msgstr ""
 
 #. Label of the territory (Link) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/public/js/hat.bundle.js:1208
+#: hat/public/js/hat.bundle.js:1216
 msgid "Region"
 msgstr ""
 
@@ -3510,8 +3576,8 @@ msgstr ""
 msgid "Rejected"
 msgstr ""
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:64
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:109
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:86
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:131
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:91
 msgid "Rejected / Cancelled"
 msgstr ""
@@ -3535,7 +3601,7 @@ msgid "Reload"
 msgstr ""
 
 #. Label of the remarks (Small Text) field in DocType 'HAT Quote Item'
-#: hat/hatix/doctype/hat_quote/hat_quote.js:190
+#: hat/hatix/doctype/hat_quote/hat_quote.js:192
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 msgid "Remarks"
 msgstr ""
@@ -3564,7 +3630,7 @@ msgstr ""
 msgid "Reports"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1301
+#: hat/public/js/hat.bundle.js:1309
 msgid "Request"
 msgstr ""
 
@@ -3598,16 +3664,16 @@ msgstr ""
 msgid "Request quote"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:848
+#: hat/public/js/hat.bundle.js:850
 msgid "Request quotes: {0}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:154
+#: hat/hatix/doctype/hat_quote/hat_quote.js:156
 msgid "Requested Product"
 msgstr ""
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:61
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:97
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:83
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:119
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:89
 msgid "Requests"
 msgstr ""
@@ -3623,14 +3689,9 @@ msgstr ""
 msgid "Required for chemicals (REACH)."
 msgstr ""
 
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
+#. Description of the 'Seats' (Int) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Resort"
-msgstr ""
-
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Restaurant"
+msgid "Restaurant seats, or guests for catering and events"
 msgstr ""
 
 #. Label of the review_tab (Tab Break) field in DocType 'HATix Verification
@@ -3644,7 +3705,7 @@ msgstr ""
 msgid "Review Type"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:928
+#: hat/public/js/hat.bundle.js:930
 msgid "Review {0}"
 msgstr ""
 
@@ -3660,8 +3721,8 @@ msgstr ""
 msgid "Reviewed On"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1535
-msgid "Reviews from hotels"
+#: hat/public/js/hat.bundle.js:1549
+msgid "Reviews from clients"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:86
@@ -3690,15 +3751,15 @@ msgstr ""
 msgid "Role in the Business"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1207
+#: hat/public/js/hat.bundle.js:1214
 msgid "Rooms"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:73
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:77
 msgid "Row {0}: enter a quantity"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:130
+#: hat/hatix/doctype/hat_quote/hat_quote.py:132
 msgid "Row {0}: listing {1} is not a {2}"
 msgstr ""
 
@@ -3706,12 +3767,12 @@ msgstr ""
 msgid "Row {0}: the file is larger than 10 MB."
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:141
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:146
 msgid "Row {0}: the minimum order for {1} is {2}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:136
-msgid "Row {0}: the minimum order for {1} is {2}, the hotel asks for {3}"
+#: hat/hatix/doctype/hat_quote/hat_quote.py:138
+msgid "Row {0}: the minimum order for {1} is {2}, the client asks for {3}"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:161
@@ -3722,28 +3783,28 @@ msgstr ""
 msgid "Row {0}: upload the file as private, so only you and Hatix staff can open it."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:156
+#: hat/hatix/doctype/hat_quote/hat_quote.py:158
 msgid "Row {0}: {1} has more than one offer; choose a listing or type the variant"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:68
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:72
 msgid "Row {0}: {1} is a category; choose one of its product groups"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:107
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:133
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:112
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:138
 msgid "Row {0}: {1} is not a listing of {2}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:305
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:313
 msgid "Row {0}: {1} is not a priced offer for this product in a submitted quote"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:120
+#: hat/hatix/doctype/hat_quote/hat_quote.py:122
 msgid "Row {0}: {1} is not a published listing of {2}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:152
+#: hat/hatix/doctype/hat_quote/hat_quote.py:154
 msgid "Row {0}: {1} is offered twice for {2}"
 msgstr ""
 
@@ -3761,8 +3822,8 @@ msgstr ""
 msgid "Safety Data Sheet"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1155
-#: hat/public/js/hat.bundle.js:693
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1164
+#: hat/public/js/hat.bundle.js:695
 msgid "Safety data sheet"
 msgstr ""
 
@@ -3794,7 +3855,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:966
+#: hat/public/js/hat.bundle.js:968
 msgid "Save review"
 msgstr ""
 
@@ -3810,28 +3871,50 @@ msgstr ""
 msgid "Search product"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1386
+#. Label of the seats (Int) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/public/js/hat.bundle.js:1215
+msgid "Seats"
+msgstr ""
+
+#. Label of the sector_name (Data) field in DocType 'HAT Client Sector'
+#. Label of the sector (Link) field in DocType 'HAT Client Type'
+#. Label of the client_sector (Link) field in DocType 'HAT Join Request'
+#. Label of the sector (Link) field in DocType 'HAT Sector Served'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_sector_served/hat_sector_served.json
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:26
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:71
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:26
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:26
+#: hat/public/js/hat.bundle.js:1208
+msgid "Sector"
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1394
 msgid "See products"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:737
+#: hat/cart.py:20
+msgid "Select the client whose cart you want to see"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:622
+msgid "Select the client you are asking for"
+msgstr ""
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1052
+msgid "Select the client you are ordering for"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:753
 msgid "Select the distributor asking"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:580
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:593
 msgid "Select the distributor to quote for"
-msgstr ""
-
-#: hat/cart.py:20
-msgid "Select the hotel whose cart you want to see"
-msgstr ""
-
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:609
-msgid "Select the hotel you are asking for"
-msgstr ""
-
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1051
-msgid "Select the hotel you are ordering for"
 msgstr ""
 
 #. Option for the 'Send To' (Select) field in DocType 'HAT Quote Request'
@@ -3839,13 +3922,13 @@ msgstr ""
 msgid "Selected"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:430
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:445
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:433
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:448
 msgid "Send"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:59
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:64
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:60
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:65
 msgid "Send Quote"
 msgstr ""
 
@@ -3858,7 +3941,7 @@ msgstr ""
 msgid "Send for Review"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:268
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:269
 msgid "Sending orders..."
 msgstr ""
 
@@ -3877,28 +3960,32 @@ msgstr ""
 msgid "Sent for review"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:148
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:153
 msgid "Sent to Hatix: we help you choose the categories of the parts, then publish it."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:135
+#: hat/public/js/hat.bundle.js:1408
+msgid "Serves"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:140
 msgid "Set Quotes Due By to a time in the future"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:138
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:143
 msgid "Set a category on every part before publishing"
 msgstr ""
 
 #. Description of the 'Partnership' (Link) field in DocType 'HAT Order Request'
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
-msgid "Set automatically from the active partnership. Hidden from hotels."
+msgid "Set automatically from the active partnership. Hidden from clients."
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:622
-msgid "Set the hotel's Territory to filter by delivery region"
+#: hat/hatix/doctype/hat_listing/hat_listing.py:623
+msgid "Set the client's Territory to filter by delivery region"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:197
+#: hat/hatix/doctype/hat_listing/hat_listing.py:198
 msgid "Set when the discount ends: an end date, a number of units, or both"
 msgstr ""
 
@@ -3907,12 +3994,12 @@ msgstr ""
 msgid "Shelf Life (Days)"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1151
-#: hat/public/js/hat.bundle.js:540
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1160
+#: hat/public/js/hat.bundle.js:542
 msgid "Shelf life"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1202
+#: hat/public/js/hat.bundle.js:1204
 msgid "Show on map"
 msgstr ""
 
@@ -3944,13 +4031,13 @@ msgstr ""
 #. Description of the 'What it proves' (Small Text) field in DocType 'HAT
 #. Certification'
 #: hat/hatix/doctype/hat_certification/hat_certification.json
-msgid "Shown to hotels when they hover the badge."
+msgid "Shown to clients when they hover the badge."
 msgstr ""
 
 #. Option for the 'Kind' (Select) field in DocType 'HAT Quote Question'
 #. Label of the site_visit (Select) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:340
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:341
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 msgid "Site Visit"
 msgstr ""
@@ -3966,7 +4053,7 @@ msgstr ""
 msgid "Site visit done"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:382
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:383
 msgid "Site visit: {0}"
 msgstr ""
 
@@ -3980,12 +4067,19 @@ msgstr ""
 msgid "Slate: the website's blue-tinted greys. Neutral: Frappe's."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:497
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:500
 msgid "Some of it reaches nobody yet"
 msgstr ""
 
 #: hat/hatix/page/hat_cart/hat_cart.js:300
 msgid "Some orders were not placed"
+msgstr ""
+
+#. Label of the sort_order (Int) field in DocType 'HAT Client Sector'
+#. Label of the sort_order (Int) field in DocType 'HAT Client Type'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+msgid "Sort Order"
 msgstr ""
 
 #. Description of the 'Parts' (Section Break) field in DocType 'HAT Quote
@@ -4003,7 +4097,7 @@ msgstr ""
 #. Label of the hotel_stars (Data) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/public/js/hat.bundle.js:1206
+#: hat/public/js/hat.bundle.js:1211
 msgid "Stars"
 msgstr ""
 
@@ -4035,18 +4129,18 @@ msgstr ""
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:33
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:26
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:91
-#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:33
-#: hat/public/js/hat.bundle.js:1270
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:49
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:42
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:98
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:49
+#: hat/public/js/hat.bundle.js:1278
 msgid "Status"
 msgstr ""
 
 #. Label of the storage (Select) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1150
-#: hat/public/js/hat.bundle.js:539
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1159
+#: hat/public/js/hat.bundle.js:541
 msgid "Storage"
 msgstr ""
 
@@ -4065,7 +4159,7 @@ msgstr ""
 msgid "Submitted"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:51
+#: hat/hatix/doctype/hat_quote/hat_quote.js:53
 msgid "Submitted. You can still change prices until {0}."
 msgstr ""
 
@@ -4085,6 +4179,8 @@ msgstr ""
 #. Name of a role
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
@@ -4106,8 +4202,8 @@ msgstr ""
 msgid "Technical Data Sheet"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1144
-#: hat/public/js/hat.bundle.js:692
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1153
+#: hat/public/js/hat.bundle.js:694
 msgid "Technical data sheet"
 msgstr ""
 
@@ -4127,7 +4223,7 @@ msgstr ""
 msgid "Terms & Conditions"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:979
+#: hat/public/js/hat.bundle.js:981
 msgid "Thank you for your review"
 msgstr ""
 
@@ -4145,7 +4241,7 @@ msgstr ""
 #. Description of the 'Distributor Verification' (Section Break) field in
 #. DocType 'HAT Settings'
 #: hat/hatix/doctype/hat_settings/hat_settings.json
-msgid "The badge distributors need to publish listings and to be seen by hotels. They apply with a verification request; approval gives the badge for a year."
+msgid "The badge distributors need to publish listings and to be seen by clients. They apply with a verification request; approval gives the badge for a year."
 msgstr ""
 
 #: hat/cart.py:193
@@ -4155,11 +4251,19 @@ msgstr ""
 #. Description of the 'Document' (Attach) field in DocType 'HAT Listing
 #. Certification'
 #: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
-msgid "The certificate (PDF or picture). Hotels who can see the listing can open it."
+msgid "The certificate (PDF or picture). Clients who can see the listing can open it."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:282
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:283
 msgid "The cheapest offer per product is selected. A distributor may offer several variants of a product; pick the one you want, or 'None' to leave a product out. One order is sent to each selected distributor."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:57
+msgid "The client chose other quotes this time."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:410
+msgid "The client's answer is shared with every distributor, without your name"
 msgstr ""
 
 #. Description of the 'Legal Entity' (Data) field in DocType 'HAT Settings'
@@ -4167,11 +4271,11 @@ msgstr ""
 msgid "The company that runs Hatix, as named in the terms and the privacy policy."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:65
+#: hat/hatix/doctype/hat_quote/hat_quote.py:67
 msgid "The deadline for quote request {0} has passed"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:202
+#: hat/hatix/doctype/hat_listing/hat_listing.py:203
 msgid "The discount can't end before it starts"
 msgstr ""
 
@@ -4181,11 +4285,11 @@ msgstr ""
 msgid "The discount ends once this many units are ordered with it (orders sent to you). Leave empty to end it by date only."
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:195
+#: hat/hatix/doctype/hat_listing/hat_listing.py:196
 msgid "The discount must be more than 0% and less than 100%"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:148
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:153
 msgid "The discount on {0} has ended or has too few units left, so the price is updated."
 msgstr ""
 
@@ -4193,16 +4297,8 @@ msgstr ""
 msgid "The distributor sees it."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:60
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:64
 msgid "The end date is before the start date"
-msgstr ""
-
-#: hat/hatix/doctype/hat_quote/hat_quote.js:55
-msgid "The hotel chose other quotes this time."
-msgstr ""
-
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:409
-msgid "The hotel's answer is shared with every distributor, without your name"
 msgstr ""
 
 #. Description of the 'Ends On' (Date) field in DocType 'HAT Listing'
@@ -4216,7 +4312,7 @@ msgstr ""
 msgid "The listing's own discount this line got. Counts towards a discount limited to a number of units."
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:199
+#: hat/hatix/doctype/hat_listing/hat_listing.py:200
 msgid "The number of discounted units can't be negative"
 msgstr ""
 
@@ -4259,23 +4355,23 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:461
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:464
 msgid "These distributors can't receive requests yet:"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:480
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:483
 msgid "These parts have no category: Hatix helps you choose them before the request goes out:"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1348
+#: hat/public/js/hat.bundle.js:1175
+msgid "This client is not available."
+msgstr ""
+
+#: hat/public/js/hat.bundle.js:1356
 msgid "This distributor is not available."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1173
-msgid "This hotel is not available."
-msgstr ""
-
-#: hat/hatix/doctype/hat_listing/hat_listing.py:951
+#: hat/hatix/doctype/hat_listing/hat_listing.py:952
 msgid "This listing is not on the marketplace"
 msgstr ""
 
@@ -4293,7 +4389,7 @@ msgstr ""
 msgid "This product is no longer in the cart"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:919
+#: hat/hatix/doctype/hat_listing/hat_listing.py:920
 msgid "This product is not on the marketplace"
 msgstr ""
 
@@ -4301,11 +4397,11 @@ msgstr ""
 msgid "This product is not on the marketplace."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:729
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:745
 msgid "This request has no site visit"
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:63
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:72
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:202
 msgid "This request is already {0}."
 msgstr ""
@@ -4340,14 +4436,14 @@ msgid "Ticked by Hatix after checking the document. Cleared when the number, dat
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:153
-msgid "Times hotel users opened this listing"
+msgid "Times client users opened this listing"
 msgstr ""
 
 #. Label of the title (Data) field in DocType 'HAT Listing'
 #. Label of the title (Data) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:89
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:90
 msgid "Title"
 msgstr ""
 
@@ -4358,8 +4454,8 @@ msgstr ""
 msgid "To Date"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:196
-msgid "To give a price for the whole project, price every part too, so the hotel can compare"
+#: hat/hatix/doctype/hat_quote/hat_quote.py:198
+msgid "To give a price for the whole project, price every part too, so the client can compare"
 msgstr ""
 
 #. Description of the 'Ratings in the Last 12 Months' (Section Break) field in
@@ -4382,15 +4478,24 @@ msgstr ""
 #. Label of the total_amount (Currency) field in DocType 'HAT Quote'
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
-#: hat/hatix/page/hat_cart/hat_cart.js:97 hat/public/js/hat.bundle.js:1270
+#: hat/hatix/page/hat_cart/hat_cart.js:97 hat/public/js/hat.bundle.js:1278
 msgid "Total"
 msgstr ""
 
+#. Label of the type_name (Data) field in DocType 'HAT Client Type'
+#. Label of the hotel_type (Link) field in DocType 'HAT Join Request'
 #. Label of the request_type (Select) field in DocType 'HAT Order Request'
 #. Label of the request_type (Select) field in DocType 'HATix Verification
 #. Request'
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:32
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:78
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:32
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:32
+#: hat/public/js/hat.bundle.js:1209
 msgid "Type"
 msgstr ""
 
@@ -4415,7 +4520,7 @@ msgstr ""
 #: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
 #: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
-#: hat/public/js/hat.bundle.js:665
+#: hat/public/js/hat.bundle.js:667
 msgid "Unit"
 msgstr ""
 
@@ -4423,7 +4528,7 @@ msgstr ""
 msgid "Units ordered"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:727
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:743
 msgid "Unknown kind of question"
 msgstr ""
 
@@ -4431,7 +4536,7 @@ msgstr ""
 msgid "Unpublished"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:169
+#: hat/hatix/doctype/hat_listing/hat_listing.py:170
 msgid "Untick Contains None of the 14 Allergens, or remove the allergens it contains"
 msgstr ""
 
@@ -4440,7 +4545,7 @@ msgstr ""
 msgid "Up to 10 more pictures, shown on the product page: other angles, the pack, the label."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:966
+#: hat/public/js/hat.bundle.js:968
 msgid "Update review"
 msgstr ""
 
@@ -4472,7 +4577,7 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:74
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:83
 msgid "User exists"
 msgstr ""
 
@@ -4481,7 +4586,7 @@ msgstr ""
 msgid "Valid Until"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:430
+#: hat/public/js/hat.bundle.js:432
 msgid "Valid until {0}"
 msgstr ""
 
@@ -4497,7 +4602,7 @@ msgstr ""
 #. Label of the variant_tab (Tab Break) field in DocType 'HAT Listing'
 #. Label of the variant (Data) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/hatix/doctype/hat_quote/hat_quote.js:185
+#: hat/hatix/doctype/hat_quote/hat_quote.js:187
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 msgid "Variant"
 msgstr ""
@@ -4520,7 +4625,7 @@ msgstr ""
 
 #. Label of the verified (Check) field in DocType 'HAT Listing Certification'
 #: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
-#: hat/public/js/hat.bundle.js:424 hat/public/js/hat.bundle.js:431
+#: hat/public/js/hat.bundle.js:426 hat/public/js/hat.bundle.js:433
 msgid "Verified by Hatix"
 msgstr ""
 
@@ -4531,12 +4636,12 @@ msgid "Views"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:168
-msgid "Views are counted when a hotel opens the listing from the marketplace. Hotel names are not shown."
+msgid "Views are counted when a client opens the listing from the marketplace. Client names are not shown."
 msgstr ""
 
 #. Description of the 'Published' (Check) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "Visible to hotels. Only distributors verified by Hatix can publish."
+msgid "Visible to clients. Only distributors verified by Hatix can publish."
 msgstr ""
 
 #. Label of the site_visit_notes (Small Text) field in DocType 'HATix
@@ -4563,8 +4668,8 @@ msgstr ""
 msgid "Visited On"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:357
-msgid "Waiting for the hotel's answer"
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:358
+msgid "Waiting for the client's answer"
 msgstr ""
 
 #. Label of the website (Data) field in DocType 'HAT Certification'
@@ -4582,7 +4687,7 @@ msgstr ""
 msgid "Website language the request was sent in."
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:157
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:169
 msgid "Welcome email not sent"
 msgstr ""
 
@@ -4593,7 +4698,7 @@ msgstr ""
 
 #. Description of the 'Includes' (Small Text) field in DocType 'HAT Allergen'
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
-msgid "What it covers, shown to hotels on hover, e.g. wheat, rye, barley, oats."
+msgid "What it covers, shown to clients on hover, e.g. wheat, rye, barley, oats."
 msgstr ""
 
 #. Label of the description (Small Text) field in DocType 'HAT Certification'
@@ -4640,19 +4745,19 @@ msgstr ""
 msgid "Where"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:408
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:409
 msgid "Who comes, and what you need to see"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:110
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:115
 msgid "Who receives the request can't change once it is published"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:192
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:193
 msgid "Whole project"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:393
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:401
 msgid "Whole project awarded from {0}"
 msgstr ""
 
@@ -4667,7 +4772,7 @@ msgstr ""
 msgid "With Hatix"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:71
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:72
 msgid "With Hatix: we are choosing the categories of the parts with you, so the right distributors receive it. Then it is published."
 msgstr ""
 
@@ -4677,8 +4782,8 @@ msgstr ""
 msgid "With Price on Quantity: the first range's From Quantity."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1450
-msgid "With your hotel"
+#: hat/public/js/hat.bundle.js:1464
+msgid "With your business"
 msgstr ""
 
 #: hat/hatix/doctype/hat_quote/hat_quote.js:35
@@ -4698,7 +4803,7 @@ msgstr ""
 msgid "Without Image"
 msgstr ""
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:137
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:144
 msgid "Without Quotes"
 msgstr ""
 
@@ -4708,15 +4813,15 @@ msgstr ""
 msgid "Work, materials, delivery, timing…"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1389
+#: hat/public/js/hat.bundle.js:1397
 msgid "Write a review"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:768
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:784
 msgid "Write your answer"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:731
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:747
 msgid "Write your question"
 msgstr ""
 
@@ -4729,19 +4834,19 @@ msgstr ""
 msgid "Yearly fee paid"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:336
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:337
 msgid "You"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:593
-msgid "You can only act for your own hotel"
+#: hat/hatix/doctype/hat_listing/hat_listing.py:594
+msgid "You can only act for your own business"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:734
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:750
 msgid "You can only ask for your own company"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:492
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:495
 msgid "You can still publish, choose Selected distributors instead, or ask Hatix to find companies."
 msgstr ""
 
@@ -4749,12 +4854,12 @@ msgstr ""
 msgid "You can still send; the distributor may ask you to add more."
 msgstr ""
 
-#: hat/hatix/page/hat_distributor/hat_distributor.py:70
-msgid "You cannot see this distributor"
+#: hat/hatix/page/hat_hotel/hat_hotel.py:72
+msgid "You cannot see this client"
 msgstr ""
 
-#: hat/hatix/page/hat_hotel/hat_hotel.py:69
-msgid "You cannot see this hotel"
+#: hat/hatix/page/hat_distributor/hat_distributor.py:76
+msgid "You cannot see this distributor"
 msgstr ""
 
 #: hat/storage.py:193 hat/storage.py:196
@@ -4767,10 +4872,10 @@ msgstr ""
 
 #. Description of the 'Title' (Data) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "Your offer as hotels see it, e.g. pack size or brand details. For a variant, left as it is, it becomes the product name with the attribute values, e.g. Brioche Burger Plus 92 g."
+msgid "Your offer as clients see it, e.g. pack size or brand details. For a variant, left as it is, it becomes the product name with the attribute values, e.g. Brioche Burger Plus 92 g."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:370
+#: hat/public/js/hat.bundle.js:372
 msgid "Your partner price / unit"
 msgstr ""
 
@@ -4792,12 +4897,12 @@ msgstr ""
 msgid "Your request for the {0} badge was rejected: {1}"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1459
+#: hat/public/js/hat.bundle.js:1473
 msgid "Your review"
 msgstr ""
 
 #: hat/public/js/hat.bundle.js:185
-msgid "Your {0} badge ended on {1}. Renew it now, or your listings will be hidden from hotels."
+msgid "Your {0} badge ended on {1}. Renew it now, or your listings will be hidden from clients."
 msgstr ""
 
 #: hat/verification.py:167
@@ -4809,11 +4914,15 @@ msgid "Your {0} badge ends on {1}."
 msgstr ""
 
 #: hat/verification.py:185
-msgid "Your {0} badge has expired. Your listings are hidden from hotels until you renew it."
+msgid "Your {0} badge has expired. Your listings are hidden from clients until you renew it."
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:283
 msgid "Your {0} badge was revoked: {1}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:9 hat/users.py:63
+msgid "client"
 msgstr ""
 
 #: hat/hatix/doctype/hat_join_request/hat_join_request.js:9
@@ -4830,6 +4939,11 @@ msgstr ""
 msgid "e.g. Drinks for the summer season"
 msgstr ""
 
+#. Description of the 'Type' (Data) field in DocType 'HAT Client Type'
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+msgid "e.g. Resort, Café, Wedding Hall."
+msgstr ""
+
 #. Option for the 'Language' (Select) field in DocType 'HAT Contact Message'
 #. Option for the 'Language' (Select) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
@@ -4839,20 +4953,16 @@ msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:406
 #: hat/hatix/page/hat_product/hat_product.js:148
-#: hat/public/js/hat.bundle.js:631
+#: hat/public/js/hat.bundle.js:633
 msgid "from"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:449
-msgid "from hotels"
+#: hat/public/js/hat.bundle.js:451
+msgid "from clients"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:110
 msgid "further notice"
-msgstr ""
-
-#: hat/hatix/doctype/hat_join_request/hat_join_request.js:9
-msgid "hotel"
 msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:522
@@ -4873,7 +4983,7 @@ msgstr ""
 msgid "public price"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:396
+#: hat/public/js/hat.bundle.js:398
 msgid "public price {0}"
 msgstr ""
 
@@ -4885,23 +4995,23 @@ msgid "sq"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:190
-#: hat/public/js/hat.bundle.js:409
+#: hat/public/js/hat.bundle.js:411
 msgid "until {0}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:71
-msgid "{0} already has a user. Link that user to the hotel or distributor by hand."
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:80
+msgid "{0} already has a user. Link that user to the client or distributor by hand."
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:96
 msgid "{0} already has an open request: {1}."
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:258
+#: hat/hatix/doctype/hat_listing/hat_listing.py:259
 msgid "{0} already offers this variant of {1} in listing {2}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:261
+#: hat/hatix/doctype/hat_listing/hat_listing.py:262
 msgid "{0} already offers {1} in listing {2}. To offer another variant, add its attributes."
 msgstr ""
 
@@ -4913,18 +5023,18 @@ msgstr ""
 msgid "{0} below the minimum order of {1}"
 msgstr ""
 
-#: hat/users.py:41
-msgid "{0} can belong to one hotel or one distributor, not both. Keep only the Hotel or the Distributor role."
+#: hat/users.py:43
+msgid "{0} can belong to one client or one distributor, not both. Keep only the Hotel (client) or the Distributor role."
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:174
+#: hat/hatix/doctype/hat_listing/hat_listing.py:175
 msgid "{0} can't be both in Contains and May Contain Traces"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:113
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:114
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:424
 #: hat/hatix/page/hat_product/hat_product.js:366
-#: hat/public/js/hat.bundle.js:540 hat/public/js/hat.bundle.js:667
+#: hat/public/js/hat.bundle.js:542 hat/public/js/hat.bundle.js:669
 msgid "{0} days"
 msgstr ""
 
@@ -4932,15 +5042,19 @@ msgstr ""
 msgid "{0} distributors"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:212
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:217
 msgid "{0} does not list {1} in its delivery coverage"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:70
+#: hat/hatix/doctype/hat_quote/hat_quote.py:72
 msgid "{0} does not receive this request: it was sent to other distributors, or {0} doesn't have the {1} badge"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:219
+#: hat/clients.py:225
+msgid "{0} does not serve {1} clients"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:221
 msgid "{0} has already quoted on this request: {1}"
 msgstr ""
 
@@ -4948,7 +5062,7 @@ msgstr ""
 msgid "{0} has already reviewed {1}: edit review {2} instead"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:320
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:328
 msgid "{0} has no price for the whole project"
 msgstr ""
 
@@ -4956,42 +5070,46 @@ msgstr ""
 msgid "{0} has the {1} badge until {2}. It can be renewed from 30 days before that date."
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:110
-#: hat/hatix/doctype/hat_listing/hat_listing.py:645
+#: hat/hatix/doctype/hat_listing/hat_listing.py:111
+#: hat/hatix/doctype/hat_listing/hat_listing.py:646
 msgid "{0} is a category; choose one of its product groups"
 msgstr ""
 
-#: hat/hatix/doctype/hat_partnership/hat_partnership.py:59
-msgid "{0} is already an active partnership between this distributor and hotel"
+#: hat/hatix/doctype/hat_partnership/hat_partnership.py:61
+msgid "{0} is already an active partnership between this distributor and client"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:278
+#: hat/hatix/doctype/hat_listing/hat_listing.py:279
 msgid "{0} is no longer offered by Hatix"
 msgstr ""
 
+#: hat/clients.py:125 hat/hatix/doctype/hat_listing/hat_listing.py:596
+#: hat/hatix/page/hat_hotel/hat_hotel.py:65
+msgid "{0} is not a client"
+msgstr ""
+
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:90
-#: hat/hatix/page/hat_distributor/hat_distributor.py:59
+#: hat/hatix/page/hat_distributor/hat_distributor.py:65
 msgid "{0} is not a distributor"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:595
-#: hat/hatix/page/hat_hotel/hat_hotel.py:62
-msgid "{0} is not a hotel"
+#: hat/clients.py:147
+msgid "{0} is not a type of the sector {1}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:143
+#: hat/hatix/doctype/hat_listing/hat_listing.py:144
 msgid "{0} is not a valid barcode: it needs 8, 12, 13 or 14 digits with a correct check digit"
 msgstr ""
 
-#: hat/users.py:59
+#: hat/users.py:62
 msgid "{0} is not a {1}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1046
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1047
 msgid "{0} is not published"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1048
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1049
 msgid "{0} is out of stock"
 msgstr ""
 
@@ -4999,7 +5117,7 @@ msgstr ""
 msgid "{0} is {1} below its minimum order of {2}."
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:412
+#: hat/public/js/hat.bundle.js:414
 msgid "{0} left"
 msgstr ""
 
@@ -5007,11 +5125,11 @@ msgstr ""
 msgid "{0} lines in the cart"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:184
+#: hat/hatix/doctype/hat_listing/hat_listing.py:185
 msgid "{0} must be a PDF or a picture"
 msgstr ""
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:359
+#: hat/hatix/doctype/hat_listing/hat_listing.py:360
 msgid "{0} must be a number from {1} to {2}"
 msgstr ""
 
@@ -5031,7 +5149,7 @@ msgstr ""
 msgid "{0} pcs"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:676
+#: hat/public/js/hat.bundle.js:678
 msgid "{0} pieces per {1} · {2} per piece"
 msgstr ""
 
@@ -5039,7 +5157,7 @@ msgstr ""
 msgid "{0} products from {1} distributors"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:1051
+#: hat/public/js/hat.bundle.js:1053
 msgid "{0} ratings"
 msgstr ""
 
@@ -5051,7 +5169,7 @@ msgstr ""
 msgid "{0} until {1}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_partnership/hat_partnership.py:69
+#: hat/hatix/doctype/hat_partnership/hat_partnership.py:71
 msgid "{0} {1} must be in the {2} group"
 msgstr ""
 
@@ -5060,16 +5178,16 @@ msgstr ""
 msgid "{0}% complete"
 msgstr ""
 
-#: hat/public/js/hat.bundle.js:408
+#: hat/public/js/hat.bundle.js:410
 #, python-format
 msgid "{0}% off"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:754
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:770
 msgid "{0}: a distributor asked a question"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:752
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:768
 msgid "{0}: a distributor asks for a site visit"
 msgstr ""
 
@@ -5081,23 +5199,23 @@ msgstr ""
 msgid "{0}: row {1}: the rate must be between 0 and 100"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:787
-msgid "{0}: the hotel answered a question"
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:803
+msgid "{0}: the client answered a question"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:369
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:377
 msgid "{0}: your quote was awarded"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:371
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:379
 msgid "{0}: your quote was not selected"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:785
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:801
 msgid "{0}: your site visit request was answered"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:224
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:229
 msgid "{0}: {1} is below the minimum order of {2}"
 msgstr ""
 

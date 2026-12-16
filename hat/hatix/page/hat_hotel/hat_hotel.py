@@ -10,6 +10,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
+from hat.clients import is_client
 from hat.hatix.doctype.hat_listing.hat_listing import STAFF_ROLES, get_user_hotel
 from hat.hatix.doctype.hat_quote_request.hat_quote_request import (
 	get_user_distributors,
@@ -34,9 +35,11 @@ def get_hotel(hotel: str) -> dict:
 			"mobile_no",
 			"website",
 			"primary_address",
+			"hat_client_sector",
 			"hat_star_rating",
 			"hat_hotel_type",
 			"hat_number_of_rooms",
+			"hat_seats",
 			"hat_city",
 			"hat_latitude",
 			"hat_longitude",
@@ -58,15 +61,15 @@ def get_hotel(hotel: str) -> dict:
 
 def check_access(hotel):
 	"""Return the distributors to show dealings for (None: everyone's, for staff and the hotel)."""
-	if frappe.db.get_value("Customer", hotel, "customer_group") != "Hotel":
-		frappe.throw(_("{0} is not a hotel").format(hotel), frappe.DoesNotExistError)
+	if not is_client(hotel):
+		frappe.throw(_("{0} is not a client").format(hotel), frappe.DoesNotExistError)
 	roles = set(frappe.get_roles())
 	if roles & STAFF_ROLES or ("Hotel" in roles and get_user_hotel() == hotel):
 		return None
 	if "Distributor" in roles:
 		# Every hotel is open to distributors; the dealings are only their own.
 		return get_user_distributors(frappe.session.user)
-	frappe.throw(_("You cannot see this hotel"), frappe.PermissionError)
+	frappe.throw(_("You cannot see this client"), frappe.PermissionError)
 
 
 def get_dealings(hotel, distributors):

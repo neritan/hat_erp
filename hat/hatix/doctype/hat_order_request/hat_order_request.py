@@ -6,6 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt, today
 
+from hat.clients import check_serves, validate_client
 from hat.commission import clear_line_commissions, set_line_commissions
 from hat.hatix.doctype.hat_partnership.hat_partnership import (
 	get_active_partnership,
@@ -27,6 +28,8 @@ class HATOrderRequest(Document):
 			HATOrderRequestItem,
 		)
 
+		client_sector: DF.Link | None
+		client_type: DF.Link | None
 		commission_amount: DF.Currency
 		commission_type: DF.Data | None
 		delivery_address: DF.Link | None
@@ -51,9 +54,11 @@ class HATOrderRequest(Document):
 	_DOCTYPE_NAME = "HAT Order Request"
 
 	def validate(self):
-		validate_party_group("Customer", self.hotel, "Hotel")
+		validate_client(self.hotel)
 		validate_party_group("Supplier", self.distributor, "Distributor")
 		if self.status == "Draft" or (self.status == "Sent" and self.has_value_changed("status")):
+			if not self.quote:  # a quote's distributor already received the client's request
+				check_serves(self.distributor, self.hotel)
 			self.validate_listings()
 		self.calculate_totals()
 		self.set_partnership_and_commission()

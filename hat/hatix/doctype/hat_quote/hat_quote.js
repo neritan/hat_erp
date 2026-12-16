@@ -44,7 +44,9 @@ frappe.ui.form.on("HAT Quote", {
 		const deadline = frappe.datetime.str_to_user(frm.doc.quote_deadline);
 		const intro = {
 			Draft: [
-				__("Draft: the hotel sees your quote once you submit it. Due by {0}.", [deadline]),
+				__("Draft: the client sees your quote once you submit it. Due by {0}.", [
+					deadline,
+				]),
 				"yellow",
 			],
 			Submitted: [
@@ -52,7 +54,7 @@ frappe.ui.form.on("HAT Quote", {
 				"blue",
 			],
 			Awarded: [__("Awarded: an order was sent to you for the products you won."), "green"],
-			"Not Awarded": [__("The hotel chose other quotes this time."), "gray"],
+			"Not Awarded": [__("The client chose other quotes this time."), "gray"],
 		}[status];
 		if (intro) frm.set_intro(intro[0], intro[1]);
 		frm.set_df_property("items", "read_only", ["Draft", "Submitted"].includes(status) ? 0 : 1);
@@ -184,7 +186,7 @@ function add_variant(frm) {
 				fieldtype: "Data",
 				label: __("Variant"),
 				reqd: 1,
-				description: __("Brand, pack size… as the hotel will see it"),
+				description: __("Brand, pack size… as the client will see it"),
 			},
 			{ fieldname: "rate", fieldtype: "Currency", label: __("Rate"), reqd: 1 },
 			{ fieldname: "remarks", fieldtype: "Small Text", label: __("Remarks") },

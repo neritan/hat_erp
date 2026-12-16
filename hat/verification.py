@@ -182,7 +182,7 @@ def expire_verifications():
 		notify(
 			users_of("Supplier", [supplier.name]),
 			request,
-			_("Your {0} badge has expired. Your listings are hidden from hotels until you renew it.").format(
+			_("Your {0} badge has expired. Your listings are hidden from clients until you renew it.").format(
 				badge
 			),
 		)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hatix Marketplace VERSION\n"
 "Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 16:45+0000\n"
+"POT-Creation-Date: 2026-12-16 11:30+0000\n"
 "PO-Revision-Date: 2026-12-15 11:46+0000\n"
 "Last-Translator: neritan.milaqi@gmail.com\n"
 "Language: sq\n"
@@ -31,7 +31,7 @@ msgstr "1 ofertë"
 msgid "1 other offer"
 msgstr "1 ofertë tjetër"
 
-#: hat/public/js/hat.bundle.js:1051
+#: hat/public/js/hat.bundle.js:1053
 msgid "1 rating"
 msgstr "1 vlerësim"
 
@@ -67,34 +67,39 @@ msgstr ""
 "Shporta që nuk ndryshohet nga askush për {0} ditë zbrazet. Kjo zbrazet më "
 "{1}."
 
-#. Description of the 'Discount' (Section Break) field in DocType 'HAT Listing'
-#: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid ""
-"A discount for every hotel, e.g. a promotion. It ends on the end date or "
-"after the number of units, whichever comes first. A hotel with a partnership"
-" gets the bigger of the two discounts."
-msgstr ""
-"Zbritje për çdo hotel, p.sh. një promocion. Mbaron në datën e mbarimit ose "
-"pas numrit të njësive, cilado vjen e para. Hoteli me partneritet merr "
-"zbritjen më të madhe nga të dyja."
-
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:337
-msgid "A distributor"
-msgstr "Një distributor"
-
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:114
-msgid "A distributor can't be removed once the request is published"
-msgstr "Një distributor nuk mund të hiqet pasi kërkesa është publikuar"
-
 #. Description of the 'Empty unused carts after (days)' (Int) field in DocType
 #. 'HAT Settings'
 #: hat/hatix/doctype/hat_settings/hat_settings.json
 msgid ""
-"A hotel's cart is emptied when nobody at the hotel has changed it for this "
-"many days. 0 keeps carts forever."
+"A client's cart is emptied when nobody at that client has changed it for "
+"this many days. 0 keeps carts forever."
 msgstr ""
-"Shporta e një hoteli zbrazet kur askush në hotel nuk e ka ndryshuar për kaq "
-"ditë. 0 i mban shportat përgjithmonë."
+"Shporta e një klienti zbrazet kur askush te ai klient nuk e ka ndryshuar për"
+" kaq ditë. 0 i mban shportat përgjithmonë."
+
+#. Description of the 'Discount' (Section Break) field in DocType 'HAT Listing'
+#: hat/hatix/doctype/hat_listing/hat_listing.json
+msgid ""
+"A discount for every client, e.g. a promotion. It ends on the end date or "
+"after the number of units, whichever comes first. A client with a "
+"partnership gets the bigger of the two discounts."
+msgstr ""
+"Zbritje për çdo klient, p.sh. një promocion. Mbaron në datën e mbarimit ose "
+"pas numrit të njësive, cilado vjen e para. Klienti me partneritet merr "
+"zbritjen më të madhe nga të dyja."
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:338
+msgid "A distributor"
+msgstr "Një distributor"
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:119
+msgid "A distributor can't be removed once the request is published"
+msgstr "Një distributor nuk mund të hiqet pasi kërkesa është publikuar"
+
+#. Description of the 'Sector' (Data) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "A kind of client business, e.g. Hotel & Accommodation or Restaurant & Bar."
+msgstr "Një lloj biznesi klienti, p.sh. Hotel & Akomodim ose Restorant & Bar."
 
 #. Description of the 'Attachment' (Attach) field in DocType 'HAT Quote Request
 #. Part'
@@ -102,23 +107,23 @@ msgstr ""
 msgid "A photo, plan or document for this part"
 msgstr "Një foto, plan ose dokument për këtë pjesë"
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:88
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:97
 msgid "A {0} named {1} already exists."
 msgstr "Ekziston tashmë një {0} me emrin {1}."
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:59
+#: hat/hatix/doctype/hat_quote/hat_quote.py:61
 msgid "A {0} quote cannot be changed"
 msgstr "Oferta {0} nuk mund të ndryshohet"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:258
+#: hat/hatix/doctype/hat_quote/hat_quote.py:260
 msgid "A {0} quote cannot be withdrawn"
 msgstr "Oferta {0} nuk mund të tërhiqet"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:210
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:218
 msgid "A {0} request cannot be cancelled"
 msgstr "Kërkesa {0} nuk mund të anulohet"
 
-#: hat/public/js/hat.bundle.js:509
+#: hat/public/js/hat.bundle.js:511
 msgid "About this distributor and reviews"
 msgstr "Rreth këtij distributori dhe vlerësimet"
 
@@ -146,8 +151,8 @@ msgid "Accepted Terms On"
 msgstr "Kushtet u pranuan më"
 
 #: hat/hatix/doctype/hat_quote/hat_quote.js:40
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:45
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:55
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:46
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:56
 msgid "Actions"
 msgstr "Veprime"
 
@@ -161,7 +166,7 @@ msgstr "Aktiv"
 msgid "Active Partnerships"
 msgstr "Partneritete aktive"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:192
+#: hat/hatix/doctype/hat_quote/hat_quote.js:194
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:592
 msgid "Add"
 msgstr "Shto"
@@ -172,43 +177,43 @@ msgid "Add Tags"
 msgstr "Shto etiketa"
 
 #: hat/hatix/doctype/hat_quote/hat_quote.js:33
-#: hat/hatix/doctype/hat_quote/hat_quote.js:149
+#: hat/hatix/doctype/hat_quote/hat_quote.js:151
 msgid "Add Variant"
 msgstr "Shto variant"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:58
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:62
 msgid "Add at least one part to the project"
 msgstr "Shtoni të paktën një pjesë në projekt"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:64
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:68
 msgid "Add at least one product"
 msgstr "Shtoni të paktën një produkt"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:296
+#: hat/hatix/doctype/hat_listing/hat_listing.py:297
 msgid "Add at least one quantity range with its price"
 msgstr "Shtoni të paktën një interval sasie me çmimin e tij"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:131
+#: hat/hatix/doctype/hat_listing/hat_listing.py:132
 msgid "Add at most {0} more pictures"
 msgstr "Shtoni edhe më së shumti {0} foto"
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:30
 #: hat/hatix/doctype/hat_listing/hat_listing.js:31
 #: hat/hatix/doctype/hat_listing/hat_listing_list.js:33
-#: hat/public/js/hat.bundle.js:309
+#: hat/public/js/hat.bundle.js:311
 msgid "Add to Cart"
 msgstr "Shto në shportë"
 
-#: hat/public/js/hat.bundle.js:862
+#: hat/public/js/hat.bundle.js:864
 msgid "Add to Quote Request"
 msgstr "Shto në kërkesën për ofertë"
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:487
-#: hat/hatix/page/hat_product/hat_product.js:336 hat/public/js/hat.bundle.js:688
+#: hat/hatix/page/hat_product/hat_product.js:336 hat/public/js/hat.bundle.js:690
 msgid "Add to cart"
 msgstr "Shto në shportë"
 
-#: hat/public/js/hat.bundle.js:270
+#: hat/public/js/hat.bundle.js:272
 msgid "Add {0} to Cart"
 msgstr "Shto {0} në shportë"
 
@@ -216,11 +221,11 @@ msgstr "Shto {0} në shportë"
 msgid "Add {0} to your cart"
 msgstr "Shto {0} në shportën tuaj"
 
-#: hat/public/js/hat.bundle.js:318
+#: hat/public/js/hat.bundle.js:320
 msgid "Added to the cart ({0}). {1}"
 msgstr "U shtua në shportë ({0}). {1}"
 
-#: hat/public/js/hat.bundle.js:871
+#: hat/public/js/hat.bundle.js:873
 msgid "Added to {0}. Publish it when your list is ready."
 msgstr "U shtua te {0}. Publikojeni kur lista të jetë gati."
 
@@ -232,32 +237,36 @@ msgstr "Adresa"
 #. Label of the discount_percentage (Percent) field in DocType 'HAT
 #. Partnership'
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
-msgid "Agreed Discount for Hotel"
-msgstr "Zbritja e rënë dakord për hotelin"
+msgid "Agreed Discount for Client"
+msgstr "Zbritja e rënë dakord për klientin"
 
 #. Description of the 'NIPT' (Data) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
 msgid ""
 "Albanian tax number (NUIS) as typed on the website. Check it is active "
-"before approving. On approval it becomes the Tax ID of the hotel or "
+"before approving. On approval it becomes the Tax ID of the client or "
 "distributor."
 msgstr ""
 "Numri i NIPT-it siç është shkruar në faqe. Kontrolloni që të jetë aktiv para"
-" miratimit. Pas miratimit bëhet NIPT-i i hotelit ose i distributorit."
+" miratimit. Pas miratimit bëhet NIPT-i i klientit ose i distributorit."
 
 #: hat/hatix/page/hat_product/hat_product.js:236
 msgid "All offers for {0}"
 msgstr "Të gjitha ofertat për {0}"
 
-#: hat/public/js/hat.bundle.js:512
+#: hat/public/js/hat.bundle.js:514
 msgid "All products from this distributor"
 msgstr "Të gjitha produktet e këtij distributori"
 
-#: hat/public/js/hat.bundle.js:482 hat/public/js/hat.bundle.js:1397
+#: hat/public/js/hat.bundle.js:484 hat/public/js/hat.bundle.js:1405
 msgid "All regions"
 msgstr "Të gjitha rajonet"
 
-#: hat/public/js/hat.bundle.js:1502
+#: hat/public/js/hat.bundle.js:1411
+msgid "All sectors"
+msgstr "Të gjithë sektorët"
+
+#: hat/public/js/hat.bundle.js:1516
 msgid "All {0} products"
 msgstr "Të gjitha produktet e {0}"
 
@@ -270,17 +279,17 @@ msgstr "Alergjen"
 
 #. Label of the allergens_section (Section Break) field in DocType 'HAT
 #. Listing'
-#: hat/hatix/doctype/hat_listing/hat_listing.json hat/public/js/hat.bundle.js:544
-#: hat/public/js/hat.bundle.js:549
+#: hat/hatix/doctype/hat_listing/hat_listing.json hat/public/js/hat.bundle.js:546
+#: hat/public/js/hat.bundle.js:551
 msgid "Allergens"
 msgstr "Alergjenë"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1152
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1161
 msgid "Allergens declared"
 msgstr "Alergjenët e deklaruar"
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:84
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:91
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:93
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:100
 msgid "Already registered"
 msgstr "I regjistruar tashmë"
 
@@ -307,9 +316,9 @@ msgstr "Shuma"
 
 #. Label of the answer (Text) field in DocType 'HAT Quote Question'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:356
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:436
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:444
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:357
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:439
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:447
 msgid "Answer"
 msgstr "Përgjigju"
 
@@ -330,13 +339,8 @@ msgstr "Përgjigjur më"
 
 #. Description of the 'Remarks' (Small Text) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
-msgid "Anything else the hotel should know about this offer"
-msgstr "Çdo gjë tjetër që hoteli duhet të dijë për këtë ofertë"
-
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Apartments"
-msgstr "Apartamente"
+msgid "Anything else the client should know about this offer"
+msgstr "Çdo gjë tjetër që klienti duhet të dijë për këtë ofertë"
 
 #. Description of the 'Category' (Link) field in DocType 'HAT Category
 #. Commission'
@@ -346,7 +350,7 @@ msgid ""
 "own."
 msgstr "Vlen për këtë kategori dhe për çdo kategori nën të që nuk ka rreshtin e vet."
 
-#: hat/public/js/hat.bundle.js:200
+#: hat/public/js/hat.bundle.js:202
 msgid "Apply for {0}"
 msgstr "Apliko për {0}"
 
@@ -372,21 +376,21 @@ msgstr "Zona"
 
 #. Description of the 'Dietary Tag' (Data) field in DocType 'HAT Dietary Tag'
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
-msgid "As hotels see it on the listing, e.g. Vegan, Gluten-free, Halal."
-msgstr "Siç e shohin hotelet te produkti, p.sh. Vegan, Pa gluten, Hallall."
+msgid "As clients see it on the listing, e.g. Vegan, Gluten-free, Halal."
+msgstr "Siç e shohin klientët te produkti, p.sh. Vegan, Pa gluten, Hallall."
 
 #. Description of the 'Certification' (Data) field in DocType 'HAT
 #. Certification'
 #: hat/hatix/doctype/hat_certification/hat_certification.json
-msgid "As hotels will see it on the badge, e.g. EU Organic, HACCP, CE Marking"
-msgstr "Siç do ta shohin hotelet te distinktivi, p.sh. EU Organic, HACCP, CE Marking"
+msgid "As clients will see it on the badge, e.g. EU Organic, HACCP, CE Marking"
+msgstr "Siç do ta shohin klientët te distinktivi, p.sh. EU Organic, HACCP, CE Marking"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:230
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:231
 msgid "As requested"
 msgstr "Siç është kërkuar"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:368
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:429
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:369
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:432
 msgid "Ask a Question"
 msgstr "Bëj një pyetje"
 
@@ -396,8 +400,8 @@ msgstr "Bëj një pyetje"
 msgid "Ask all distributors of this category for a price"
 msgstr "Kërkoji çmim të gjithë distributorëve të kësaj kategorie"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:373
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:429
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:374
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:432
 msgid "Ask for a Site Visit"
 msgstr "Kërko një vizitë në vend"
 
@@ -406,7 +410,7 @@ msgstr "Kërko një vizitë në vend"
 msgid "Asked By"
 msgstr "Pyetur nga"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1137
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1146
 msgid "At least one gallery picture"
 msgstr "Të paktën një foto në galeri"
 
@@ -425,7 +429,7 @@ msgstr "Atribut"
 msgid "Attribute Values"
 msgstr "Vlerat e atributit"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:219
+#: hat/hatix/doctype/hat_listing/hat_listing.py:220
 msgid "Attribute {0} is entered twice"
 msgstr "Atributi {0} është futur dy herë"
 
@@ -452,7 +456,7 @@ msgstr "Në dispozicion"
 msgid "Available only"
 msgstr "Vetëm në dispozicion"
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:66
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:88
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:95
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:136
 msgid "Average Order"
@@ -470,7 +474,7 @@ msgstr "Vlerësimi mesatar"
 msgid "Award"
 msgstr "Shpall fituesin"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:248
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:249
 msgid "Award & Send Orders"
 msgstr "Shpall fituesin dhe dërgo porositë"
 
@@ -478,7 +482,7 @@ msgstr "Shpall fituesin dhe dërgo porositë"
 #. Option for the 'Status' (Select) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:131
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:138
 msgid "Awarded"
 msgstr "Fituese"
 
@@ -518,7 +522,7 @@ msgstr "Çmimi fitues"
 #. Part'
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
 #: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:104
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:111
 msgid "Awarded To"
 msgstr "Fitues"
 
@@ -528,19 +532,19 @@ msgstr "Fitues"
 msgid "Awarded Variant"
 msgstr "Varianti fitues"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:395
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:403
 msgid "Awarded from quote request {0}"
 msgstr "Fituar nga kërkesa për ofertë {0}"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:89
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:90
 msgid "Awarded. Orders were sent to the selected distributors."
 msgstr "Fituesit u shpallën. Porositë u dërguan te distributorët e zgjedhur."
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:54
+#: hat/hatix/doctype/hat_quote/hat_quote.js:56
 msgid "Awarded: an order was sent to you for the products you won."
 msgstr "Fitues: ju u dërgua një porosi për produktet që fituat."
 
-#: hat/hatix/page/hat_product/hat_product.js:83 hat/public/js/hat.bundle.js:1350
+#: hat/hatix/page/hat_product/hat_product.js:83 hat/public/js/hat.bundle.js:1358
 msgid "Back to the Marketplace"
 msgstr "Kthehu te Marketplace"
 
@@ -549,13 +553,8 @@ msgstr "Kthehu te Marketplace"
 msgid "Badge Name"
 msgstr "Emri i distinktivit"
 
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Bar"
-msgstr "Bar"
-
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1147
-#: hat/public/js/hat.bundle.js:536
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1156
+#: hat/public/js/hat.bundle.js:538
 msgid "Barcode"
 msgstr "Barkodi"
 
@@ -571,7 +570,7 @@ msgid "Base Rate"
 msgstr "Çmimi bazë"
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:458
-#: hat/hatix/page/hat_product/hat_product.js:340 hat/public/js/hat.bundle.js:654
+#: hat/hatix/page/hat_product/hat_product.js:340 hat/public/js/hat.bundle.js:656
 msgid "Best price"
 msgstr "Çmimi më i mirë"
 
@@ -589,13 +588,8 @@ msgstr ""
 "Midis 0 dhe 1. Përqindja shumëzohet me (1 − koeficienti): 8% me 0.09 jep "
 "7.28%."
 
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Boutique Hotel"
-msgstr "Hotel butik"
-
 #. Label of the brand (Link) field in DocType 'HAT Listing'
-#: hat/hatix/doctype/hat_listing/hat_listing.json hat/public/js/hat.bundle.js:660
+#: hat/hatix/doctype/hat_listing/hat_listing.json hat/public/js/hat.bundle.js:662
 msgid "Brand"
 msgstr "Marka"
 
@@ -608,9 +602,9 @@ msgstr ""
 "Marka, paketimi… Plotësohet nga produkti; shkruajeni kur ofroni diçka që nuk"
 " e keni të listuar"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:187
-msgid "Brand, pack size… as the hotel will see it"
-msgstr "Marka, paketimi… siç do ta shohë hoteli"
+#: hat/hatix/doctype/hat_quote/hat_quote.js:189
+msgid "Brand, pack size… as the client will see it"
+msgstr "Marka, paketimi… siç do ta shohë klienti"
 
 #. Label of the brief (Text Editor) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
@@ -650,15 +644,15 @@ msgstr "Gradienti i butonit: fillim"
 msgid "Can Supply"
 msgstr "Mund ta furnizojë"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:505
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:508
 msgid "Cancel"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:50
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:51
 msgid "Cancel Request"
 msgstr "Anulo kërkesën"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:52
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:53
 msgid "Cancel this quote request?"
 msgstr "Të anulohet kjo kërkesë për ofertë?"
 
@@ -753,11 +747,11 @@ msgstr "Certifikata"
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid ""
 "Certificates of this product (organic, HACCP, Halal, CE…). Attach the "
-"document: hotels can open it, and Hatix verifies it. Missing a certification"
-" in the list? Ask Hatix."
+"document: clients can open it, and Hatix verifies it. Missing a "
+"certification in the list? Ask Hatix."
 msgstr ""
 "Certifikatat e këtij produkti (bio, HACCP, Hallall, CE…). Bashkëngjitni "
-"dokumentin: hotelet mund ta hapin dhe Hatix e verifikon. Mungon një "
+"dokumentin: klientët mund ta hapin dhe Hatix e verifikon. Mungon një "
 "certifikim në listë? Pyesni Hatix."
 
 #. Label of the certification_name (Data) field in DocType 'HAT Certification'
@@ -768,12 +762,12 @@ msgstr ""
 msgid "Certification"
 msgstr "Certifikim"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:274
+#: hat/hatix/doctype/hat_listing/hat_listing.py:275
 msgid "Certification {0} is entered twice"
 msgstr "Certifikimi {0} është futur dy herë"
 
 #. Label of the certifications_tab (Tab Break) field in DocType 'HAT Listing'
-#: hat/hatix/doctype/hat_listing/hat_listing.json hat/public/js/hat.bundle.js:726
+#: hat/hatix/doctype/hat_listing/hat_listing.json hat/public/js/hat.bundle.js:728
 msgid "Certifications"
 msgstr "Certifikime"
 
@@ -810,30 +804,30 @@ msgid "Chilled"
 msgstr "I ftohur"
 
 #: hat/hatix/page/hat_cart/hat_cart.js:60
-msgid "Choose a hotel to see its cart."
-msgstr "Zgjidhni një hotel për të parë shportën e tij."
+msgid "Choose a client to see its cart."
+msgstr "Zgjidhni një klient për të parë shportën e tij."
 
 #: hat/hatix/report/utils.py:29
 msgid "Choose a period of at most {0} days"
 msgstr "Zgjidhni një periudhë deri në {0} ditë"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:348
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:356
 msgid "Choose a quote for at least one product or part"
 msgstr "Zgjidhni një ofertë për të paktën një artikull ose pjesë"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:260
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:261
 msgid "Choose a quote for at least one product or part."
 msgstr "Zgjidhni një ofertë për të paktën një artikull ose pjesë."
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:326
+#: hat/hatix/doctype/hat_listing/hat_listing.py:327
 msgid "Choose an attribute from the list, e.g. Type, Weight or Flavour"
 msgstr "Zgjidhni një atribut nga lista, p.sh. Lloji, Pesha ose Shija"
 
-#: hat/website/__init__.py:176
-msgid "Choose hotel or distributor."
-msgstr "Zgjidhni hotel ose distributor."
+#: hat/website/__init__.py:180
+msgid "Choose client or distributor."
+msgstr "Zgjidhni klient ose distributor."
 
-#: hat/users.py:55
+#: hat/users.py:57
 msgid "Choose the {0} that {1} belongs to."
 msgstr "Zgjidhni {0} ku bën pjesë {1}."
 
@@ -848,7 +842,96 @@ msgstr "Qyteti"
 msgid "Clear all filters"
 msgstr "Hiq të gjitha filtrat"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:43
+#. Label of the hotel (Link) field in DocType 'HAT Distributor Rating'
+#. Option for the 'Join As' (Select) field in DocType 'HAT Join Request'
+#. Label of the hotel_section (Section Break) field in DocType 'HAT Join
+#. Request'
+#. Label of the customer (Link) field in DocType 'HAT Join Request'
+#. Label of the hotel (Link) field in DocType 'HAT Listing View'
+#. Label of the hotel (Link) field in DocType 'HAT Order Request'
+#. Label of the hotel (Link) field in DocType 'HAT Partnership'
+#. Label of the hotel (Link) field in DocType 'HAT Quote'
+#. Label of the hotel (Link) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/page/hat_cart/hat_cart.js:33 hat/hatix/page/hat_hotel/hat_hotel.js:8
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:19
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:64
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:19
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:93
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:19
+#: hat/public/js/hat.bundle.js:277 hat/public/js/hat.bundle.js:855
+msgid "Client"
+msgstr "Klient"
+
+#. Label of the hotel_name (Data) field in DocType 'HAT Order Request'
+#. Label of the hotel_name (Data) field in DocType 'HAT Partnership'
+#. Label of the hotel_name (Data) field in DocType 'HAT Quote'
+#. Label of the hotel_name (Data) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Client Name"
+msgstr "Emri i klientit"
+
+#. Label of the client_sector (Link) field in DocType 'HAT Order Request'
+#. Label of the client_sector (Link) field in DocType 'HAT Quote'
+#. Label of the client_sector (Link) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Client Sector"
+msgstr "Sektori i klientit"
+
+#. Label of the client_type (Link) field in DocType 'HAT Order Request'
+#. Label of the client_type (Link) field in DocType 'HAT Quote'
+#. Label of the client_type (Link) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Client Type"
+msgstr "Lloji i klientit"
+
+#. Label of a Sidebar Item
+#. Label of a number card in the Hatix Workspace
+#. Label of a shortcut in the Hatix Workspace
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/doctype/hat_listing/hat_listing.js:154
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:136
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:92
+#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
+#: hat/workspace_sidebar/hatix.json
+msgid "Clients"
+msgstr "Klientët"
+
+#. Description of the 'Customer Group' (Link) field in DocType 'HAT Client
+#. Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid ""
+"Clients of this sector are in this group, under Commercial. Hatix sets it "
+"from the sector."
+msgstr ""
+"Klientët e këtij sektori janë në këtë grup, nën Commercial. Hatix e vendos "
+"nga sektori."
+
+#. Description of the 'Has Seats' (Check) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Clients of this sector give their number of seats (or guests)."
+msgstr "Klientët e këtij sektori japin numrin e vendeve ulëse (ose të të ftuarve)."
+
+#. Description of the 'Has Stars and Rooms' (Check) field in DocType 'HAT
+#. Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Clients of this sector give their star rating and number of rooms."
+msgstr "Klientët e këtij sektori japin numrin e yjeve dhe të dhomave."
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:44
 msgid "Close"
 msgstr "Mbyll"
 
@@ -859,7 +942,7 @@ msgstr "Mbyll"
 msgid "Closed"
 msgstr "Mbyllur"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:84
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:85
 msgid "Closed for new quotes. Compare and award the quotes received ({0})."
 msgstr ""
 "Mbyllur për oferta të reja. Krahasoni dhe shpallni fituesit e ofertave të "
@@ -867,7 +950,7 @@ msgstr ""
 
 #. Label of the comment (Small Text) field in DocType 'HAT Distributor Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/public/js/hat.bundle.js:962
+#: hat/public/js/hat.bundle.js:964
 msgid "Comment"
 msgstr "Koment"
 
@@ -921,7 +1004,7 @@ msgstr "Komision për porosi"
 #. Label of the communication (Rating) field in DocType 'HAT Distributor
 #. Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/public/js/hat.bundle.js:955 hat/public/js/hat.bundle.js:1405
+#: hat/public/js/hat.bundle.js:957 hat/public/js/hat.bundle.js:1419
 msgid "Communication"
 msgstr "Komunikimi"
 
@@ -929,12 +1012,12 @@ msgstr "Komunikimi"
 msgid "Compact list"
 msgstr "Listë kompakte"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:38
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:39
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:40
 msgid "Compare & Award"
 msgstr "Krahaso dhe shpall fituesin"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:245
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:246
 msgid "Compare quotes: {0}"
 msgstr "Krahaso ofertat: {0}"
 
@@ -944,11 +1027,11 @@ msgstr "Produktet e plota shfaqen të parat në Marketplace."
 
 #. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
-#: hat/public/js/hat.bundle.js:1257
+#: hat/public/js/hat.bundle.js:1265
 msgid "Completed"
 msgstr "Përfunduar"
 
-#: hat/public/js/hat.bundle.js:1437
+#: hat/public/js/hat.bundle.js:1451
 msgid "Completed orders to rate"
 msgstr "Porosi të përfunduara për t’u vlerësuar"
 
@@ -980,7 +1063,7 @@ msgid "Contact Phone"
 msgstr "Telefoni i kontaktit"
 
 #. Label of the allergens (Table MultiSelect) field in DocType 'HAT Listing'
-#: hat/hatix/doctype/hat_listing/hat_listing.json hat/public/js/hat.bundle.js:546
+#: hat/hatix/doctype/hat_listing/hat_listing.json hat/public/js/hat.bundle.js:548
 msgid "Contains"
 msgstr "Përmban"
 
@@ -1022,7 +1105,7 @@ msgstr "Shteti"
 msgid "Country of Origin"
 msgstr "Vendi i origjinës"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1143
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1152
 msgid "Country of origin"
 msgstr "Vendi i origjinës"
 
@@ -1043,7 +1126,7 @@ msgstr ""
 "Të krijohet {0} {1} dhe një përdorues për {2}? Do të marrë një email për të "
 "vendosur fjalëkalimin."
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:92
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:99
 msgid "Created"
 msgstr "Krijuar"
 
@@ -1056,6 +1139,11 @@ msgstr "Krijuar më"
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:126
 msgid "Currency"
 msgstr "Monedha"
+
+#. Label of the customer_group (Link) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Customer Group"
+msgstr "Grupi i klientëve"
 
 #. Label of a Sidebar Item
 #. Label of a shortcut in the Hatix Workspace
@@ -1070,11 +1158,11 @@ msgstr "Aktivitetet ditore"
 #: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:65
-#: hat/public/js/hat.bundle.js:1269
+#: hat/public/js/hat.bundle.js:1277
 msgid "Date"
 msgstr "Data"
 
-#: hat/public/js/hat.bundle.js:431
+#: hat/public/js/hat.bundle.js:433
 msgid "Declared by the distributor"
 msgstr "Deklaruar nga distributori"
 
@@ -1089,11 +1177,11 @@ msgstr "Përqindja standarde e komisionit"
 msgid "Delivered"
 msgstr "Dorëzuar"
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:63
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:85
 msgid "Delivered / Completed"
 msgstr "Dorëzuar / Përfunduar"
 
-#: hat/public/js/hat.bundle.js:481 hat/public/js/hat.bundle.js:1396
+#: hat/public/js/hat.bundle.js:483 hat/public/js/hat.bundle.js:1404
 msgid "Delivers to"
 msgstr "Dorëzon në"
 
@@ -1102,16 +1190,16 @@ msgstr "Dorëzon në"
 msgid "Delivers to my region"
 msgstr "Dorëzon në rajonin tim"
 
-#: hat/public/js/hat.bundle.js:455 hat/public/js/hat.bundle.js:1379
+#: hat/public/js/hat.bundle.js:457 hat/public/js/hat.bundle.js:1387
 msgid "Delivers to your region"
 msgstr "Dorëzon në rajonin tuaj"
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:123
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:134
 msgid "Delivers to: {0}"
 msgstr "Dorëzon në: {0}"
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:135
-#: hat/public/js/hat.bundle.js:948 hat/public/js/hat.bundle.js:1404
+#: hat/public/js/hat.bundle.js:950 hat/public/js/hat.bundle.js:1418
 msgid "Delivery"
 msgstr "Dorëzimi"
 
@@ -1169,7 +1257,7 @@ msgstr "Dorëzimi nevojitet deri më"
 msgid "Description"
 msgstr "Përshkrimi"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1139
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1148
 msgid "Description of {0} characters or more"
 msgstr "Përshkrim me {0} karaktere ose më shumë"
 
@@ -1187,12 +1275,16 @@ msgid "Dietary Tag"
 msgstr "Etiketë diete"
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:154
-msgid "Different hotels that viewed it"
-msgstr "Hotele të ndryshme që e kanë parë"
+msgid "Different clients that viewed it"
+msgstr "Klientë të ndryshme që e kanë parë"
 
 #. Label of the disabled (Check) field in DocType 'HAT Certification'
+#. Label of the disabled (Check) field in DocType 'HAT Client Sector'
+#. Label of the disabled (Check) field in DocType 'HAT Client Type'
 #. Label of the disabled (Check) field in DocType 'HAT Dietary Tag'
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 msgid "Disabled"
 msgstr "Çaktivizuar"
@@ -1222,6 +1314,8 @@ msgstr "Zbritje %"
 #. Label of the distributor (Link) field in DocType 'HATix Verification
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
@@ -1234,12 +1328,12 @@ msgstr "Zbritje %"
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
 #: hat/hatix/page/hat_distributor/hat_distributor.js:8
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:169
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:26
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:42
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:5
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:103
-#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:26
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:42
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:84
-#: hat/public/js/hat.bundle.js:739 hat/public/js/hat.bundle.js:1269
+#: hat/public/js/hat.bundle.js:741 hat/public/js/hat.bundle.js:1277
 msgid "Distributor"
 msgstr "Distributor"
 
@@ -1289,14 +1383,14 @@ msgstr "Verifikimi i distributorit"
 #. Label of a shortcut in the Hatix Workspace
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:68
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:90
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:170
 #: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
 #: hat/workspace_sidebar/hatix.json
 msgid "Distributors"
 msgstr "Distributorë"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:486
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:489
 msgid "Distributors per product or part"
 msgstr "Distributorë për çdo artikull ose pjesë"
 
@@ -1345,13 +1439,13 @@ msgstr "Dokumentet u pranuan"
 msgid "Draft"
 msgstr "Draft"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:69
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:70
 msgid "Draft: distributors see it once you publish."
 msgstr "Draft: distributorët e shohin pasi ta publikoni."
 
 #: hat/hatix/doctype/hat_quote/hat_quote.js:47
-msgid "Draft: the hotel sees your quote once you submit it. Due by {0}."
-msgstr "Draft: hoteli e sheh ofertën tuaj pasi ta dorëzoni. Afati: {0}."
+msgid "Draft: the client sees your quote once you submit it. Due by {0}."
+msgstr "Draft: klienti e sheh ofertën tuaj pasi ta dorëzoni. Afati: {0}."
 
 #. Description of the 'Value' (Data) field in DocType 'HAT Listing Attribute'
 #: hat/hatix/doctype/hat_listing_attribute/hat_listing_attribute.json
@@ -1362,7 +1456,7 @@ msgstr "P.sh. Burger Plus, 92 g, Fistik."
 msgid "Edit and send again"
 msgstr "Ndrysho dhe dërgo përsëri"
 
-#: hat/public/js/hat.bundle.js:1389
+#: hat/public/js/hat.bundle.js:1397
 msgid "Edit your review"
 msgstr "Ndryshoni vlerësimin tuaj"
 
@@ -1386,7 +1480,7 @@ msgstr "Zbraz shportat e papërdorura pas (ditësh)"
 msgid "End Date"
 msgstr "Data e mbarimit"
 
-#: hat/hatix/doctype/hat_partnership/hat_partnership.py:43
+#: hat/hatix/doctype/hat_partnership/hat_partnership.py:45
 msgid "End Date cannot be before Start Date"
 msgstr "Data e mbarimit nuk mund të jetë para datës së fillimit"
 
@@ -1395,33 +1489,33 @@ msgstr "Data e mbarimit nuk mund të jetë para datës së fillimit"
 msgid "Ends On"
 msgstr "Mbaron më"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:205
+#: hat/hatix/doctype/hat_quote/hat_quote.py:207
 msgid "Enter a price for at least one product or part you can supply"
 msgstr "Vendosni një çmim për të paktën një artikull ose pjesë që mund të furnizoni"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:119
+#: hat/hatix/doctype/hat_listing/hat_listing.py:120
 msgid "Enter a price, or set Price Type to Price on Request"
 msgstr "Vendosni një çmim, ose zgjidhni Lloji i çmimit: Çmim me kërkesë"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:200
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:205
 msgid "Enter a rate for item rows {0} before the request is quoted"
 msgstr "Vendosni çmimin për rreshtat e artikujve {0} para se kërkesa të marrë ofertë"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:351
+#: hat/hatix/doctype/hat_listing/hat_listing.py:352
 msgid "Enter a value for {0}"
 msgstr "Vendosni një vlerë për {0}"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:199
+#: hat/hatix/doctype/hat_quote/hat_quote.py:201
 msgid "Enter the price for the whole project, or untick Only as a Whole"
 msgstr "Vendosni çmimin për të gjithë projektin, ose hiqni shenjën nga Vetëm i plotë"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:192
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:193
 msgid "Every part to one distributor, at its price for the whole project"
 msgstr "Të gjitha pjesët te një distributor, me çmimin e tij për të gjithë projektin"
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:126
-msgid "Everything hotels look for is there."
-msgstr "Gjithçka që kërkojnë hotelet është aty."
+msgid "Everything clients look for is there."
+msgstr "Gjithçka që kërkojnë klientët është aty."
 
 #: hat/hatix/page/hat_cart/hat_cart.js:98
 msgid "Excluding VAT. One order is sent to each distributor."
@@ -1433,9 +1527,9 @@ msgstr "Pa TVSH. Çdo distributori i dërgohet një porosi."
 msgid "Expired"
 msgstr "Skaduar"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:288
-msgid "Expired, so not shown to hotels: {0}"
-msgstr "I skaduar, prandaj nuk u shfaqet hoteleve: {0}"
+#: hat/hatix/doctype/hat_listing/hat_listing.py:289
+msgid "Expired, so not shown to clients: {0}"
+msgstr "I skaduar, prandaj nuk u shfaqet klientëve: {0}"
 
 #. Label of the facts_tab (Tab Break) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
@@ -1473,7 +1567,7 @@ msgstr "Plotësohet nga distributori kur jep ofertën"
 msgid "Filter"
 msgstr "Filtër"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:815
+#: hat/hatix/doctype/hat_listing/hat_listing.py:816
 msgid "Filters can only be on listings"
 msgstr "Filtrat mund të jenë vetëm te produktet"
 
@@ -1482,7 +1576,7 @@ msgstr "Filtrat mund të jenë vetëm te produktet"
 msgid "First Name"
 msgstr "Emri"
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:99
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:106
 msgid "First Quote After (Hours)"
 msgstr "Oferta e parë pas (orësh)"
 
@@ -1569,18 +1663,18 @@ msgid "General"
 msgstr "Të përgjithshme"
 
 #: hat/public/js/hat.bundle.js:199
-msgid "Get the {0} badge to publish your listings and to be seen by hotels."
+msgid "Get the {0} badge to publish your listings and to be seen by clients."
 msgstr ""
 "Merrni distinktivin {0} për të publikuar produktet tuaja dhe për t’u parë "
-"nga hotelet."
+"nga klientët."
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:166
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:178
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:257
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:275
 msgid "Give a reason."
 msgstr "Jepni një arsye."
 
-#: hat/public/js/hat.bundle.js:969 hat/reviews.py:48
+#: hat/public/js/hat.bundle.js:971 hat/reviews.py:48
 msgid "Give at least one star"
 msgstr "Jepni të paktën një yll"
 
@@ -1625,6 +1719,16 @@ msgstr "Komisioni i kategorisë HAT"
 #: hat/hatix/doctype/hat_certification/hat_certification.json
 msgid "HAT Certification"
 msgstr "Certifikim HAT"
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "HAT Client Sector"
+msgstr "Sektori i klientit HAT"
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+msgid "HAT Client Type"
+msgstr "Lloji i klientit HAT"
 
 #. Label of the commission_section (Section Break) field in DocType 'HAT Order
 #. Request'
@@ -1766,6 +1870,11 @@ msgid "HAT Quote Request Part"
 msgstr "Pjesë e kërkesës HAT"
 
 #. Name of a DocType
+#: hat/hatix/doctype/hat_sector_served/hat_sector_served.json
+msgid "HAT Sector Served"
+msgstr "Sektor i shërbyer HAT"
+
+#. Name of a DocType
 #: hat/hatix/doctype/hat_settings/hat_settings.json
 msgid "HAT Settings"
 msgstr "Cilësimet HAT"
@@ -1773,6 +1882,8 @@ msgstr "Cilësimet HAT"
 #. Name of a role
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
@@ -1803,6 +1914,16 @@ msgstr "Kërkesë verifikimi HATix"
 msgid "Has Image"
 msgstr "Ka foto"
 
+#. Label of the has_seats (Check) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Has Seats"
+msgstr "Ka vende ulëse"
+
+#. Label of the has_stars_rooms (Check) field in DocType 'HAT Client Sector'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+msgid "Has Stars and Rooms"
+msgstr "Ka yje dhe dhoma"
+
 #. Label of a Desktop Icon
 #. Title of a Sidebar
 #. Name of a Workspace
@@ -1823,7 +1944,7 @@ msgstr "Komisioni Hatix"
 msgid "Hatix Daily Activities"
 msgstr "Aktivitetet ditore Hatix"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1232
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1241
 msgid "Hatix Marketplace"
 msgstr "Hatix Marketplace"
 
@@ -1884,73 +2005,31 @@ msgid "Home"
 msgstr "Kreu"
 
 #. Name of a role
-#. Label of the hotel (Link) field in DocType 'HAT Distributor Rating'
-#. Option for the 'Join As' (Select) field in DocType 'HAT Join Request'
-#. Label of the hotel_section (Section Break) field in DocType 'HAT Join
-#. Request'
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#. Label of the customer (Link) field in DocType 'HAT Join Request'
-#. Label of the hotel (Link) field in DocType 'HAT Listing View'
-#. Label of the hotel (Link) field in DocType 'HAT Order Request'
-#. Label of the hotel (Link) field in DocType 'HAT Partnership'
-#. Label of the hotel (Link) field in DocType 'HAT Quote'
-#. Label of the hotel (Link) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
-#: hat/hatix/doctype/hat_partnership/hat_partnership.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/page/hat_cart/hat_cart.js:33 hat/hatix/page/hat_hotel/hat_hotel.js:8
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:19
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:60
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:19
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:90
-#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:19
-#: hat/public/js/hat.bundle.js:275 hat/public/js/hat.bundle.js:853
 msgid "Hotel"
 msgstr "Hotel"
 
-#. Label of the hotel_name (Data) field in DocType 'HAT Order Request'
-#. Label of the hotel_name (Data) field in DocType 'HAT Partnership'
-#. Label of the hotel_name (Data) field in DocType 'HAT Quote'
-#. Label of the hotel_name (Data) field in DocType 'HAT Quote Request'
-#: hat/hatix/doctype/hat_order_request/hat_order_request.json
-#: hat/hatix/doctype/hat_partnership/hat_partnership.json
-#: hat/hatix/doctype/hat_quote/hat_quote.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-msgid "Hotel Name"
-msgstr "Emri i hotelit"
-
-#. Label of a Sidebar Item
-#. Label of a number card in the Hatix Workspace
-#. Label of a shortcut in the Hatix Workspace
-#. Label of a Workspace Sidebar Item
-#: hat/hatix/doctype/hat_listing/hat_listing.js:154
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:114
-#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:92
-#: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
-#: hat/workspace_sidebar/hatix.json
-msgid "Hotels"
-msgstr "Hotele"
-
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:149
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:156
 msgid "Hours to First Quote"
 msgstr "Orë deri te oferta e parë"
 
 #. Description of the 'Completeness' (Percent) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid ""
-"How complete the listing is for hotels. Complete listings come first on the "
-"marketplace."
+"How complete the listing is for clients. Complete listings come first on the"
+" marketplace."
 msgstr ""
-"Sa i plotë është produkti për hotelet. Produktet e plota shfaqen të parat në"
-" Marketplace."
+"Sa i plotë është produkti për klientët. Produktet e plota shfaqen të parat "
+"në Marketplace."
 
 #. Description of the 'Grace Days after Expiry' (Int) field in DocType 'HAT
 #. Settings'
@@ -1965,10 +2044,10 @@ msgstr ""
 #. Description of the 'Pieces per Unit' (Int) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid ""
-"How many pieces one unit holds, e.g. 48 in a box. Hotels see the price per "
+"How many pieces one unit holds, e.g. 48 in a box. Clients see the price per "
 "piece."
 msgstr ""
-"Sa copë përmban një njësi, p.sh. 48 në një kuti. Hotelet shohin çmimin për "
+"Sa copë përmban një njësi, p.sh. 48 në një kuti. Klientët shohin çmimin për "
 "copë."
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:156
@@ -1976,7 +2055,7 @@ msgid "In carts"
 msgstr "Në shporta"
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:450
-#: hat/public/js/hat.bundle.js:652
+#: hat/public/js/hat.bundle.js:654
 msgid "In stock"
 msgstr "Në gjendje"
 
@@ -2003,7 +2082,7 @@ msgstr "Përfshin çmim me kërkesë"
 msgid "Insights"
 msgstr "Statistika"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1192
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1201
 msgid "Insights are for the distributor"
 msgstr "Statistikat janë për distributorin"
 
@@ -2012,7 +2091,7 @@ msgstr "Statistikat janë për distributorin"
 msgid "Issued By"
 msgstr "Lëshuar nga"
 
-#: hat/public/js/hat.bundle.js:428
+#: hat/public/js/hat.bundle.js:430
 msgid "Issued by {0}"
 msgstr "Lëshuar nga {0}"
 
@@ -2032,7 +2111,7 @@ msgstr "Grupi i artikujve"
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:94
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:101
 #: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
 msgid "Items"
 msgstr "Artikuj"
@@ -2088,11 +2167,11 @@ msgstr "30 ditët e fundit"
 msgid "Last Name"
 msgstr "Mbiemri"
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:69
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:91
 msgid "Last Request"
 msgstr "Kërkesa e fundit"
 
-#: hat/public/js/hat.bundle.js:1260 hat/public/js/hat.bundle.js:1455
+#: hat/public/js/hat.bundle.js:1268 hat/public/js/hat.bundle.js:1469
 msgid "Last request"
 msgstr "Kërkesa e fundit"
 
@@ -2100,8 +2179,8 @@ msgstr "Kërkesa e fundit"
 msgid "Lead Time (Days)"
 msgstr "Koha e dorëzimit (ditë)"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1142
-#: hat/hatix/page/hat_product/hat_product.js:380 hat/public/js/hat.bundle.js:667
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1151
+#: hat/hatix/page/hat_product/hat_product.js:380 hat/public/js/hat.bundle.js:669
 msgid "Lead time"
 msgstr "Koha e dorëzimit"
 
@@ -2113,18 +2192,18 @@ msgstr "Lëreni bosh për një vlerësim të përgjithshëm të distributorit"
 
 #. Description of the 'Where' (Data) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-msgid "Leave empty if it is at the hotel"
-msgstr "Lëreni bosh nëse është në hotel"
+msgid "Leave empty if it is at the client's own premises"
+msgstr "Lëreni bosh nëse është në ambientet e vetë klientit"
 
 #. Description of the 'Valid Until' (Date) field in DocType 'HAT Listing
 #. Certification'
 #: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
 msgid ""
 "Leave empty if the certificate doesn't expire. Expired certificates are not "
-"shown to hotels."
+"shown to clients."
 msgstr ""
 "Lëreni bosh nëse certifikata nuk skadon. Certifikatat e skaduara nuk u "
-"shfaqen hoteleve."
+"shfaqen klientëve."
 
 #. Description of the 'Category' (Link) field in DocType 'HAT Quote Request
 #. Part'
@@ -2151,7 +2230,7 @@ msgstr "Lidhjet dhe fokusi"
 #. Label of the listing (Link) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
 #: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
-#: hat/hatix/doctype/hat_quote/hat_quote.js:166
+#: hat/hatix/doctype/hat_quote/hat_quote.js:168
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 #: hat/hatix/page/hat_product/hat_product.js:376
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:87
@@ -2181,8 +2260,8 @@ msgstr "Produktet sipas kategorisë"
 msgid "Load more products"
 msgstr "Ngarko më shumë produkte"
 
-#: hat/hatix/page/hat_product/hat_product.js:72 hat/public/js/hat.bundle.js:1164
-#: hat/public/js/hat.bundle.js:1339
+#: hat/hatix/page/hat_product/hat_product.js:72 hat/public/js/hat.bundle.js:1166
+#: hat/public/js/hat.bundle.js:1347
 msgid "Loading…"
 msgstr "Duke u ngarkuar…"
 
@@ -2191,7 +2270,7 @@ msgstr "Duke u ngarkuar…"
 msgid "Logo"
 msgstr "Logo"
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:96
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:103
 msgid "Lowest Quote"
 msgstr "Oferta më e ulët"
 
@@ -2204,7 +2283,7 @@ msgstr "MOQ {0}"
 msgid "Main Picture"
 msgstr "Foto kryesore"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1136
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1145
 msgid "Main picture"
 msgstr "Foto kryesore"
 
@@ -2214,8 +2293,8 @@ msgstr "Foto kryesore"
 #: hat/hatix/page/hat_distributor/hat_distributor.js:25
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:8
 #: hat/hatix/page/hat_product/hat_product.js:29 hat/hatix/sidebar/hatix/hatix.json
-#: hat/hatix/workspace/hatix/hatix.json hat/public/js/hat.bundle.js:582
-#: hat/public/js/hat.bundle.js:897 hat/public/js/hat.bundle.js:900
+#: hat/hatix/workspace/hatix/hatix.json hat/public/js/hat.bundle.js:584
+#: hat/public/js/hat.bundle.js:899 hat/public/js/hat.bundle.js:902
 #: hat/workspace_sidebar/hatix.json
 msgid "Marketplace"
 msgstr "Marketplace"
@@ -2231,7 +2310,7 @@ msgstr "Produkti në Marketplace nga u porosit ky rresht"
 msgid "May Contain Traces"
 msgstr "Mund të përmbajë gjurmë"
 
-#: hat/public/js/hat.bundle.js:554
+#: hat/public/js/hat.bundle.js:556
 msgid "May contain traces"
 msgstr "Mund të përmbajë gjurmë"
 
@@ -2239,7 +2318,7 @@ msgstr "Mund të përmbajë gjurmë"
 #. Label of the message (Text) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:405
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:406
 msgid "Message"
 msgstr "Mesazh"
 
@@ -2252,7 +2331,7 @@ msgstr "Sasia minimale e porosisë"
 msgid "Minimum Qty"
 msgstr "Sasia minimale"
 
-#: hat/hatix/page/hat_product/hat_product.js:379 hat/public/js/hat.bundle.js:666
+#: hat/hatix/page/hat_product/hat_product.js:379 hat/public/js/hat.bundle.js:668
 msgid "Minimum order"
 msgstr "Porosia minimale"
 
@@ -2260,15 +2339,15 @@ msgstr "Porosia minimale"
 msgid "Minimum order reached"
 msgstr "Porosia minimale u arrit"
 
-#: hat/public/js/hat.bundle.js:485 hat/public/js/hat.bundle.js:1400
+#: hat/public/js/hat.bundle.js:487 hat/public/js/hat.bundle.js:1414
 msgid "Minimum order value"
 msgstr "Vlera minimale e porosisë"
 
-#: hat/public/js/hat.bundle.js:289
+#: hat/public/js/hat.bundle.js:291
 msgid "Minimum order: {0}"
 msgstr "Porosia minimale: {0}"
 
-#: hat/users.py:56
+#: hat/users.py:58
 msgid "Missing {0}"
 msgstr "Mungon {0}"
 
@@ -2292,7 +2371,7 @@ msgstr "Më të plotat"
 
 #. Label of the nipt (Data) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
-#: hat/website/__init__.py:182
+#: hat/website/__init__.py:186
 msgid "NIPT"
 msgstr "NIPT"
 
@@ -2302,7 +2381,7 @@ msgstr "NIPT"
 msgid "NIPT active in the business register (QKB)"
 msgstr "NIPT aktiv në regjistrin e biznesit (QKB)"
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:81
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:90
 msgid "NIPT {0} already belongs to {1}."
 msgstr "NIPT-i {0} i përket tashmë {1}."
 
@@ -2312,7 +2391,7 @@ msgstr "NIPT-i {0} i përket tashmë {1}."
 msgid "Name"
 msgstr "Emri"
 
-#: hat/public/js/hat.bundle.js:1301
+#: hat/public/js/hat.bundle.js:1309
 msgid "Needed by"
 msgstr "Nevojitet deri më"
 
@@ -2338,15 +2417,15 @@ msgstr "Mesazh i ri nga {0}: {1}"
 msgid "New order {order} from {hotel}"
 msgstr "Porosi e re {order} nga {hotel}"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:192
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:200
 msgid "New project from {0}: {1}"
 msgstr "Projekt i ri nga {0}: {1}"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:251
+#: hat/hatix/doctype/hat_quote/hat_quote.py:253
 msgid "New quote from {0} for {1}"
 msgstr "Ofertë e re nga {0} për {1}"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:194
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:202
 msgid "New quote request from {0}: {1}"
 msgstr "Kërkesë e re për ofertë nga {0}: {1}"
 
@@ -2354,7 +2433,7 @@ msgstr "Kërkesë e re për ofertë nga {0}: {1}"
 msgid "New request for quotation {order} from {hotel}"
 msgstr "Kërkesë e re për ofertë {order} nga {hotel}"
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:55
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:64
 msgid "New request to join as {0}: {1}"
 msgstr "Kërkesë e re për t’u anëtarësuar si {0}: {1}"
 
@@ -2366,7 +2445,7 @@ msgstr "Vlerësim i ri nga {hotel}: {stars}/5"
 msgid "No Category"
 msgstr "Pa kategori"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:181
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:182
 msgid "No category yet"
 msgstr "Ende pa kategori"
 
@@ -2374,7 +2453,7 @@ msgstr "Ende pa kategori"
 msgid "No longer available"
 msgstr "Nuk ofrohet më"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:167
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:172
 msgid "No longer available on the marketplace: {0}"
 msgstr "Nuk ofrohet më në Marketplace: {0}"
 
@@ -2391,7 +2470,7 @@ msgstr "Asnjë ofertë nuk ka të gjitha vlerat e zgjedhura."
 msgid "No other offers for {0}."
 msgstr "Nuk ka oferta të tjera për {0}."
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:154
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:166
 msgid ""
 "No outgoing email account is set up, so the welcome email can't be sent. "
 "Send {0} a password reset link once email works."
@@ -2404,20 +2483,20 @@ msgstr ""
 msgid "No products match these filters."
 msgstr "Asnjë produkt nuk përputhet me këta filtra."
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:387
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:388
 msgid "No questions yet."
 msgstr "Ende asnjë pyetje."
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:100
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:101
 msgid "No quotes have been submitted yet."
 msgstr "Ende nuk është dorëzuar asnjë ofertë."
 
-#: hat/hatix/page/hat_product/hat_product.js:329 hat/public/js/hat.bundle.js:452
-#: hat/public/js/hat.bundle.js:1046
+#: hat/hatix/page/hat_product/hat_product.js:329 hat/public/js/hat.bundle.js:454
+#: hat/public/js/hat.bundle.js:1048
 msgid "No ratings yet"
 msgstr "Ende pa vlerësime"
 
-#: hat/public/js/hat.bundle.js:1532
+#: hat/public/js/hat.bundle.js:1546
 msgid "No reviews yet."
 msgstr "Ende pa vlerësime."
 
@@ -2429,26 +2508,26 @@ msgstr ""
 "Ende pa variante të {0}. Shtoni atributet që e bëjnë ofertën tuaj të "
 "ndryshme, p.sh. Lloji, Pesha ose Shija."
 
-#: hat/public/js/hat.bundle.js:429
+#: hat/public/js/hat.bundle.js:431
 msgid "No. {0}"
 msgstr "Nr. {0}"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:470
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:473
 msgid "Nobody on Hatix supplies these yet, so no one will price them:"
 msgstr "Askush në Hatix nuk i furnizon ende këto, ndaj askush nuk do t'i vlerësojë:"
 
 #. Option for the 'Commission Type' (Select) field in DocType 'HAT Partnership'
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:289
-#: hat/public/js/hat.bundle.js:486 hat/public/js/hat.bundle.js:1401
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:290
+#: hat/public/js/hat.bundle.js:488 hat/public/js/hat.bundle.js:1415
 msgid "None"
 msgstr "Asnjë"
 
-#: hat/public/js/hat.bundle.js:544
+#: hat/public/js/hat.bundle.js:546
 msgid "None of the 14 allergens"
 msgstr "Asnjë nga 14 alergjenët"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:155
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:160
 msgid "None of the chosen distributors can receive requests yet"
 msgstr "Asnjë nga distributorët e zgjedhur nuk mund të marrë ende kërkesa"
 
@@ -2463,11 +2542,11 @@ msgstr "Jo fituese"
 msgid "Not allowed"
 msgstr "Nuk lejohet"
 
-#: hat/public/js/hat.bundle.js:550
+#: hat/public/js/hat.bundle.js:552
 msgid "Not declared: ask the distributor"
 msgstr "Nuk është deklaruar: pyesni distributorin"
 
-#: hat/public/js/hat.bundle.js:457 hat/public/js/hat.bundle.js:1381
+#: hat/public/js/hat.bundle.js:459 hat/public/js/hat.bundle.js:1389
 msgid "Not in your region"
 msgstr "Jo në rajonin tuaj"
 
@@ -2476,7 +2555,7 @@ msgstr "Jo në rajonin tuaj"
 msgid "Not needed"
 msgstr "Nuk nevojitet"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:639
+#: hat/hatix/doctype/hat_listing/hat_listing.py:640
 msgid "Not permitted to create products"
 msgstr "Nuk keni leje të krijoni artikuj"
 
@@ -2485,8 +2564,8 @@ msgid "Not placed, still in the cart"
 msgstr "Nuk u porosit, është ende në shportë"
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:89
-msgid "Not published: hotels don't see this listing on the marketplace yet."
-msgstr "Jo i publikuar: hotelet ende nuk e shohin këtë produkt në Marketplace."
+msgid "Not published: clients don't see this listing on the marketplace yet."
+msgstr "Jo i publikuar: klientët ende nuk e shohin këtë produkt në Marketplace."
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:194
 msgid ""
@@ -2496,7 +2575,7 @@ msgstr ""
 "Jo aktive: nuk ka filluar ende, ka mbaruar ose të gjitha njësitë e saj janë "
 "porositur."
 
-#: hat/public/js/hat.bundle.js:1460
+#: hat/public/js/hat.bundle.js:1474
 msgid "Not yet"
 msgstr "Ende jo"
 
@@ -2523,8 +2602,8 @@ msgstr "Shënime për distributorët"
 
 #. Label of the notes (Text) field in DocType 'HAT Quote'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
-msgid "Notes for the Hotel"
-msgstr "Shënime për hotelin"
+msgid "Notes for the Client"
+msgstr "Shënime për klientin"
 
 #: hat/hatix/page/hat_cart/hat_cart.js:272
 msgid "Notes for the distributors"
@@ -2564,7 +2643,7 @@ msgstr ""
 "Një nga 14 alergjenët që duhet të shfaqen në etiketat e ushqimeve "
 "(Rregullorja e BE-së 1169/2011), p.sh. Qumësht, Kikirikë."
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:168
+#: hat/hatix/doctype/hat_quote/hat_quote.js:170
 msgid "One of your listings of this product; leave empty to type the variant"
 msgstr ""
 "Një nga produktet tuaja për këtë artikull; lëreni bosh për të shkruar "
@@ -2586,7 +2665,7 @@ msgstr ""
 "ajo e rreshtit tjetër. E gjithë sasia e porositur merr çmimin e intervalit "
 "të saj."
 
-#: hat/users.py:44
+#: hat/users.py:46
 msgid "One structure per user"
 msgstr "Një strukturë për përdorues"
 
@@ -2599,23 +2678,23 @@ msgstr "Këtë mund ta bëjë vetëm stafi i Hatix."
 msgid "Only Without Image"
 msgstr "Vetëm pa foto"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:244
+#: hat/hatix/doctype/hat_quote/hat_quote.py:246
 msgid "Only a Draft quote can be submitted"
 msgstr "Vetëm një ofertë Draft mund të dorëzohet"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:133
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:138
 msgid "Only a Draft request can be published"
 msgstr "Vetëm një kërkesë Draft mund të publikohet"
 
 #: hat/reviews.py:21 hat/reviews.py:45
-msgid "Only a hotel can review a distributor"
-msgstr "Vetëm një hotel mund të vlerësojë një distributor"
+msgid "Only a client can review a distributor"
+msgstr "Vetëm një klient mund të vlerësojë një distributor"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:283
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:291
 msgid "Only an Open or Closed request can be awarded"
 msgstr "Vetëm një kërkesë e hapur ose e mbyllur mund të ketë fitues"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:202
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:210
 msgid "Only an Open request can be closed"
 msgstr "Vetëm një kërkesë e hapur mund të mbyllet"
 
@@ -2632,7 +2711,7 @@ msgstr ""
 msgid "Only as a Whole"
 msgstr "Vetëm i plotë"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:166
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:167
 msgid "Only as a whole"
 msgstr "Vetëm i plotë"
 
@@ -2640,7 +2719,7 @@ msgstr "Vetëm i plotë"
 msgid "Only completed order requests can be rated"
 msgstr "Vetëm kërkesat e përfunduara të porosisë mund të vlerësohen"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:125
+#: hat/hatix/doctype/hat_listing/hat_listing.py:126
 msgid ""
 "Only distributors with the {0} badge can publish listings. Untick Published "
 "to save it, and apply for the badge from the dashboard of {1}."
@@ -2654,10 +2733,10 @@ msgstr ""
 #. Option for the 'Send To' (Select) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:62
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:103
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:125
-#: hat/public/js/hat.bundle.js:1256
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:84
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:125
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:132
+#: hat/public/js/hat.bundle.js:1264
 msgid "Open"
 msgstr "Hapur"
 
@@ -2671,11 +2750,11 @@ msgstr "Kërkesa porosie të hapura"
 msgid "Open Quote Requests"
 msgstr "Kërkesa për ofertë të hapura"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:77
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:78
 msgid "Open for quotes until {0}. Quotes received: {1}."
 msgstr "E hapur për oferta deri më {0}. Oferta të marra: {1}."
 
-#: hat/public/js/hat.bundle.js:1298
+#: hat/public/js/hat.bundle.js:1306
 msgid "Open quote requests"
 msgstr "Kërkesa për ofertë të hapura"
 
@@ -2712,8 +2791,8 @@ msgstr "Opsionale. Distributorët e shohin"
 #. Description of the 'Price for the Whole Project' (Currency) field in DocType
 #. 'HAT Quote'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
-msgid "Optional: your price if the hotel gives you every part, excluding VAT"
-msgstr "Opsionale: çmimi juaj nëse hoteli ju jep të gjitha pjesët, pa TVSH"
+msgid "Optional: your price if the client gives you every part, excluding VAT"
+msgstr "Opsionale: çmimi juaj nëse klienti ju jep të gjitha pjesët, pa TVSH"
 
 #. Description of the 'Start Date' (Date) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
@@ -2728,13 +2807,13 @@ msgstr "Ose data e eventit"
 msgid "Order"
 msgstr "Porosi"
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:67
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:89
 msgid "Order Lines"
 msgstr "Rreshtat e porosisë"
 
 #. Label of the order_request (Link) field in DocType 'HAT Distributor Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/public/js/hat.bundle.js:1269
+#: hat/public/js/hat.bundle.js:1277
 msgid "Order Request"
 msgstr "Kërkesë porosie"
 
@@ -2743,12 +2822,12 @@ msgid "Order Request {0} has already been rated"
 msgstr "Kërkesa e porosisë {0} është vlerësuar tashmë"
 
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.py:66
-msgid "Order Request {0} is not between this hotel and distributor"
-msgstr "Kërkesa e porosisë {0} nuk është midis këtij hoteli dhe distributori"
+msgid "Order Request {0} is not between this client and distributor"
+msgstr "Kërkesa e porosisë {0} nuk është midis këtij klienti dhe distributori"
 
-#: hat/reviews.py:78
-msgid "Order Request {0} is not one of your hotel's"
-msgstr "Kërkesa e porosisë {0} nuk është e hotelit tuaj"
+#: hat/reviews.py:77
+msgid "Order Request {0} is not one of yours"
+msgstr "Kërkesa për porosi {0} nuk është e juaja"
 
 #. Label of a Sidebar Item
 #. Label of a shortcut in the Hatix Workspace
@@ -2783,12 +2862,12 @@ msgstr "Vlera e porosisë"
 msgid "Order only this"
 msgstr "Porosit vetëm këtë"
 
-#: hat/public/js/hat.bundle.js:1524
+#: hat/public/js/hat.bundle.js:1538
 msgid "Order rating"
 msgstr "Vlerësimi i porosisë"
 
-#: hat/public/js/hat.bundle.js:1253 hat/public/js/hat.bundle.js:1255
-#: hat/public/js/hat.bundle.js:1452
+#: hat/public/js/hat.bundle.js:1261 hat/public/js/hat.bundle.js:1263
+#: hat/public/js/hat.bundle.js:1466
 msgid "Order requests"
 msgstr "Kërkesa porosie"
 
@@ -2818,19 +2897,19 @@ msgstr "Porosia {0} është dërguar tashmë"
 #. Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
 msgid ""
-"Order: a rating of one completed order. Overall: the hotel's general review "
-"of the distributor (one per hotel)."
+"Order: a rating of one completed order. Overall: the client's general review"
+" of the distributor (one per client)."
 msgstr ""
 "Porosi: vlerësimi i një porosie të përfunduar. I përgjithshëm: vlerësimi i "
-"përgjithshëm i hotelit për distributorin (një për hotel)."
+"përgjithshëm i klientit për distributorin (një për klient)."
 
-#: hat/public/js/hat.bundle.js:1258 hat/public/js/hat.bundle.js:1453
+#: hat/public/js/hat.bundle.js:1266 hat/public/js/hat.bundle.js:1467
 msgid "Ordered"
 msgstr "Porositur"
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:65
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:80
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:91
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:87
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:102
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:113
 msgid "Ordered Value"
 msgstr "Vlera e porositur"
 
@@ -2845,18 +2924,18 @@ msgstr "Porosi"
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
 #: hat/workspace_sidebar/hatix.json
-msgid "Orders by Hotel"
-msgstr "Porositë sipas hotelit"
+msgid "Orders by Client"
+msgstr "Porositë sipas klientit"
 
 #: hat/hatix/page/hat_cart/hat_cart.js:300
 msgid "Orders placed"
 msgstr "Porosi të bëra"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:272
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:273
 msgid "Orders sent"
 msgstr "Porosi të dërguara"
 
-#: hat/public/js/hat.bundle.js:534
+#: hat/public/js/hat.bundle.js:536
 msgid "Origin"
 msgstr "Origjina"
 
@@ -2874,8 +2953,8 @@ msgid "Out of Stock"
 msgstr "Pa gjendje"
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:445
-#: hat/hatix/page/hat_product/hat_product.js:332 hat/public/js/hat.bundle.js:653
-#: hat/public/js/hat.bundle.js:1494
+#: hat/hatix/page/hat_product/hat_product.js:332 hat/public/js/hat.bundle.js:655
+#: hat/public/js/hat.bundle.js:1508
 msgid "Out of stock"
 msgstr "Pa gjendje"
 
@@ -2891,7 +2970,7 @@ msgstr "Rezultati"
 #. Option for the 'Review Type' (Select) field in DocType 'HAT Distributor
 #. Rating'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
-#: hat/public/js/hat.bundle.js:933
+#: hat/public/js/hat.bundle.js:935
 msgid "Overall"
 msgstr "I përgjithshëm"
 
@@ -2900,7 +2979,7 @@ msgstr "I përgjithshëm"
 msgid "Overall Rating"
 msgstr "Vlerësimi i përgjithshëm"
 
-#: hat/public/js/hat.bundle.js:1524
+#: hat/public/js/hat.bundle.js:1538
 msgid "Overall review"
 msgstr "Vlerësim i përgjithshëm"
 
@@ -2913,8 +2992,8 @@ msgstr "PDF ose JPG, deri në 10 MB. Mund ta hapni vetëm ju dhe stafi i Hatix."
 #. Description of the 'Documents' (Section Break) field in DocType 'HAT
 #. Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "PDF or picture. Hotels open them from the listing."
-msgstr "PDF ose foto. Hotelet i hapin nga produkti."
+msgid "PDF or picture. Clients open them from the listing."
+msgstr "PDF ose foto. Klientët i hapin nga produkti."
 
 #. Label of the fee_paid_on (Date) field in DocType 'HATix Verification
 #. Request'
@@ -2929,29 +3008,29 @@ msgstr "Paguar më"
 msgid "Part"
 msgstr "Pjesa"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:288
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:289
 msgid "Part or product"
 msgstr "Pjesë ose artikull"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:82
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:86
 msgid "Part {0}: the quantity can't be negative"
 msgstr "Pjesa {0}: sasia nuk mund të jetë negative"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:353
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:361
 msgid "Part {0}: {1} has no category yet. Set it (Hatix can help) before the award."
 msgstr ""
 "Pjesa {0}: {1} nuk ka ende kategori. Vendoseni (Hatix mund t'ju ndihmojë) "
 "përpara se të shpallni fituesin."
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:337
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:345
 msgid "Part {0}: {1} has no price for {2}"
 msgstr "Pjesa {0}: {1} nuk ka çmim për {2}"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:77
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:81
 msgid "Part {0}: {1} is a category; choose one of its groups"
 msgstr "Pjesa {0}: {1} është kategori; zgjidhni një nga grupet e saj"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:343
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:351
 msgid "Part {0}: {1} takes this project only as a whole"
 msgstr "Pjesa {0}: {1} e merr këtë projekt vetëm të plotë"
 
@@ -2977,12 +3056,12 @@ msgstr "Partneritete"
 #. Request'
 #. Label of the parts (Table) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:211
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:212
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 msgid "Parts"
 msgstr "Pjesët"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:108
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:113
 msgid "Parts can only be changed while the request is a Draft"
 msgstr "Pjesët mund të ndryshohen vetëm kur kërkesa është Draft"
 
@@ -3018,11 +3097,11 @@ msgstr "Telefoni"
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid ""
 "Pick an attribute and type its value. Use the spelling other distributors "
-"use (shown above), so hotels can compare your offer with theirs."
+"use (shown above), so clients can compare your offer with theirs."
 msgstr ""
 "Zgjidhni një atribut dhe shkruani vlerën e tij. Përdorni drejtshkrimin që "
-"përdorin distributorët e tjerë (shfaqet më sipër), që hotelet ta krahasojnë "
-"ofertën tuaj me të tyren."
+"përdorin distributorët e tjerë (shfaqet më sipër), që klientët ta krahasojnë"
+" ofertën tuaj me të tyren."
 
 #. Label of the image (Attach Image) field in DocType 'HAT Listing Image'
 #: hat/hatix/doctype/hat_listing_image/hat_listing_image.json
@@ -3039,12 +3118,12 @@ msgstr "Foto"
 msgid "Pieces per Unit"
 msgstr "Copë për njësi"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1147
-#: hat/public/js/hat.bundle.js:531
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1156
+#: hat/public/js/hat.bundle.js:533
 msgid "Pieces per unit"
 msgstr "Copë për njësi"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:148
+#: hat/hatix/doctype/hat_listing/hat_listing.py:149
 msgid "Pieces per unit and shelf life can't be negative"
 msgstr "Copët për njësi dhe afati i ruajtjes nuk mund të jenë negative"
 
@@ -3077,11 +3156,11 @@ msgstr "Dërgimi i porosisë {0} dështoi"
 msgid "Placing orders..."
 msgstr "Duke dërguar porositë..."
 
-#: hat/website/__init__.py:185
+#: hat/website/__init__.py:189
 msgid "Please accept the terms and the privacy policy."
 msgstr "Ju lutemi pranoni kushtet dhe politikën e privatësisë."
 
-#: hat/website/__init__.py:182
+#: hat/website/__init__.py:186
 msgid "Please enter a valid NIPT: a letter, 8 digits and a letter, e.g. L12345678A."
 msgstr ""
 "Ju lutemi vendosni një NIPT të vlefshëm: një shkronjë, 8 shifra dhe një "
@@ -3091,17 +3170,17 @@ msgstr ""
 msgid "Please enter a valid email address."
 msgstr "Ju lutemi vendosni një adresë email-i të vlefshme."
 
-#: hat/website/__init__.py:178 hat/website/__init__.py:232
+#: hat/website/__init__.py:182 hat/website/__init__.py:249
 msgid "Please fill in the required fields."
 msgstr "Ju lutemi plotësoni fushat e detyrueshme."
 
 #. Label of the preferred_date (Datetime) field in DocType 'HAT Quote Question'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:416
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:419
 msgid "Preferred Date"
 msgstr "Data e preferuar"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:344
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:345
 msgid "Preferred date: {0}"
 msgstr "Data e preferuar: {0}"
 
@@ -3116,7 +3195,7 @@ msgstr "Data e preferuar: {0}"
 msgid "Price"
 msgstr "Çmimi"
 
-#: hat/public/js/hat.bundle.js:370
+#: hat/public/js/hat.bundle.js:372
 msgid "Price / unit"
 msgstr "Çmimi / njësi"
 
@@ -3136,15 +3215,15 @@ msgstr "Lloji i çmimit"
 msgid "Price by Quantity"
 msgstr "Çmimi sipas sasisë"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:302
+#: hat/hatix/doctype/hat_listing/hat_listing.py:303
 msgid "Price by Quantity row {0}: From Quantity must be more than 0"
 msgstr "Çmimi sipas sasisë, rreshti {0}: Nga sasia duhet të jetë më e madhe se 0"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:304
+#: hat/hatix/doctype/hat_listing/hat_listing.py:305
 msgid "Price by Quantity row {0}: enter a price per unit"
 msgstr "Çmimi sipas sasisë, rreshti {0}: vendosni çmimin për njësi"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:307
+#: hat/hatix/doctype/hat_listing/hat_listing.py:308
 msgid "Price by Quantity: two rows start at quantity {0}"
 msgstr "Çmimi sipas sasisë: dy rreshta fillojnë nga sasia {0}"
 
@@ -3168,11 +3247,11 @@ msgstr "Çmim me kërkesë"
 #: hat/hatix/page/hat_product/hat_product.js:151
 #: hat/hatix/page/hat_product/hat_product.js:400
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:43
-#: hat/public/js/hat.bundle.js:628 hat/public/js/hat.bundle.js:1478
+#: hat/public/js/hat.bundle.js:630 hat/public/js/hat.bundle.js:1492
 msgid "Price on request"
 msgstr "Çmim me kërkesë"
 
-#: hat/public/js/hat.bundle.js:376
+#: hat/public/js/hat.bundle.js:378
 msgid "Price on request: the distributor will send you a quote."
 msgstr "Çmim me kërkesë: distributori do t’ju dërgojë një ofertë."
 
@@ -3199,11 +3278,11 @@ msgstr "Çmimet të vlefshme deri më"
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:196
 #: hat/hatix/page/hat_product/hat_product.js:39
-msgid "Prices for hotel"
-msgstr "Çmimet për hotelin"
+msgid "Prices for client"
+msgstr "Çmimet për klientin"
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:322
-#: hat/hatix/page/hat_product/hat_product.js:178 hat/public/js/hat.bundle.js:683
+#: hat/hatix/page/hat_product/hat_product.js:178 hat/public/js/hat.bundle.js:685
 msgid "Prices for {0}."
 msgstr "Çmimet për {0}."
 
@@ -3216,7 +3295,7 @@ msgstr "Çmimet për {0}. Çmimet e partnerit shfaqen aty ku keni partneritet."
 #. Label of the item (Link) field in DocType 'HAT Quote Request Item'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:288
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:289
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
 #: hat/hatix/page/hat_cart/hat_cart.js:149
 #: hat/hatix/page/hat_product/hat_product.js:10
@@ -3256,11 +3335,11 @@ msgstr "Lloji i produktit"
 msgid "Product Name"
 msgstr "Emri i produktit"
 
-#: hat/public/js/hat.bundle.js:725
+#: hat/public/js/hat.bundle.js:727
 msgid "Product facts"
 msgstr "Të dhëna për produktin"
 
-#: hat/public/js/hat.bundle.js:941 hat/public/js/hat.bundle.js:1403
+#: hat/public/js/hat.bundle.js:943 hat/public/js/hat.bundle.js:1417
 msgid "Product quality"
 msgstr "Cilësia e produktit"
 
@@ -3268,13 +3347,13 @@ msgstr "Cilësia e produktit"
 #. Label of the items_section (Section Break) field in DocType 'HAT Quote
 #. Request'
 #. Label of the items (Table) field in DocType 'HAT Quote Request'
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:214
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:215
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/public/js/hat.bundle.js:1506
+#: hat/public/js/hat.bundle.js:1520
 msgid "Products"
 msgstr "Produkte"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:106
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:111
 msgid "Products can only be changed while the request is a Draft"
 msgstr "Produktet mund të ndryshohen vetëm kur kërkesa është Draft"
 
@@ -3305,18 +3384,9 @@ msgstr "Projekt"
 msgid "Project Parts"
 msgstr "Pjesët e projektit"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:145
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:150
 msgid "Project from {0} needs categories: {1}"
 msgstr "Projekti nga {0} ka nevojë për kategori: {1}"
-
-#. Label of the hotel_type (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Property Type"
-msgstr "Lloji i pronës"
-
-#: hat/public/js/hat.bundle.js:1205
-msgid "Property type"
-msgstr "Lloji i pronës"
 
 #. Option for the 'Status' (Select) field in DocType 'HAT Partnership'
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
@@ -3330,27 +3400,27 @@ msgstr "Skedar publik"
 #. Description of the 'Price' (Currency) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid ""
-"Public price per unit. Hotels with a partnership see their discounted price."
-" With Price on Quantity: the first range's price."
+"Public price per unit. Clients with a partnership see their discounted "
+"price. With Price on Quantity: the first range's price."
 msgstr ""
-"Çmimi publik për njësi. Hotelet me partneritet shohin çmimin me zbritje. Me "
-"Çmim sipas sasisë: çmimi i intervalit të parë."
+"Çmimi publik për njësi. Klientët me partneritet shohin çmimin me zbritje. Me"
+" Çmim sipas sasisë: çmimi i intervalit të parë."
 
-#: hat/hatix/page/hat_product/hat_product.js:179 hat/public/js/hat.bundle.js:683
+#: hat/hatix/page/hat_product/hat_product.js:179 hat/public/js/hat.bundle.js:685
 msgid "Public prices."
 msgstr "Çmime publike."
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:327
-msgid "Public prices. Choose a hotel to see its partner prices."
-msgstr "Çmime publike. Zgjidhni një hotel për të parë çmimet e tij të partnerit."
+msgid "Public prices. Choose a client to see its partner prices."
+msgstr "Çmime publike. Zgjidhni një klient për të parë çmimet e tij të partnerit."
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:30
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:35
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:500
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:31
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:36
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:503
 msgid "Publish"
 msgstr "Publiko"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:497
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:500
 msgid "Publish this request?"
 msgstr "Ta publikoni këtë kërkesë?"
 
@@ -3367,7 +3437,7 @@ msgstr "Publikuar"
 msgid "Published Listings"
 msgstr "Produkte të publikuara"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:160
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:165
 msgid "Published to {0} distributors"
 msgstr "U publikua te {0} distributorë"
 
@@ -3383,18 +3453,18 @@ msgstr "U publikua te {0} distributorë"
 #: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
 #: hat/hatix/page/hat_cart/hat_cart.js:151
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:570
-#: hat/public/js/hat.bundle.js:369 hat/public/js/hat.bundle.js:860
+#: hat/public/js/hat.bundle.js:371 hat/public/js/hat.bundle.js:862
 msgid "Quantity"
 msgstr "Sasia"
 
-#: hat/public/js/hat.bundle.js:285
+#: hat/public/js/hat.bundle.js:287
 msgid "Quantity ({0})"
 msgstr "Sasia ({0})"
 
 #. Option for the 'Kind' (Select) field in DocType 'HAT Quote Question'
 #. Label of the question (Text) field in DocType 'HAT Quote Question'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:405
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:406
 msgid "Question"
 msgstr "Pyetje"
 
@@ -3409,7 +3479,7 @@ msgstr "Pyetjet"
 msgid "Questions & Site Visits"
 msgstr "Pyetje dhe vizita në vend"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:725
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:741
 msgid "Questions can only be asked while the request is open"
 msgstr "Pyetjet mund të bëhen vetëm kur kërkesa është e hapur"
 
@@ -3424,7 +3494,7 @@ msgstr "Ofertë"
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:84
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:85
 msgid "Quote Request"
 msgstr "Kërkesë për ofertë"
 
@@ -3440,8 +3510,8 @@ msgstr "Analiza e kërkesave për ofertë"
 #. Label of a shortcut in the Hatix Workspace
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/report/hatix_daily_activities/hatix_daily_activities.py:82
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:115
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:123
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:122
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:130
 #: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
 #: hat/workspace_sidebar/hatix.json
 msgid "Quote Requests"
@@ -3458,15 +3528,15 @@ msgstr "Kërkesa për ofertë (RFQ)"
 msgid "Quote Requests per Month"
 msgstr "Kërkesa për ofertë në muaj"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:624
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:637
 msgid "Quote request {0}"
 msgstr "Kërkesa për ofertë {0}"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:63
+#: hat/hatix/doctype/hat_quote/hat_quote.py:65
 msgid "Quote request {0} is not open for quotes"
 msgstr "Kërkesa për ofertë {0} nuk është e hapur për oferta"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:291
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:292
 msgid "Quote total"
 msgstr "Totali i ofertës"
 
@@ -3477,7 +3547,7 @@ msgstr "Me ofertë"
 
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:95
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:102
 #: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
 msgid "Quotes"
 msgstr "Oferta"
@@ -3486,7 +3556,7 @@ msgstr "Oferta"
 #. Label of the quote_deadline (Datetime) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:93
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:100
 msgid "Quotes Due By"
 msgstr "Afati i ofertave"
 
@@ -3499,18 +3569,18 @@ msgstr "Oferta të marra"
 msgid "Quotes Sent"
 msgstr "Oferta të dërguara"
 
-#: hat/public/js/hat.bundle.js:1301
+#: hat/public/js/hat.bundle.js:1309
 msgid "Quotes due by"
 msgstr "Afati i ofertave"
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:143
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:150
 msgid "Quotes per Request"
 msgstr "Oferta për kërkesë"
 
 #. Label of the rate (Currency) field in DocType 'HAT Order Request Item'
 #. Label of the rate (Currency) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
-#: hat/hatix/doctype/hat_quote/hat_quote.js:189
+#: hat/hatix/doctype/hat_quote/hat_quote.js:191
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 msgid "Rate"
 msgstr "Përqindja"
@@ -3521,18 +3591,18 @@ msgstr "Përqindja"
 msgid "Rate From"
 msgstr "Përqindja nga"
 
-#: hat/public/js/hat.bundle.js:927
+#: hat/public/js/hat.bundle.js:929
 msgid "Rate order {0}"
 msgstr "Vlerëso porosinë {0}"
 
-#: hat/public/js/hat.bundle.js:996
+#: hat/public/js/hat.bundle.js:998
 msgid "Rate this order"
 msgstr "Vlerësoni këtë porosi"
 
 #: hat/hatix/page/hat_product/hat_product.js:377
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:123
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:104
-#: hat/public/js/hat.bundle.js:479 hat/public/js/hat.bundle.js:1394
+#: hat/public/js/hat.bundle.js:481 hat/public/js/hat.bundle.js:1402
 msgid "Rating"
 msgstr "Vlerësimi"
 
@@ -3595,7 +3665,7 @@ msgstr "Ulje: shuma {0} është shënuar dy herë"
 
 #. Label of the territory (Link) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/public/js/hat.bundle.js:1208
+#: hat/public/js/hat.bundle.js:1216
 msgid "Region"
 msgstr "Rajoni"
 
@@ -3630,8 +3700,8 @@ msgstr "Refuzo kërkesën"
 msgid "Rejected"
 msgstr "Refuzuar"
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:64
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:109
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:86
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:131
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:91
 msgid "Rejected / Cancelled"
 msgstr "Refuzuar / Anuluar"
@@ -3655,7 +3725,7 @@ msgid "Reload"
 msgstr "Ringarko"
 
 #. Label of the remarks (Small Text) field in DocType 'HAT Quote Item'
-#: hat/hatix/doctype/hat_quote/hat_quote.js:190
+#: hat/hatix/doctype/hat_quote/hat_quote.js:192
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 msgid "Remarks"
 msgstr "Vërejtje"
@@ -3684,7 +3754,7 @@ msgstr "U përgjigj"
 msgid "Reports"
 msgstr "Raporte"
 
-#: hat/public/js/hat.bundle.js:1301
+#: hat/public/js/hat.bundle.js:1309
 msgid "Request"
 msgstr "Kërkesë"
 
@@ -3718,16 +3788,16 @@ msgstr "Kërkesë për ofertë"
 msgid "Request quote"
 msgstr "Kërko ofertë"
 
-#: hat/public/js/hat.bundle.js:848
+#: hat/public/js/hat.bundle.js:850
 msgid "Request quotes: {0}"
 msgstr "Kërko oferta: {0}"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:154
+#: hat/hatix/doctype/hat_quote/hat_quote.js:156
 msgid "Requested Product"
 msgstr "Artikulli i kërkuar"
 
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:61
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:97
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:83
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:119
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:89
 msgid "Requests"
 msgstr "Kërkesa"
@@ -3743,15 +3813,10 @@ msgstr "Nevojitet deri më"
 msgid "Required for chemicals (REACH)."
 msgstr "E detyrueshme për kimikatet (REACH)."
 
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
+#. Description of the 'Seats' (Int) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Resort"
-msgstr "Resort"
-
-#. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
-#: hat/hatix/doctype/hat_join_request/hat_join_request.json
-msgid "Restaurant"
-msgstr "Restorant"
+msgid "Restaurant seats, or guests for catering and events"
+msgstr "Vende ulëse në restorant, ose të ftuar për catering dhe evente"
 
 #. Label of the review_tab (Tab Break) field in DocType 'HATix Verification
 #. Request'
@@ -3764,7 +3829,7 @@ msgstr "Vlerësim"
 msgid "Review Type"
 msgstr "Lloji i vlerësimit"
 
-#: hat/public/js/hat.bundle.js:928
+#: hat/public/js/hat.bundle.js:930
 msgid "Review {0}"
 msgstr "Vlerëso {0}"
 
@@ -3780,9 +3845,9 @@ msgstr "Shqyrtuar nga"
 msgid "Reviewed On"
 msgstr "Shqyrtuar më"
 
-#: hat/public/js/hat.bundle.js:1535
-msgid "Reviews from hotels"
-msgstr "Vlerësime nga hotelet"
+#: hat/public/js/hat.bundle.js:1549
+msgid "Reviews from clients"
+msgstr "Vlerësime nga klientët"
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:86
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:91
@@ -3810,15 +3875,15 @@ msgstr "Revokuar"
 msgid "Role in the Business"
 msgstr "Roli në biznes"
 
-#: hat/public/js/hat.bundle.js:1207
+#: hat/public/js/hat.bundle.js:1214
 msgid "Rooms"
 msgstr "Dhoma"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:73
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:77
 msgid "Row {0}: enter a quantity"
 msgstr "Rreshti {0}: vendosni një sasi"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:130
+#: hat/hatix/doctype/hat_quote/hat_quote.py:132
 msgid "Row {0}: listing {1} is not a {2}"
 msgstr "Rreshti {0}: produkti {1} nuk është {2}"
 
@@ -3826,13 +3891,13 @@ msgstr "Rreshti {0}: produkti {1} nuk është {2}"
 msgid "Row {0}: the file is larger than 10 MB."
 msgstr "Rreshti {0}: skedari është më i madh se 10 MB."
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:141
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:146
 msgid "Row {0}: the minimum order for {1} is {2}"
 msgstr "Rreshti {0}: porosia minimale për {1} është {2}"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:136
-msgid "Row {0}: the minimum order for {1} is {2}, the hotel asks for {3}"
-msgstr "Rreshti {0}: porosia minimale për {1} është {2}, hoteli kërkon {3}"
+#: hat/hatix/doctype/hat_quote/hat_quote.py:138
+msgid "Row {0}: the minimum order for {1} is {2}, the client asks for {3}"
+msgstr "Rreshti {0}: porosia minimale për {1} është {2}, klienti kërkon {3}"
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:161
 msgid "Row {0}: upload a PDF or JPG file."
@@ -3844,32 +3909,32 @@ msgstr ""
 "Rreshti {0}: ngarkojeni skedarin si privat, që ta hapni vetëm ju dhe stafi i"
 " Hatix."
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:156
+#: hat/hatix/doctype/hat_quote/hat_quote.py:158
 msgid "Row {0}: {1} has more than one offer; choose a listing or type the variant"
 msgstr ""
 "Rreshti {0}: {1} ka më shumë se një ofertë; zgjidhni një produkt ose "
 "shkruani variantin"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:68
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:72
 msgid "Row {0}: {1} is a category; choose one of its product groups"
 msgstr "Rreshti {0}: {1} është kategori; zgjidhni një nga grupet e saj të produkteve"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:107
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:133
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:112
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:138
 msgid "Row {0}: {1} is not a listing of {2}"
 msgstr "Rreshti {0}: {1} nuk është produkt i {2}"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:305
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:313
 msgid "Row {0}: {1} is not a priced offer for this product in a submitted quote"
 msgstr ""
 "Rreshti {0}: {1} nuk është një ofertë me çmim për këtë artikull në një "
 "ofertë të dërguar"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:120
+#: hat/hatix/doctype/hat_quote/hat_quote.py:122
 msgid "Row {0}: {1} is not a published listing of {2}"
 msgstr "Rreshti {0}: {1} nuk është produkt i publikuar i {2}"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:152
+#: hat/hatix/doctype/hat_quote/hat_quote.py:154
 msgid "Row {0}: {1} is offered twice for {2}"
 msgstr "Rreshti {0}: {1} ofrohet dy herë për {2}"
 
@@ -3887,8 +3952,8 @@ msgstr "Ruajtja e skedarëve S3 nuk është konfiguruar"
 msgid "Safety Data Sheet"
 msgstr "Fletë të dhënash sigurie"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1155
-#: hat/public/js/hat.bundle.js:693
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1164
+#: hat/public/js/hat.bundle.js:695
 msgid "Safety data sheet"
 msgstr "Fletë të dhënash sigurie"
 
@@ -3920,7 +3985,7 @@ msgstr "Shitjet në muaj"
 msgid "Save"
 msgstr "Ruaj"
 
-#: hat/public/js/hat.bundle.js:966
+#: hat/public/js/hat.bundle.js:968
 msgid "Save review"
 msgstr "Ruaj vlerësimin"
 
@@ -3936,42 +4001,64 @@ msgstr "Ruajeni produktin për të parë pikët e tij."
 msgid "Search product"
 msgstr "Kërko produkt"
 
-#: hat/public/js/hat.bundle.js:1386
+#. Label of the seats (Int) field in DocType 'HAT Join Request'
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/public/js/hat.bundle.js:1215
+msgid "Seats"
+msgstr "Vende ulëse"
+
+#. Label of the sector_name (Data) field in DocType 'HAT Client Sector'
+#. Label of the sector (Link) field in DocType 'HAT Client Type'
+#. Label of the client_sector (Link) field in DocType 'HAT Join Request'
+#. Label of the sector (Link) field in DocType 'HAT Sector Served'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_sector_served/hat_sector_served.json
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:26
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:71
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:26
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:26
+#: hat/public/js/hat.bundle.js:1208
+msgid "Sector"
+msgstr "Sektori"
+
+#: hat/public/js/hat.bundle.js:1394
 msgid "See products"
 msgstr "Shiko produktet"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:737
+#: hat/cart.py:20
+msgid "Select the client whose cart you want to see"
+msgstr "Zgjidhni klientin, shportën e të cilit doni të shihni"
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:622
+msgid "Select the client you are asking for"
+msgstr "Zgjidhni klientin për të cilin kërkoni"
+
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1052
+msgid "Select the client you are ordering for"
+msgstr "Zgjidhni klientin për të cilin po porosisni"
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:753
 msgid "Select the distributor asking"
 msgstr "Zgjidhni distributorin që pyet"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:580
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:593
 msgid "Select the distributor to quote for"
 msgstr "Zgjidhni distributorin për të cilin jepet oferta"
-
-#: hat/cart.py:20
-msgid "Select the hotel whose cart you want to see"
-msgstr "Zgjidhni hotelin, shportën e të cilit doni të shihni"
-
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:609
-msgid "Select the hotel you are asking for"
-msgstr "Zgjidhni hotelin për të cilin kërkoni"
-
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1051
-msgid "Select the hotel you are ordering for"
-msgstr "Zgjidhni hotelin për të cilin porosisni"
 
 #. Option for the 'Send To' (Select) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 msgid "Selected"
 msgstr "Të zgjedhur"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:430
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:445
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:433
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:448
 msgid "Send"
 msgstr "Dërgo"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:59
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:64
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:60
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:65
 msgid "Send Quote"
 msgstr "Dërgo ofertën"
 
@@ -3984,7 +4071,7 @@ msgstr "Dërgo te"
 msgid "Send for Review"
 msgstr "Dërgo për shqyrtim"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:268
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:269
 msgid "Sending orders..."
 msgstr "Duke dërguar porositë..."
 
@@ -4003,7 +4090,7 @@ msgstr "Dërguar për shqyrtim më"
 msgid "Sent for review"
 msgstr "Dërguar për shqyrtim"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:148
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:153
 msgid ""
 "Sent to Hatix: we help you choose the categories of the parts, then publish "
 "it."
@@ -4011,24 +4098,28 @@ msgstr ""
 "U dërgua te Hatix: ju ndihmojmë të zgjidhni kategoritë e pjesëve, pastaj e "
 "publikojmë."
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:135
+#: hat/public/js/hat.bundle.js:1408
+msgid "Serves"
+msgstr "U shërben"
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:140
 msgid "Set Quotes Due By to a time in the future"
 msgstr "Vendosni Afatin e ofertave në një kohë në të ardhmen"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:138
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:143
 msgid "Set a category on every part before publishing"
 msgstr "Vendosni një kategori për çdo pjesë përpara publikimit"
 
 #. Description of the 'Partnership' (Link) field in DocType 'HAT Order Request'
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
-msgid "Set automatically from the active partnership. Hidden from hotels."
-msgstr "Vendoset automatikisht nga partneriteti aktiv. Nuk u shfaqet hoteleve."
+msgid "Set automatically from the active partnership. Hidden from clients."
+msgstr "Vendoset automatikisht nga partneriteti aktiv. Nuk u shfaqet klientëve."
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:622
-msgid "Set the hotel's Territory to filter by delivery region"
-msgstr "Vendosni Territorin e hotelit për të filtruar sipas rajonit të dorëzimit"
+#: hat/hatix/doctype/hat_listing/hat_listing.py:623
+msgid "Set the client's Territory to filter by delivery region"
+msgstr "Vendosni Territorin e klientit për të filtruar sipas rajonit të dorëzimit"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:197
+#: hat/hatix/doctype/hat_listing/hat_listing.py:198
 msgid "Set when the discount ends: an end date, a number of units, or both"
 msgstr "Vendosni kur mbaron zbritja: një datë mbarimi, një numër njësish ose të dyja"
 
@@ -4037,12 +4128,12 @@ msgstr "Vendosni kur mbaron zbritja: një datë mbarimi, një numër njësish os
 msgid "Shelf Life (Days)"
 msgstr "Afati i ruajtjes (ditë)"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1151
-#: hat/public/js/hat.bundle.js:540
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1160
+#: hat/public/js/hat.bundle.js:542
 msgid "Shelf life"
 msgstr "Afati i ruajtjes"
 
-#: hat/public/js/hat.bundle.js:1202
+#: hat/public/js/hat.bundle.js:1204
 msgid "Show on map"
 msgstr "Shfaq në hartë"
 
@@ -4084,13 +4175,13 @@ msgstr ""
 #. Description of the 'What it proves' (Small Text) field in DocType 'HAT
 #. Certification'
 #: hat/hatix/doctype/hat_certification/hat_certification.json
-msgid "Shown to hotels when they hover the badge."
-msgstr "U shfaqet hoteleve kur kalojnë kursorin mbi distinktiv."
+msgid "Shown to clients when they hover the badge."
+msgstr "U shfaqet klientëve kur kalojnë kursorin mbi distinktiv."
 
 #. Option for the 'Kind' (Select) field in DocType 'HAT Quote Question'
 #. Label of the site_visit (Select) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:340
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:341
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 msgid "Site Visit"
 msgstr "Vizitë në vend"
@@ -4106,7 +4197,7 @@ msgstr "Data e vizitës në vend"
 msgid "Site visit done"
 msgstr "Vizita në vend u krye"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:382
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:383
 msgid "Site visit: {0}"
 msgstr "Vizita në vend: {0}"
 
@@ -4120,13 +4211,20 @@ msgstr "Slate"
 msgid "Slate: the website's blue-tinted greys. Neutral: Frappe's."
 msgstr "Slate: grit me nuancë blu të faqes. Neutral: ato të Frappe."
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:497
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:500
 msgid "Some of it reaches nobody yet"
 msgstr "Një pjesë nuk arrin ende te askush"
 
 #: hat/hatix/page/hat_cart/hat_cart.js:300
 msgid "Some orders were not placed"
 msgstr "Disa porosi nuk u dërguan"
+
+#. Label of the sort_order (Int) field in DocType 'HAT Client Sector'
+#. Label of the sort_order (Int) field in DocType 'HAT Client Type'
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+msgid "Sort Order"
+msgstr "Renditja"
 
 #. Description of the 'Parts' (Section Break) field in DocType 'HAT Quote
 #. Request'
@@ -4151,7 +4249,7 @@ msgstr ""
 #. Label of the hotel_stars (Data) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/public/js/hat.bundle.js:1206
+#: hat/public/js/hat.bundle.js:1211
 msgid "Stars"
 msgstr "Yje"
 
@@ -4183,18 +4281,18 @@ msgstr "Fillon më"
 #: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
-#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:33
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:26
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:91
-#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:33
-#: hat/public/js/hat.bundle.js:1270
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:49
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:42
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:98
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:49
+#: hat/public/js/hat.bundle.js:1278
 msgid "Status"
 msgstr "Statusi"
 
 #. Label of the storage (Select) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1150
-#: hat/public/js/hat.bundle.js:539
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1159
+#: hat/public/js/hat.bundle.js:541
 msgid "Storage"
 msgstr "Ruajtja"
 
@@ -4213,7 +4311,7 @@ msgstr "Dorëzo ofertën"
 msgid "Submitted"
 msgstr "Dorëzuar"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:51
+#: hat/hatix/doctype/hat_quote/hat_quote.js:53
 msgid "Submitted. You can still change prices until {0}."
 msgstr "U dorëzua. Mund t’i ndryshoni çmimet deri më {0}."
 
@@ -4233,6 +4331,8 @@ msgstr "Pezulluar"
 #. Name of a role
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
 #: hat/hatix/doctype/hat_certification/hat_certification.json
+#: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
 #: hat/hatix/doctype/hat_dietary_tag/hat_dietary_tag.json
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
@@ -4254,8 +4354,8 @@ msgstr "Menaxher i sistemit"
 msgid "Technical Data Sheet"
 msgstr "Fletë të dhënash teknike"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1144
-#: hat/public/js/hat.bundle.js:692
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1153
+#: hat/public/js/hat.bundle.js:694
 msgid "Technical data sheet"
 msgstr "Fletë të dhënash teknike"
 
@@ -4275,7 +4375,7 @@ msgstr "Kushtet"
 msgid "Terms & Conditions"
 msgstr "Termat dhe kushtet"
 
-#: hat/public/js/hat.bundle.js:979
+#: hat/public/js/hat.bundle.js:981
 msgid "Thank you for your review"
 msgstr "Faleminderit për vlerësimin"
 
@@ -4302,11 +4402,11 @@ msgstr ""
 #. DocType 'HAT Settings'
 #: hat/hatix/doctype/hat_settings/hat_settings.json
 msgid ""
-"The badge distributors need to publish listings and to be seen by hotels. "
+"The badge distributors need to publish listings and to be seen by clients. "
 "They apply with a verification request; approval gives the badge for a year."
 msgstr ""
 "Distinktivi që u nevojitet distributorëve për të publikuar produkte dhe për "
-"t’u parë nga hotelet. Aplikojnë me një kërkesë verifikimi; miratimi jep "
+"t’u parë nga klientët. Aplikojnë me një kërkesë verifikimi; miratimi jep "
 "distinktivin për një vit."
 
 #: hat/cart.py:193
@@ -4316,10 +4416,12 @@ msgstr "Shporta është bosh"
 #. Description of the 'Document' (Attach) field in DocType 'HAT Listing
 #. Certification'
 #: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
-msgid "The certificate (PDF or picture). Hotels who can see the listing can open it."
-msgstr "Certifikata (PDF ose foto). Hotelet që e shohin produktin mund ta hapin."
+msgid ""
+"The certificate (PDF or picture). Clients who can see the listing can open "
+"it."
+msgstr "Certifikata (PDF ose foto). Klientët që e shohin produktin mund ta hapin."
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:282
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:283
 msgid ""
 "The cheapest offer per product is selected. A distributor may offer several "
 "variants of a product; pick the one you want, or 'None' to leave a product "
@@ -4330,6 +4432,14 @@ msgstr ""
 " ta lënë jashtë një artikull. Çdo distributori të zgjedhur i dërgohet një "
 "porosi."
 
+#: hat/hatix/doctype/hat_quote/hat_quote.js:57
+msgid "The client chose other quotes this time."
+msgstr "Këtë herë klienti zgjodhi oferta të tjera."
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:410
+msgid "The client's answer is shared with every distributor, without your name"
+msgstr "Përgjigjja e klientit ndahet me çdo distributor, pa emrin tuaj"
+
 #. Description of the 'Legal Entity' (Data) field in DocType 'HAT Settings'
 #: hat/hatix/doctype/hat_settings/hat_settings.json
 msgid "The company that runs Hatix, as named in the terms and the privacy policy."
@@ -4337,11 +4447,11 @@ msgstr ""
 "Kompania që drejton Hatix, siç emërtohet në kushtet dhe në politikën e "
 "privatësisë."
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:65
+#: hat/hatix/doctype/hat_quote/hat_quote.py:67
 msgid "The deadline for quote request {0} has passed"
 msgstr "Afati për kërkesën për ofertë {0} ka kaluar"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:202
+#: hat/hatix/doctype/hat_listing/hat_listing.py:203
 msgid "The discount can't end before it starts"
 msgstr "Zbritja nuk mund të mbarojë para se të fillojë"
 
@@ -4355,11 +4465,11 @@ msgstr ""
 "Zbritja mbaron pasi të porositen kaq njësi me të (porosi të dërguara te ju)."
 " Lëreni bosh për ta mbyllur vetëm sipas datës."
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:195
+#: hat/hatix/doctype/hat_listing/hat_listing.py:196
 msgid "The discount must be more than 0% and less than 100%"
 msgstr "Zbritja duhet të jetë më shumë se 0% dhe më pak se 100%"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:148
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:153
 msgid ""
 "The discount on {0} has ended or has too few units left, so the price is "
 "updated."
@@ -4371,17 +4481,9 @@ msgstr ""
 msgid "The distributor sees it."
 msgstr "Distributori e sheh."
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:60
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:64
 msgid "The end date is before the start date"
 msgstr "Data e mbarimit është para datës së fillimit"
-
-#: hat/hatix/doctype/hat_quote/hat_quote.js:55
-msgid "The hotel chose other quotes this time."
-msgstr "Këtë herë hoteli zgjodhi oferta të tjera."
-
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:409
-msgid "The hotel's answer is shared with every distributor, without your name"
-msgstr "Përgjigjja e hotelit ndahet me çdo distributor, pa emrin tuaj"
 
 #. Description of the 'Ends On' (Date) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
@@ -4398,7 +4500,7 @@ msgstr ""
 "Zbritja e vetë produktit që mori ky rresht. Llogaritet te zbritja e kufizuar"
 " në një numër njësish."
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:199
+#: hat/hatix/doctype/hat_listing/hat_listing.py:200
 msgid "The number of discounted units can't be negative"
 msgstr "Numri i njësive me zbritje nuk mund të jetë negativ"
 
@@ -4445,11 +4547,11 @@ msgstr "Distinktivi {0} i {1} ka skaduar."
 msgid "Theme"
 msgstr "Tema"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:461
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:464
 msgid "These distributors can't receive requests yet:"
 msgstr "Këta distributorë nuk mund të marrin ende kërkesa:"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:480
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:483
 msgid ""
 "These parts have no category: Hatix helps you choose them before the request"
 " goes out:"
@@ -4457,15 +4559,15 @@ msgstr ""
 "Këto pjesë nuk kanë kategori: Hatix ju ndihmon t'i zgjidhni përpara se "
 "kërkesa të dërgohet:"
 
-#: hat/public/js/hat.bundle.js:1348
+#: hat/public/js/hat.bundle.js:1175
+msgid "This client is not available."
+msgstr "Ky klient nuk është i disponueshëm."
+
+#: hat/public/js/hat.bundle.js:1356
 msgid "This distributor is not available."
 msgstr "Ky distributor nuk është i disponueshëm."
 
-#: hat/public/js/hat.bundle.js:1173
-msgid "This hotel is not available."
-msgstr "Ky hotel nuk është i disponueshëm."
-
-#: hat/hatix/doctype/hat_listing/hat_listing.py:951
+#: hat/hatix/doctype/hat_listing/hat_listing.py:952
 msgid "This listing is not on the marketplace"
 msgstr "Ky produkt nuk është në Marketplace"
 
@@ -4485,7 +4587,7 @@ msgstr "Ky çmim vlen nga kjo sasi deri te sasia e rreshtit tjetër."
 msgid "This product is no longer in the cart"
 msgstr "Ky produkt nuk është më në shportë"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:919
+#: hat/hatix/doctype/hat_listing/hat_listing.py:920
 msgid "This product is not on the marketplace"
 msgstr "Ky produkt nuk është në Marketplace"
 
@@ -4493,11 +4595,11 @@ msgstr "Ky produkt nuk është në Marketplace"
 msgid "This product is not on the marketplace."
 msgstr "Ky produkt nuk është në Marketplace."
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:729
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:745
 msgid "This request has no site visit"
 msgstr "Kjo kërkesë nuk ka vizitë në vend"
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:63
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:72
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:202
 msgid "This request is already {0}."
 msgstr "Kjo kërkesë është tashmë {0}."
@@ -4538,14 +4640,14 @@ msgstr ""
 "data ose dokumenti."
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:153
-msgid "Times hotel users opened this listing"
-msgstr "Herët që përdoruesit e hoteleve e kanë hapur këtë produkt"
+msgid "Times client users opened this listing"
+msgstr "Herët që përdoruesit e klientëve e kanë hapur këtë produkt"
 
 #. Label of the title (Data) field in DocType 'HAT Listing'
 #. Label of the title (Data) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:89
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:90
 msgid "Title"
 msgstr "Titulli"
 
@@ -4556,13 +4658,13 @@ msgstr "Titulli"
 msgid "To Date"
 msgstr "Deri më"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:196
+#: hat/hatix/doctype/hat_quote/hat_quote.py:198
 msgid ""
-"To give a price for the whole project, price every part too, so the hotel "
+"To give a price for the whole project, price every part too, so the client "
 "can compare"
 msgstr ""
 "Për të dhënë një çmim për të gjithë projektin, vendosni çmim edhe për çdo "
-"pjesë, që hoteli të krahasojë"
+"pjesë, që klienti të krahasojë"
 
 #. Description of the 'Ratings in the Last 12 Months' (Section Break) field in
 #. DocType 'HATix Verification Request'
@@ -4588,15 +4690,24 @@ msgstr "Distributorët kryesorë sipas shitjeve"
 #. Label of the total_amount (Currency) field in DocType 'HAT Quote'
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
-#: hat/hatix/page/hat_cart/hat_cart.js:97 hat/public/js/hat.bundle.js:1270
+#: hat/hatix/page/hat_cart/hat_cart.js:97 hat/public/js/hat.bundle.js:1278
 msgid "Total"
 msgstr "Totali"
 
+#. Label of the type_name (Data) field in DocType 'HAT Client Type'
+#. Label of the hotel_type (Link) field in DocType 'HAT Join Request'
 #. Label of the request_type (Select) field in DocType 'HAT Order Request'
 #. Label of the request_type (Select) field in DocType 'HATix Verification
 #. Request'
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+#: hat/hatix/doctype/hat_join_request/hat_join_request.json
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:32
+#: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:78
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:32
+#: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:32
+#: hat/public/js/hat.bundle.js:1209
 msgid "Type"
 msgstr "Lloji"
 
@@ -4621,7 +4732,7 @@ msgstr "Gabim i papritur; mbështetja e Hatix mund ta shohë në Error Log"
 #: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
 #: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
-#: hat/public/js/hat.bundle.js:665
+#: hat/public/js/hat.bundle.js:667
 msgid "Unit"
 msgstr "Njësia"
 
@@ -4629,7 +4740,7 @@ msgstr "Njësia"
 msgid "Units ordered"
 msgstr "Njësi të porositura"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:727
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:743
 msgid "Unknown kind of question"
 msgstr "Lloj pyetjeje i panjohur"
 
@@ -4637,7 +4748,7 @@ msgstr "Lloj pyetjeje i panjohur"
 msgid "Unpublished"
 msgstr "Jo i publikuar"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:169
+#: hat/hatix/doctype/hat_listing/hat_listing.py:170
 msgid "Untick Contains None of the 14 Allergens, or remove the allergens it contains"
 msgstr ""
 "Hiqni shenjën te Nuk përmban asnjë nga 14 alergjenët, ose hiqni alergjenët "
@@ -4652,7 +4763,7 @@ msgstr ""
 "Deri në 10 foto të tjera, që shfaqen në faqen e produktit: kënde të tjera, "
 "paketimi, etiketa."
 
-#: hat/public/js/hat.bundle.js:966
+#: hat/public/js/hat.bundle.js:968
 msgid "Update review"
 msgstr "Përditëso vlerësimin"
 
@@ -4697,7 +4808,7 @@ msgstr ""
 msgid "User"
 msgstr "Përdoruesi"
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:74
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:83
 msgid "User exists"
 msgstr "Përdoruesi ekziston"
 
@@ -4706,7 +4817,7 @@ msgstr "Përdoruesi ekziston"
 msgid "Valid Until"
 msgstr "E vlefshme deri më"
 
-#: hat/public/js/hat.bundle.js:430
+#: hat/public/js/hat.bundle.js:432
 msgid "Valid until {0}"
 msgstr "E vlefshme deri më {0}"
 
@@ -4722,7 +4833,7 @@ msgstr "Vlera të përdorura tashmë për {0}:"
 #. Label of the variant_tab (Tab Break) field in DocType 'HAT Listing'
 #. Label of the variant (Data) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-#: hat/hatix/doctype/hat_quote/hat_quote.js:185
+#: hat/hatix/doctype/hat_quote/hat_quote.js:187
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 msgid "Variant"
 msgstr "Variant"
@@ -4745,7 +4856,7 @@ msgstr "Verified by HATix"
 
 #. Label of the verified (Check) field in DocType 'HAT Listing Certification'
 #: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
-#: hat/public/js/hat.bundle.js:424 hat/public/js/hat.bundle.js:431
+#: hat/public/js/hat.bundle.js:426 hat/public/js/hat.bundle.js:433
 msgid "Verified by Hatix"
 msgstr "Verified by Hatix"
 
@@ -4757,16 +4868,18 @@ msgstr "Shikime"
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:168
 msgid ""
-"Views are counted when a hotel opens the listing from the marketplace. Hotel"
-" names are not shown."
+"Views are counted when a client opens the listing from the marketplace. "
+"Client names are not shown."
 msgstr ""
-"Shikimet numërohen kur një hotel e hap produktin nga Marketplace. Emrat e "
-"hoteleve nuk shfaqen."
+"Shikimet numërohen kur një klient e hap produktin nga Marketplace. Emrat e "
+"klientëve nuk shfaqen."
 
 #. Description of the 'Published' (Check) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
-msgid "Visible to hotels. Only distributors verified by Hatix can publish."
-msgstr "I dukshëm për hotelet. Publikojnë vetëm distributorët e verifikuar nga Hatix."
+msgid "Visible to clients. Only distributors verified by Hatix can publish."
+msgstr ""
+"I dukshëm për klientët. Publikojnë vetëm distributorët e verifikuar nga "
+"Hatix."
 
 #. Label of the site_visit_notes (Small Text) field in DocType 'HATix
 #. Verification Request'
@@ -4792,9 +4905,9 @@ msgstr "Vizituar nga"
 msgid "Visited On"
 msgstr "Vizituar më"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:357
-msgid "Waiting for the hotel's answer"
-msgstr "Në pritje të përgjigjes së hotelit"
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:358
+msgid "Waiting for the client's answer"
+msgstr "Në pritje të përgjigjes së klientit"
 
 #. Label of the website (Data) field in DocType 'HAT Certification'
 #. Label of the website_section (Section Break) field in DocType 'HAT Settings'
@@ -4811,7 +4924,7 @@ msgstr "Faqja web"
 msgid "Website language the request was sent in."
 msgstr "Gjuha e faqes në të cilën u dërgua kërkesa."
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:157
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:169
 msgid "Welcome email not sent"
 msgstr "Email-i i mirëseardhjes nuk u dërgua"
 
@@ -4822,10 +4935,10 @@ msgstr "Çfarë furnizojnë"
 
 #. Description of the 'Includes' (Small Text) field in DocType 'HAT Allergen'
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
-msgid "What it covers, shown to hotels on hover, e.g. wheat, rye, barley, oats."
+msgid "What it covers, shown to clients on hover, e.g. wheat, rye, barley, oats."
 msgstr ""
-"Çfarë mbulon, u shfaqet hoteleve kur kalojnë kursorin, p.sh. grurë, thekër, "
-"elb, tërshërë."
+"Çfarë mbulon, u shfaqet klientëve kur kalojnë kursorin, p.sh. grurë, thekër,"
+" elb, tërshërë."
 
 #. Label of the description (Small Text) field in DocType 'HAT Certification'
 #: hat/hatix/doctype/hat_certification/hat_certification.json
@@ -4875,19 +4988,19 @@ msgstr "Kur vizitori pranoi kushtet dhe politikën e privatësisë."
 msgid "Where"
 msgstr "Ku"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:408
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:409
 msgid "Who comes, and what you need to see"
 msgstr "Kush vjen dhe çfarë ju duhet të shihni"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:110
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:115
 msgid "Who receives the request can't change once it is published"
 msgstr "Se kush e merr kërkesën nuk mund të ndryshojë pasi është publikuar"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:192
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:193
 msgid "Whole project"
 msgstr "I gjithë projekti"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:393
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:401
 msgid "Whole project awarded from {0}"
 msgstr "I gjithë projekti u shpall fitues nga {0}"
 
@@ -4902,7 +5015,7 @@ msgstr "Faturë blerjeje me shumicë"
 msgid "With Hatix"
 msgstr "Te Hatix"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:71
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:72
 msgid ""
 "With Hatix: we are choosing the categories of the parts with you, so the "
 "right distributors receive it. Then it is published."
@@ -4916,9 +5029,9 @@ msgstr ""
 msgid "With Price on Quantity: the first range's From Quantity."
 msgstr "Me Çmim sipas sasisë: Nga sasia e intervalit të parë."
 
-#: hat/public/js/hat.bundle.js:1450
-msgid "With your hotel"
-msgstr "Me hotelin tuaj"
+#: hat/public/js/hat.bundle.js:1464
+msgid "With your business"
+msgstr "Me biznesin tuaj"
 
 #: hat/hatix/doctype/hat_quote/hat_quote.js:35
 msgid "Withdraw"
@@ -4937,7 +5050,7 @@ msgstr "Tërhequr"
 msgid "Without Image"
 msgstr "Pa foto"
 
-#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:137
+#: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:144
 msgid "Without Quotes"
 msgstr "Pa oferta"
 
@@ -4947,15 +5060,15 @@ msgstr "Pa oferta"
 msgid "Work, materials, delivery, timing…"
 msgstr "Punë, materiale, dërgesë, afate…"
 
-#: hat/public/js/hat.bundle.js:1389
+#: hat/public/js/hat.bundle.js:1397
 msgid "Write a review"
 msgstr "Shkruani një vlerësim"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:768
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:784
 msgid "Write your answer"
 msgstr "Shkruani përgjigjen"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:731
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:747
 msgid "Write your question"
 msgstr "Shkruani pyetjen"
 
@@ -4968,19 +5081,19 @@ msgstr "Lloj i gabuar skedari"
 msgid "Yearly fee paid"
 msgstr "Tarifa vjetore u pagua"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:336
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:337
 msgid "You"
 msgstr "Ju"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:593
-msgid "You can only act for your own hotel"
-msgstr "Mund të veproni vetëm për hotelin tuaj"
+#: hat/hatix/doctype/hat_listing/hat_listing.py:594
+msgid "You can only act for your own business"
+msgstr "Mund të veproni vetëm për biznesin tuaj"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:734
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:750
 msgid "You can only ask for your own company"
 msgstr "Mund të pyesni vetëm për kompaninë tuaj"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:492
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:495
 msgid ""
 "You can still publish, choose Selected distributors instead, or ask Hatix to"
 " find companies."
@@ -4992,13 +5105,13 @@ msgstr ""
 msgid "You can still send; the distributor may ask you to add more."
 msgstr "Mund ta dërgoni gjithsesi; distributori mund t’ju kërkojë të shtoni më shumë."
 
-#: hat/hatix/page/hat_distributor/hat_distributor.py:70
+#: hat/hatix/page/hat_hotel/hat_hotel.py:72
+msgid "You cannot see this client"
+msgstr "Nuk mund ta shihni këtë klient"
+
+#: hat/hatix/page/hat_distributor/hat_distributor.py:76
 msgid "You cannot see this distributor"
 msgstr "Nuk mund ta shihni këtë distributor"
-
-#: hat/hatix/page/hat_hotel/hat_hotel.py:69
-msgid "You cannot see this hotel"
-msgstr "Nuk mund ta shihni këtë hotel"
 
 #: hat/storage.py:193 hat/storage.py:196
 msgid "You don't have permission to access this file"
@@ -5011,15 +5124,15 @@ msgstr "Shporta juaj është bosh."
 #. Description of the 'Title' (Data) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid ""
-"Your offer as hotels see it, e.g. pack size or brand details. For a variant,"
-" left as it is, it becomes the product name with the attribute values, e.g. "
-"Brioche Burger Plus 92 g."
+"Your offer as clients see it, e.g. pack size or brand details. For a "
+"variant, left as it is, it becomes the product name with the attribute "
+"values, e.g. Brioche Burger Plus 92 g."
 msgstr ""
-"Oferta juaj siç e shohin hotelet, p.sh. paketimi ose detaje të markës. Për "
+"Oferta juaj siç e shohin klientët, p.sh. paketimi ose detaje të markës. Për "
 "një variant, nëse lihet siç është, bëhet emri i artikullit me vlerat e "
 "atributeve, p.sh. Brioche Burger Plus 92 g."
 
-#: hat/public/js/hat.bundle.js:370
+#: hat/public/js/hat.bundle.js:372
 msgid "Your partner price / unit"
 msgstr "Çmimi juaj i partnerit / njësi"
 
@@ -5045,17 +5158,17 @@ msgstr "Kërkesa juaj për distinktivin {0} u miratua. Është e vlefshme deri m
 msgid "Your request for the {0} badge was rejected: {1}"
 msgstr "Kërkesa juaj për distinktivin {0} u refuzua: {1}"
 
-#: hat/public/js/hat.bundle.js:1459
+#: hat/public/js/hat.bundle.js:1473
 msgid "Your review"
 msgstr "Vlerësimi juaj"
 
 #: hat/public/js/hat.bundle.js:185
 msgid ""
 "Your {0} badge ended on {1}. Renew it now, or your listings will be hidden "
-"from hotels."
+"from clients."
 msgstr ""
 "Distinktivi juaj {0} mbaroi më {1}. Rinovojeni tani, përndryshe produktet "
-"tuaja do t’u fshihen hoteleve."
+"tuaja do t’u fshihen klientëve."
 
 #: hat/verification.py:167
 msgid "Your {0} badge ends in {1} days. Renew it from your dashboard."
@@ -5067,15 +5180,19 @@ msgstr "Distinktivi juaj {0} mbaron më {1}."
 
 #: hat/verification.py:185
 msgid ""
-"Your {0} badge has expired. Your listings are hidden from hotels until you "
+"Your {0} badge has expired. Your listings are hidden from clients until you "
 "renew it."
 msgstr ""
-"Distinktivi juaj {0} ka skaduar. Produktet tuaja u janë fshehur hoteleve "
+"Distinktivi juaj {0} ka skaduar. Produktet tuaja u janë fshehur klientëve "
 "derisa ta rinovoni."
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:283
 msgid "Your {0} badge was revoked: {1}"
 msgstr "Distinktivi juaj {0} u revokua: {1}"
+
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:9 hat/users.py:63
+msgid "client"
+msgstr "klient"
 
 #: hat/hatix/doctype/hat_join_request/hat_join_request.js:9
 msgid "distributor"
@@ -5091,6 +5208,11 @@ msgstr "p.sh. Banjot, Zë dhe ndriçim, Dizajn i brendshëm"
 msgid "e.g. Drinks for the summer season"
 msgstr "p.sh. Pije për sezonin e verës"
 
+#. Description of the 'Type' (Data) field in DocType 'HAT Client Type'
+#: hat/hatix/doctype/hat_client_type/hat_client_type.json
+msgid "e.g. Resort, Café, Wedding Hall."
+msgstr "p.sh. Resort, Kafene, Sallë dasmash."
+
 #. Option for the 'Language' (Select) field in DocType 'HAT Contact Message'
 #. Option for the 'Language' (Select) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
@@ -5099,21 +5221,17 @@ msgid "en"
 msgstr ""
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:406
-#: hat/hatix/page/hat_product/hat_product.js:148 hat/public/js/hat.bundle.js:631
+#: hat/hatix/page/hat_product/hat_product.js:148 hat/public/js/hat.bundle.js:633
 msgid "from"
 msgstr "nga"
 
-#: hat/public/js/hat.bundle.js:449
-msgid "from hotels"
-msgstr "nga hotelet"
+#: hat/public/js/hat.bundle.js:451
+msgid "from clients"
+msgstr "nga klientët"
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:110
 msgid "further notice"
 msgstr "njoftim të mëtejshëm"
-
-#: hat/hatix/doctype/hat_join_request/hat_join_request.js:9
-msgid "hotel"
-msgstr "hotel"
 
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:522
 msgid "lead time {0} days"
@@ -5133,7 +5251,7 @@ msgstr "për {0}"
 msgid "public price"
 msgstr "çmimi publik"
 
-#: hat/public/js/hat.bundle.js:396
+#: hat/public/js/hat.bundle.js:398
 msgid "public price {0}"
 msgstr "çmimi publik {0}"
 
@@ -5145,25 +5263,25 @@ msgid "sq"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:190
-#: hat/public/js/hat.bundle.js:409
+#: hat/public/js/hat.bundle.js:411
 msgid "until {0}"
 msgstr "deri më {0}"
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.py:71
-msgid "{0} already has a user. Link that user to the hotel or distributor by hand."
+#: hat/hatix/doctype/hat_join_request/hat_join_request.py:80
+msgid "{0} already has a user. Link that user to the client or distributor by hand."
 msgstr ""
-"{0} ka tashmë një përdorues. Lidheni atë përdorues me hotelin ose "
+"{0} ka tashmë një përdorues. Lidheni atë përdorues me klientin ose "
 "distributorin manualisht."
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:96
 msgid "{0} already has an open request: {1}."
 msgstr "{0} ka tashmë një kërkesë të hapur: {1}."
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:258
+#: hat/hatix/doctype/hat_listing/hat_listing.py:259
 msgid "{0} already offers this variant of {1} in listing {2}"
 msgstr "{0} e ofron tashmë këtë variant të {1} te produkti {2}"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:261
+#: hat/hatix/doctype/hat_listing/hat_listing.py:262
 msgid ""
 "{0} already offers {1} in listing {2}. To offer another variant, add its "
 "attributes."
@@ -5179,22 +5297,22 @@ msgstr "{0} kërkon distinktivin {1} ({2})"
 msgid "{0} below the minimum order of {1}"
 msgstr "{0} nën porosinë minimale prej {1}"
 
-#: hat/users.py:41
+#: hat/users.py:43
 msgid ""
-"{0} can belong to one hotel or one distributor, not both. Keep only the "
-"Hotel or the Distributor role."
+"{0} can belong to one client or one distributor, not both. Keep only the "
+"Hotel (client) or the Distributor role."
 msgstr ""
-"{0} mund t’i përkasë një hoteli ose një distributori, jo të dyve. Mbani "
-"vetëm rolin Hotel ose Distributor."
+"{0} mund t’i përkasë një klienti ose një distributori, jo të dyve. Mbani "
+"vetëm rolin Hotel (klient) ose Distributor."
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:174
+#: hat/hatix/doctype/hat_listing/hat_listing.py:175
 msgid "{0} can't be both in Contains and May Contain Traces"
 msgstr "{0} nuk mund të jetë njëkohësisht te Përmban dhe te Mund të përmbajë gjurmë"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:113
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:114
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:424
-#: hat/hatix/page/hat_product/hat_product.js:366 hat/public/js/hat.bundle.js:540
-#: hat/public/js/hat.bundle.js:667
+#: hat/hatix/page/hat_product/hat_product.js:366 hat/public/js/hat.bundle.js:542
+#: hat/public/js/hat.bundle.js:669
 msgid "{0} days"
 msgstr "{0} ditë"
 
@@ -5202,11 +5320,11 @@ msgstr "{0} ditë"
 msgid "{0} distributors"
 msgstr "{0} distributorë"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:212
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:217
 msgid "{0} does not list {1} in its delivery coverage"
 msgstr "{0} nuk e ka {1} në mbulimin e dorëzimit"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:70
+#: hat/hatix/doctype/hat_quote/hat_quote.py:72
 msgid ""
 "{0} does not receive this request: it was sent to other distributors, or {0}"
 " doesn't have the {1} badge"
@@ -5214,7 +5332,11 @@ msgstr ""
 "{0} nuk e merr këtë kërkesë: u dërgua te distributorë të tjerë, ose {0} nuk "
 "ka distinktivin {1}"
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:219
+#: hat/clients.py:225
+msgid "{0} does not serve {1} clients"
+msgstr "{0} nuk u shërben klientëve të sektorit {1}"
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:221
 msgid "{0} has already quoted on this request: {1}"
 msgstr "{0} ka dhënë tashmë ofertë për këtë kërkesë: {1}"
 
@@ -5222,7 +5344,7 @@ msgstr "{0} ka dhënë tashmë ofertë për këtë kërkesë: {1}"
 msgid "{0} has already reviewed {1}: edit review {2} instead"
 msgstr "{0} e ka vlerësuar tashmë {1}: ndryshoni vlerësimin {2}"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:320
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:328
 msgid "{0} has no price for the whole project"
 msgstr "{0} nuk ka çmim për të gjithë projektin"
 
@@ -5234,30 +5356,34 @@ msgstr ""
 "{0} e ka distinktivin {1} deri më {2}. Mund të rinovohet nga 30 ditë para "
 "kësaj date."
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:110
-#: hat/hatix/doctype/hat_listing/hat_listing.py:645
+#: hat/hatix/doctype/hat_listing/hat_listing.py:111
+#: hat/hatix/doctype/hat_listing/hat_listing.py:646
 msgid "{0} is a category; choose one of its product groups"
 msgstr "{0} është kategori; zgjidhni një nga grupet e saj të produkteve"
 
-#: hat/hatix/doctype/hat_partnership/hat_partnership.py:59
-msgid "{0} is already an active partnership between this distributor and hotel"
-msgstr "{0} është tashmë një partneritet aktiv midis këtij distributori dhe hoteli"
+#: hat/hatix/doctype/hat_partnership/hat_partnership.py:61
+msgid "{0} is already an active partnership between this distributor and client"
+msgstr "{0} është tashmë një partneritet aktiv mes këtij distributori dhe klienti"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:278
+#: hat/hatix/doctype/hat_listing/hat_listing.py:279
 msgid "{0} is no longer offered by Hatix"
 msgstr "{0} nuk ofrohet më nga Hatix"
 
+#: hat/clients.py:125 hat/hatix/doctype/hat_listing/hat_listing.py:596
+#: hat/hatix/page/hat_hotel/hat_hotel.py:65
+msgid "{0} is not a client"
+msgstr "{0} nuk është klient"
+
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:90
-#: hat/hatix/page/hat_distributor/hat_distributor.py:59
+#: hat/hatix/page/hat_distributor/hat_distributor.py:65
 msgid "{0} is not a distributor"
 msgstr "{0} nuk është distributor"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:595
-#: hat/hatix/page/hat_hotel/hat_hotel.py:62
-msgid "{0} is not a hotel"
-msgstr "{0} nuk është hotel"
+#: hat/clients.py:147
+msgid "{0} is not a type of the sector {1}"
+msgstr "{0} nuk është lloj i sektorit {1}"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:143
+#: hat/hatix/doctype/hat_listing/hat_listing.py:144
 msgid ""
 "{0} is not a valid barcode: it needs 8, 12, 13 or 14 digits with a correct "
 "check digit"
@@ -5265,15 +5391,15 @@ msgstr ""
 "{0} nuk është barkod i vlefshëm: duhen 8, 12, 13 ose 14 shifra me shifër "
 "kontrolli të saktë"
 
-#: hat/users.py:59
+#: hat/users.py:62
 msgid "{0} is not a {1}"
 msgstr "{0} nuk është {1}"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1046
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1047
 msgid "{0} is not published"
 msgstr "{0} nuk është publikuar"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:1048
+#: hat/hatix/doctype/hat_listing/hat_listing.py:1049
 msgid "{0} is out of stock"
 msgstr "{0} nuk është në gjendje"
 
@@ -5281,7 +5407,7 @@ msgstr "{0} nuk është në gjendje"
 msgid "{0} is {1} below its minimum order of {2}."
 msgstr "{0} është {1} nën porosinë minimale prej {2}."
 
-#: hat/public/js/hat.bundle.js:412
+#: hat/public/js/hat.bundle.js:414
 msgid "{0} left"
 msgstr "{0} të mbetura"
 
@@ -5289,11 +5415,11 @@ msgstr "{0} të mbetura"
 msgid "{0} lines in the cart"
 msgstr "{0} rreshta në shportë"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:184
+#: hat/hatix/doctype/hat_listing/hat_listing.py:185
 msgid "{0} must be a PDF or a picture"
 msgstr "{0} duhet të jetë PDF ose foto"
 
-#: hat/hatix/doctype/hat_listing/hat_listing.py:359
+#: hat/hatix/doctype/hat_listing/hat_listing.py:360
 msgid "{0} must be a number from {1} to {2}"
 msgstr "{0} duhet të jetë numër nga {1} deri në {2}"
 
@@ -5313,7 +5439,7 @@ msgstr "{0} oferta të tjera"
 msgid "{0} pcs"
 msgstr "{0} copë"
 
-#: hat/public/js/hat.bundle.js:676
+#: hat/public/js/hat.bundle.js:678
 msgid "{0} pieces per {1} · {2} per piece"
 msgstr "{0} copë për {1} · {2} për copë"
 
@@ -5321,7 +5447,7 @@ msgstr "{0} copë për {1} · {2} për copë"
 msgid "{0} products from {1} distributors"
 msgstr "{0} produkte nga {1} distributorë"
 
-#: hat/public/js/hat.bundle.js:1051
+#: hat/public/js/hat.bundle.js:1053
 msgid "{0} ratings"
 msgstr "{0} vlerësime"
 
@@ -5333,7 +5459,7 @@ msgstr "{0} njësi të mbetura"
 msgid "{0} until {1}"
 msgstr "{0} deri më {1}"
 
-#: hat/hatix/doctype/hat_partnership/hat_partnership.py:69
+#: hat/hatix/doctype/hat_partnership/hat_partnership.py:71
 msgid "{0} {1} must be in the {2} group"
 msgstr "{0} {1} duhet të jetë në grupin {2}"
 
@@ -5342,16 +5468,16 @@ msgstr "{0} {1} duhet të jetë në grupin {2}"
 msgid "{0}% complete"
 msgstr "{0}% i plotë"
 
-#: hat/public/js/hat.bundle.js:408
+#: hat/public/js/hat.bundle.js:410
 #, python-format
 msgid "{0}% off"
 msgstr "{0}% zbritje"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:754
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:770
 msgid "{0}: a distributor asked a question"
 msgstr "{0}: një distributor bëri një pyetje"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:752
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:768
 msgid "{0}: a distributor asks for a site visit"
 msgstr "{0}: një distributor kërkon një vizitë në vend"
 
@@ -5363,23 +5489,23 @@ msgstr "{0}: kategoria {1} është shënuar dy herë"
 msgid "{0}: row {1}: the rate must be between 0 and 100"
 msgstr "{0}: rreshti {1}: përqindja duhet të jetë midis 0 dhe 100"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:787
-msgid "{0}: the hotel answered a question"
-msgstr "{0}: hoteli iu përgjigj një pyetjeje"
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:803
+msgid "{0}: the client answered a question"
+msgstr "{0}: klienti iu përgjigj një pyetjeje"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:369
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:377
 msgid "{0}: your quote was awarded"
 msgstr "{0}: oferta juaj fitoi"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:371
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:379
 msgid "{0}: your quote was not selected"
 msgstr "{0}: oferta juaj nuk u zgjodh"
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:785
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:801
 msgid "{0}: your site visit request was answered"
 msgstr "{0}: kërkesa juaj për vizitë në vend mori përgjigje"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:224
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:229
 msgid "{0}: {1} is below the minimum order of {2}"
 msgstr "{0}: {1} është nën porosinë minimale prej {2}"
 

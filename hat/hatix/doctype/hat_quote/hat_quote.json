@@ -9,6 +9,8 @@
   "title",
   "hotel",
   "hotel_name",
+  "client_sector",
+  "client_type",
   "distributor",
   "distributor_name",
   "column_break_1",
@@ -54,7 +56,7 @@
   {
    "fieldname": "hotel",
    "fieldtype": "Link",
-   "label": "Hotel",
+   "label": "Client",
    "options": "Customer",
    "fetch_from": "quote_request.hotel",
    "read_only": 1,
@@ -63,9 +65,27 @@
   {
    "fieldname": "hotel_name",
    "fieldtype": "Data",
-   "label": "Hotel Name",
+   "label": "Client Name",
    "fetch_from": "hotel.customer_name",
    "read_only": 1
+  },
+  {
+   "fieldname": "client_sector",
+   "fieldtype": "Link",
+   "label": "Client Sector",
+   "options": "HAT Client Sector",
+   "fetch_from": "hotel.hat_client_sector",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "client_type",
+   "fieldtype": "Link",
+   "label": "Client Type",
+   "options": "HAT Client Type",
+   "fetch_from": "hotel.hat_hotel_type",
+   "read_only": 1,
+   "in_standard_filter": 1
   },
   {
    "fieldname": "distributor",
@@ -131,7 +151,7 @@
    "fieldname": "whole_project_price",
    "fieldtype": "Currency",
    "label": "Price for the Whole Project",
-   "description": "Optional: your price if the hotel gives you every part, excluding VAT"
+   "description": "Optional: your price if the client gives you every part, excluding VAT"
   },
   {
    "fieldname": "only_whole",
@@ -167,11 +187,11 @@
   {
    "fieldname": "notes",
    "fieldtype": "Text",
-   "label": "Notes for the Hotel"
+   "label": "Notes for the Client"
   }
  ],
  "links": [],
- "modified": "2026-12-15 18:00:00.000000",
+ "modified": "2026-12-16 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Quote",

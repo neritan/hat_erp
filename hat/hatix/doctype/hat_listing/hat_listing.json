@@ -99,7 +99,7 @@
    "label": "Title",
    "reqd": 1,
    "in_list_view": 0,
-   "description": "Your offer as hotels see it, e.g. pack size or brand details. For a variant, left as it is, it becomes the product name with the attribute values, e.g. Brioche Burger Plus 92 g.",
+   "description": "Your offer as clients see it, e.g. pack size or brand details. For a variant, left as it is, it becomes the product name with the attribute values, e.g. Brioche Burger Plus 92 g.",
    "fetch_from": "item.item_name",
    "fetch_if_empty": 1
   },
@@ -158,7 +158,7 @@
    "label": "Published",
    "default": "1",
    "in_standard_filter": 1,
-   "description": "Visible to hotels. Only distributors verified by Hatix can publish."
+   "description": "Visible to clients. Only distributors verified by Hatix can publish."
   },
   {
    "fieldname": "description_section",
@@ -192,7 +192,7 @@
    "depends_on": "eval:doc.price_type!='Price on Request'",
    "mandatory_depends_on": "eval:doc.price_type=='Fixed Price'",
    "in_list_view": 1,
-   "description": "Public price per unit. Hotels with a partnership see their discounted price. With Price on Quantity: the first range's price.",
+   "description": "Public price per unit. Clients with a partnership see their discounted price. With Price on Quantity: the first range's price.",
    "read_only_depends_on": "eval:doc.price_type=='Price on Quantity'"
   },
   {
@@ -249,7 +249,7 @@
    "fieldtype": "Section Break",
    "label": "Discount",
    "depends_on": "eval:doc.price_type!='Price on Request'",
-   "description": "A discount for every hotel, e.g. a promotion. It ends on the end date or after the number of units, whichever comes first. A hotel with a partnership gets the bigger of the two discounts."
+   "description": "A discount for every client, e.g. a promotion. It ends on the end date or after the number of units, whichever comes first. A client with a partnership gets the bigger of the two discounts."
   },
   {
    "fieldname": "discount_percentage",
@@ -314,7 +314,7 @@
    "fieldtype": "Table",
    "label": "Attribute Values",
    "options": "HAT Listing Attribute",
-   "description": "Pick an attribute and type its value. Use the spelling other distributors use (shown above), so hotels can compare your offer with theirs."
+   "description": "Pick an attribute and type its value. Use the spelling other distributors use (shown above), so clients can compare your offer with theirs."
   },
   {
    "fieldname": "gallery_tab",
@@ -351,7 +351,7 @@
    "fieldtype": "Table",
    "label": "Certificates",
    "options": "HAT Listing Certification",
-   "description": "Certificates of this product (organic, HACCP, Halal, CE…). Attach the document: hotels can open it, and Hatix verifies it. Missing a certification in the list? Ask Hatix."
+   "description": "Certificates of this product (organic, HACCP, Halal, CE…). Attach the document: clients can open it, and Hatix verifies it. Missing a certification in the list? Ask Hatix."
   },
   {
    "fieldname": "profile_tab",
@@ -374,7 +374,7 @@
    "fieldtype": "Int",
    "label": "Pieces per Unit",
    "non_negative": 1,
-   "description": "How many pieces one unit holds, e.g. 48 in a box. Hotels see the price per piece."
+   "description": "How many pieces one unit holds, e.g. 48 in a box. Clients see the price per piece."
   },
   {
    "fieldname": "country_of_origin",
@@ -463,7 +463,7 @@
    "fieldname": "documents_section",
    "fieldtype": "Section Break",
    "label": "Documents",
-   "description": "PDF or picture. Hotels open them from the listing."
+   "description": "PDF or picture. Clients open them from the listing."
   },
   {
    "fieldname": "data_sheet",
@@ -493,7 +493,7 @@
    "read_only": 1,
    "no_copy": 1,
    "in_list_view": 1,
-   "description": "How complete the listing is for hotels. Complete listings come first on the marketplace."
+   "description": "How complete the listing is for clients. Complete listings come first on the marketplace."
   },
   {
    "fieldname": "completeness_html",
@@ -513,7 +513,7 @@
  ],
  "image_field": "image",
  "links": [],
- "modified": "2026-11-28 17:00:00.000000",
+ "modified": "2026-12-16 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Listing",

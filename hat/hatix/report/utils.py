@@ -1,7 +1,7 @@
 """Shared helpers for the Hatix reports.
 
 Every report reads through `frappe.get_list`, so it shows what the user may see in the desk: HAT
-staff see everything, a hotel only its own requests and orders (its User Permission on Customer)
+staff see everything, a client only its own requests and orders (its User Permission on Customer)
 and a distributor only their own quotes and orders (their User Permission on Supplier), plus the
 doctypes' own rules (hotels see published listings of verified distributors, never a draft quote).
 """
@@ -59,7 +59,7 @@ def get_order_requests(filters, extra_fields=()):
 	"""Order requests in the period (by their date), drafts left out: a draft is still a cart."""
 	from_date, to_date = date_range(filters, days=90)
 	conditions = [["transaction_date", "between", [from_date, to_date]], ["status", "!=", "Draft"]]
-	for field in ("hotel", "distributor", "status"):
+	for field in ("hotel", "client_sector", "client_type", "distributor", "status"):
 		if filters.get(field):
 			conditions.append([field, "=", filters[field]])
 	return get_list(
@@ -68,6 +68,8 @@ def get_order_requests(filters, extra_fields=()):
 			"name",
 			"hotel",
 			"hotel_name",
+			"client_sector",
+			"client_type",
 			"distributor",
 			"distributor_name",
 			"status",

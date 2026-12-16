@@ -77,6 +77,9 @@ def setup():
 	set_product_kinds()
 	create_masters("HAT Allergen", "allergen_name", ALLERGENS)
 	create_masters("HAT Dietary Tag", "tag_name", [(t, None) for t in DIETARY_TAGS])
+	from hat.clients import create_client_sectors
+
+	create_client_sectors()
 
 
 # Product links show the product name, not the item code (HAT-FB-0001 means nothing to users):
@@ -159,11 +162,9 @@ def ensure_root_groups():
 
 
 def create_party_groups():
-	"""Hotels are customers in the "Hotel" group; distributors are suppliers in "Distributor"."""
-	for doctype, name, parent_field in (
-		("Customer Group", "Hotel", "parent_customer_group"),
-		("Supplier Group", "Distributor", "parent_supplier_group"),
-	):
+	"""Distributors are suppliers in "Distributor". Clients are customers in the sector groups under
+	Commercial, created with the sectors (hat.clients.create_client_sectors)."""
+	for doctype, name, parent_field in (("Supplier Group", "Distributor", "parent_supplier_group"),):
 		if not frappe.db.exists(doctype, name):
 			frappe.get_doc(
 				{
@@ -176,41 +177,61 @@ def create_party_groups():
 
 
 def get_custom_fields():
-	hotel_only = "eval:doc.customer_group=='Hotel'"
+	hotel_only = "eval:hat.clients.is_client_doc(doc)"
 	distributor_only = "eval:doc.supplier_group=='Distributor'"
 	return {
 		"Customer": [
+			# Clients (docs/specs/clients.md): the "Hotel" group holds every client business; the
+			# sector says what kind it is and which details apply
 			dict(
 				fieldname="hat_hotel_section",
 				fieldtype="Section Break",
-				label="Hotel Details",
+				label="Client Details",
 				insert_after="language",
 				depends_on=hotel_only,
 				collapsible=0,
+			),
+			dict(
+				fieldname="hat_client_sector",
+				fieldtype="Link",
+				label="Sector",
+				options="HAT Client Sector",
+				insert_after="hat_hotel_section",
+				in_standard_filter=1,
+			),
+			dict(
+				fieldname="hat_hotel_type",
+				fieldtype="Link",
+				label="Type",
+				options="HAT Client Type",
+				insert_after="hat_client_sector",
+				in_standard_filter=1,
 			),
 			dict(
 				fieldname="hat_star_rating",
 				fieldtype="Select",
 				label="Stars",
 				options="\n1\n2\n3\n4\n5",
-				insert_after="hat_hotel_section",
+				insert_after="hat_hotel_type",
 				in_standard_filter=1,
-			),
-			dict(
-				fieldname="hat_hotel_type",
-				fieldtype="Select",
-				label="Property Type",
-				options="\nHotel\nResort\nBoutique Hotel\nApartments\nRestaurant\nBar",
-				insert_after="hat_star_rating",
-				in_standard_filter=1,
+				depends_on="eval:hat.clients.has(doc, 'has_stars_rooms')",
 			),
 			dict(
 				fieldname="hat_number_of_rooms",
 				fieldtype="Int",
 				label="Number of Rooms",
-				insert_after="hat_hotel_type",
+				insert_after="hat_star_rating",
+				depends_on="eval:hat.clients.has(doc, 'has_stars_rooms')",
 			),
-			dict(fieldname="hat_hotel_column", fieldtype="Column Break", insert_after="hat_number_of_rooms"),
+			dict(
+				fieldname="hat_seats",
+				fieldtype="Int",
+				label="Seats",
+				description="Restaurant seats, or guests for catering and events",
+				insert_after="hat_number_of_rooms",
+				depends_on="eval:hat.clients.has(doc, 'has_seats')",
+			),
+			dict(fieldname="hat_hotel_column", fieldtype="Column Break", insert_after="hat_seats"),
 			dict(
 				fieldname="hat_city",
 				fieldtype="Data",
@@ -236,7 +257,7 @@ def get_custom_fields():
 			dict(
 				fieldname="hat_profile_tab",
 				fieldtype="Tab Break",
-				label="Hotel Profile",
+				label="Client Profile",
 				insert_after="supplier_numbers",
 				depends_on=hotel_only,
 			),
@@ -265,10 +286,18 @@ def get_custom_fields():
 				insert_after="hat_categories",
 			),
 			dict(
+				fieldname="hat_sectors_served",
+				fieldtype="Table MultiSelect",
+				label="Sectors Served",
+				options="HAT Sector Served",
+				insert_after="hat_coverage",
+				description="The kinds of clients you sell to. Leave empty to serve every sector.",
+			),
+			dict(
 				fieldname="hat_minimum_order",
 				fieldtype="Currency",
 				label="Minimum Order",
-				insert_after="hat_coverage",
+				insert_after="hat_sectors_served",
 			),
 			dict(
 				fieldname="hat_distributor_column", fieldtype="Column Break", insert_after="hat_minimum_order"
@@ -309,7 +338,7 @@ def get_custom_fields():
 			dict(
 				fieldname="hat_average_rating",
 				fieldtype="Rating",
-				label="Average Rating from Hotels",
+				label="Average Rating from Clients",
 				insert_after="hat_verification_request",
 				read_only=1,
 				no_copy=1,
@@ -375,12 +404,12 @@ def get_custom_fields():
 			dict(
 				fieldname="hat_hotel",
 				fieldtype="Link",
-				label="Hotel",
+				label="Client",
 				options="Customer",
 				insert_after="hat_structure_section",
 				depends_on="eval:hat.users.needs_structure(doc, 'Hotel')",
 				mandatory_depends_on="eval:hat.users.needs_structure(doc, 'Hotel')",
-				description="The hotel this user works for. A hotel user belongs to exactly one hotel.",
+				description="The client this user works for. A client user belongs to exactly one client.",
 			),
 			dict(
 				fieldname="hat_distributor",

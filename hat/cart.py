@@ -17,7 +17,7 @@ from hat.hatix.doctype.hat_partnership.hat_partnership import (
 def resolve_cart_hotel(hotel=None):
 	hotel = resolve_hotel(hotel)
 	if not hotel:
-		frappe.throw(_("Select the hotel whose cart you want to see"))
+		frappe.throw(_("Select the client whose cart you want to see"))
 	return hotel
 
 

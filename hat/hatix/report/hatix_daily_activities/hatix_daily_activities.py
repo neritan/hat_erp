@@ -24,7 +24,7 @@ COUNTS = (
 		[["status", "!=", "Draft"]],
 	),
 	("ratings", "Ratings", "HAT Distributor Rating", "creation", []),
-	("hotels", "New Hotels", "Customer", "creation", [["customer_group", "=", "Hotel"]]),
+	("hotels", "New Clients", "Customer", "creation", [["customer_group", "descendants of", "Commercial"]]),
 	("distributors", "New Distributors", "Supplier", "creation", [["supplier_group", "=", "Distributor"]]),
 )
 

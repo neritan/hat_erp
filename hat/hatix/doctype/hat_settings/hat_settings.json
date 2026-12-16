@@ -50,13 +50,13 @@
    "label": "Empty unused carts after (days)",
    "default": "14",
    "non_negative": 1,
-   "description": "A hotel's cart is emptied when nobody at the hotel has changed it for this many days. 0 keeps carts forever."
+   "description": "A client's cart is emptied when nobody at that client has changed it for this many days. 0 keeps carts forever."
   },
   {
    "fieldname": "verification_section",
    "fieldtype": "Section Break",
    "label": "Distributor Verification",
-   "description": "The badge distributors need to publish listings and to be seen by hotels. They apply with a verification request; approval gives the badge for a year."
+   "description": "The badge distributors need to publish listings and to be seen by clients. They apply with a verification request; approval gives the badge for a year."
   },
   {
    "fieldname": "verification_badge_name",
@@ -205,7 +205,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-16 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Settings",

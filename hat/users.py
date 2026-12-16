@@ -1,6 +1,7 @@
 """One structure per marketplace user.
 
-A hotel user works for exactly one hotel (a Customer in the "Hotel" group) and a distributor user
+A client user (role Hotel) works for exactly one client (a Customer in a client group, see
+hat/clients.py) and a distributor user
 for exactly one distributor (a Supplier in the "Distributor" group). The structure is chosen on the
 User form (`hat_hotel` / `hat_distributor`) when the user gets the Hotel or Distributor role, and
 HAT keeps the user's User Permission in step with it: that permission is what limits the user to
@@ -13,12 +14,13 @@ User Permission would shut them out of all the others.
 import frappe
 from frappe import _
 
+from hat.clients import is_client
 from hat.navigation import is_marketplace_only
 
-# role: (User field, linked doctype, group field, group)
+# role: (User field, linked doctype)
 STRUCTURES = {
-	"Hotel": ("hat_hotel", "Customer", "customer_group", "Hotel"),
-	"Distributor": ("hat_distributor", "Supplier", "supplier_group", "Distributor"),
+	"Hotel": ("hat_hotel", "Customer"),
+	"Distributor": ("hat_distributor", "Supplier"),
 }
 PARTY_DOCTYPES = ("Customer", "Supplier")
 
@@ -38,13 +40,13 @@ def validate(doc, method=None):
 		return
 	if all(role in roles for role in STRUCTURES):
 		frappe.throw(
-			_("{0} can belong to one hotel or one distributor, not both. Keep only the Hotel or the Distributor role.").format(
-				frappe.bold(doc.name)
-			),
+			_(
+				"{0} can belong to one client or one distributor, not both. Keep only the Hotel (client) or the Distributor role."
+			).format(frappe.bold(doc.name)),
 			title=_("One structure per user"),
 		)
 	role = get_structure_role(roles)
-	field, doctype, group_field, group = STRUCTURES[role]
+	field, _doctype = STRUCTURES[role]
 	for other, (other_field, *_rest) in STRUCTURES.items():
 		if other != role:
 			doc.set(other_field, None)
@@ -55,8 +57,20 @@ def validate(doc, method=None):
 			_("Choose the {0} that {1} belongs to.").format(_(role).lower(), frappe.bold(doc.name)),
 			title=_("Missing {0}").format(_(role)),
 		)
-	if frappe.db.get_value(doctype, value, group_field) != group:
-		frappe.throw(_("{0} is not a {1}").format(frappe.bold(value), _(role).lower()))
+	if not belongs(role, value):
+		frappe.throw(
+			_("{0} is not a {1}").format(
+				frappe.bold(value), _("client") if role == "Hotel" else _(role).lower()
+			)
+		)
+
+
+def belongs(role, name):
+	"""Whether the Customer or Supplier `name` is a structure of the role: a client for Hotel, a
+	distributor for Distributor."""
+	if role == "Hotel":
+		return is_client(name)
+	return frappe.db.get_value("Supplier", name, "supplier_group") == "Distributor"
 
 
 def sync_permission(doc, method=None):
@@ -91,7 +105,7 @@ def backfill():
 	Users set up before the structure fields existed were linked by hand. Users with none, or with
 	several, stay empty, and the User form asks for the structure the next time they are saved.
 	"""
-	for role, (field, doctype, group_field, group) in STRUCTURES.items():
+	for role, (field, doctype) in STRUCTURES.items():
 		users = frappe.get_all(
 			"Has Role", filters={"parenttype": "User", "role": role}, pluck="parent", distinct=True
 		)
@@ -105,7 +119,7 @@ def backfill():
 				for name in frappe.get_all(
 					"User Permission", filters={"user": user, "allow": doctype}, pluck="for_value"
 				)
-				if frappe.db.get_value(doctype, name, group_field) == group
+				if belongs(role, name)
 			]
 			if len(linked) == 1:
 				frappe.db.set_value("User", user, field, linked[0], update_modified=False)

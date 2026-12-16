@@ -63,7 +63,7 @@ class HATDistributorRating(Document):
 		)
 		if (order.hotel, order.distributor) != (self.hotel, self.distributor):
 			frappe.throw(
-				_("Order Request {0} is not between this hotel and distributor").format(self.order_request)
+				_("Order Request {0} is not between this client and distributor").format(self.order_request)
 			)
 		if order.status != "Completed":
 			frappe.throw(_("Only completed order requests can be rated"))

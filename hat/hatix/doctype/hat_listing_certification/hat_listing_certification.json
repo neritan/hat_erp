@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-11-28 12:00:00.000000",
+ "modified": "2026-12-16 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Listing Certification",
@@ -39,7 +39,7 @@
    "label": "Valid Until",
    "in_list_view": 1,
    "columns": 2,
-   "description": "Leave empty if the certificate doesn't expire. Expired certificates are not shown to hotels."
+   "description": "Leave empty if the certificate doesn't expire. Expired certificates are not shown to clients."
   },
   {
    "fieldname": "document",
@@ -47,7 +47,7 @@
    "label": "Document",
    "in_list_view": 1,
    "columns": 2,
-   "description": "The certificate (PDF or picture). Hotels who can see the listing can open it."
+   "description": "The certificate (PDF or picture). Clients who can see the listing can open it."
   },
   {
    "fieldname": "verified",

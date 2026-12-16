@@ -36,8 +36,8 @@ class HATProductPage {
 				fieldname: "hotel",
 				fieldtype: "Link",
 				options: "Customer",
-				label: __("Prices for hotel"),
-				get_query: () => ({ filters: { customer_group: "Hotel" } }),
+				label: __("Prices for client"),
+				get_query: () => ({ filters: hat.clients.filters() }),
 				change: () => this.load(this.route),
 			});
 		}

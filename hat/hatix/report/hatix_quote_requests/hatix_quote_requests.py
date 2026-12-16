@@ -65,8 +65,9 @@ def execute(filters=None):
 def get_requests(filters):
 	from_date, to_date = date_range(filters, days=90)
 	conditions = [["creation", "between", [from_date, to_date]]]
-	if filters.get("hotel"):
-		conditions.append(["hotel", "=", filters.hotel])
+	for field in ("hotel", "client_sector", "client_type"):
+		if filters.get(field):
+			conditions.append([field, "=", filters[field]])
 	if filters.get("status"):
 		conditions.append(["status", "=", filters.status])
 	return get_list(
@@ -87,7 +88,13 @@ def get_columns():
 			"width": 130,
 		},
 		{"fieldname": "title", "label": _("Title"), "fieldtype": "Data", "width": 200},
-		{"fieldname": "hotel", "label": _("Hotel"), "fieldtype": "Link", "options": "Customer", "width": 160},
+		{
+			"fieldname": "hotel",
+			"label": _("Client"),
+			"fieldtype": "Link",
+			"options": "Customer",
+			"width": 160,
+		},
 		{"fieldname": "status", "label": _("Status"), "fieldtype": "Data", "width": 100},
 		{"fieldname": "creation", "label": _("Created"), "fieldtype": "Datetime", "width": 150},
 		{"fieldname": "quote_deadline", "label": _("Quotes Due By"), "fieldtype": "Datetime", "width": 150},

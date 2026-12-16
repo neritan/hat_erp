@@ -163,6 +163,8 @@ def join(
 	star_rating: str | None = None,
 	hotel_type: str | None = None,
 	number_of_rooms: str | int | None = None,
+	client_sector: str | None = None,
+	seats: str | int | None = None,
 	supplies: str | None = None,
 	delivery_regions: str | None = None,
 	message: str | None = None,
@@ -172,8 +174,10 @@ def join(
 	"""The website's Join form. `website` is the honeypot: people never see it, bots fill it."""
 	if website:
 		return {"ok": True}
-	if join_as not in ("Hotel", "Distributor"):
-		frappe.throw(_("Choose hotel or distributor."))
+	if join_as == "Hotel":  # forms opened before clients replaced hotels (HAT-133)
+		join_as = "Client"
+	if join_as not in ("Client", "Distributor"):
+		frappe.throw(_("Choose client or distributor."))
 	if not _clean(business_name) or not _clean(first_name):
 		frappe.throw(_("Please fill in the required fields."))
 	nipt = clean_nipt(nipt)
@@ -183,7 +187,8 @@ def join(
 		)
 	if str(accept_terms).lower() not in ("1", "true", "on", "yes"):
 		frappe.throw(_("Please accept the terms and the privacy policy."))
-	hotel = join_as == "Hotel"
+	hotel = join_as == "Client"
+	sector, client_type = _client_choice(client_sector, hotel_type) if hotel else (None, None)
 	doc = frappe.get_doc(
 		{
 			"doctype": "HAT Join Request",
@@ -197,8 +202,10 @@ def join(
 			"phone": _clean(phone, 40),
 			"city": _clean(city),
 			"star_rating": _clean(star_rating, 1) if hotel and _clean(star_rating, 1) in "12345" else None,
-			"hotel_type": _clean(hotel_type) if hotel else None,
+			"client_sector": sector,
+			"hotel_type": client_type,
 			"number_of_rooms": frappe.utils.cint(number_of_rooms) if hotel else 0,
+			"seats": frappe.utils.cint(seats) if hotel else 0,
 			"supplies": _clean(supplies, 2000) if not hotel else None,
 			"delivery_regions": _clean(delivery_regions, 2000) if not hotel else None,
 			"message": _clean(message, 5000),
@@ -206,13 +213,23 @@ def join(
 			"accepted_terms_on": now_datetime(),
 		}
 	)
-	if doc.hotel_type and doc.hotel_type not in frappe.get_meta("HAT Join Request").get_options(
-		"hotel_type"
-	).split("\n"):
-		doc.hotel_type = None
 	doc.insert(ignore_permissions=True)
 	# The same answer whether or not the email already has an account: the form must not tell.
 	return {"ok": True}
+
+
+def _client_choice(sector, client_type):
+	"""The sector and type a visitor chose, if they exist (a type outside the sector is dropped)."""
+	sector = _clean(sector)
+	client_type = _clean(client_type)
+	if sector and not frappe.db.exists("HAT Client Sector", {"name": sector, "disabled": 0}):
+		sector = None
+	type_sector = client_type and frappe.db.get_value(
+		"HAT Client Type", {"name": client_type, "disabled": 0}, "sector"
+	)
+	if not type_sector or (sector and type_sector != sector):
+		return sector, None
+	return type_sector, client_type
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
