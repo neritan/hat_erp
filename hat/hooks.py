@@ -158,6 +158,9 @@ doc_events = {
 	"Item": {
 		"before_insert": "hat.hatix.doctype.hat_listing.hat_listing.set_item_code",
 	},
+	"Customer": {
+		"validate": "hat.clients.validate_customer",
+	},
 	"Supplier": {
 		"validate": ["hat.commission.validate_distributor", "hat.verification.validate_supplier"],
 	},

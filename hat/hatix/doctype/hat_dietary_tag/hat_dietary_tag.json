@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-11-29 12:00:00.000000",
+ "modified": "2026-12-16 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Dietary Tag",
@@ -25,7 +25,7 @@
    "reqd": 1,
    "unique": 1,
    "in_list_view": 1,
-   "description": "As hotels see it on the listing, e.g. Vegan, Gluten-free, Halal."
+   "description": "As clients see it on the listing, e.g. Vegan, Gluten-free, Halal."
   },
   {
    "fieldname": "disabled",

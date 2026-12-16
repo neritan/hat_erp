@@ -57,11 +57,11 @@
   {
    "child": 0,
    "collapsible": 1,
-   "filters": "[[\"Customer\", \"customer_group\", \"=\", \"Hotel\", false]]",
+   "filters": "[[\"Customer\", \"customer_group\", \"descendants of\", \"Commercial\", false]]",
    "icon": "hotel",
    "indent": 0,
    "keep_closed": 0,
-   "label": "Hotels",
+   "label": "Clients",
    "link_to": "Customer",
    "link_type": "DocType",
    "show_arrow": 0,
@@ -304,7 +304,7 @@
    "icon": "chart-column",
    "indent": 0,
    "keep_closed": 0,
-   "label": "Orders by Hotel",
+   "label": "Orders by Client",
    "link_to": "Hatix Orders by Hotel",
    "link_type": "Report",
    "show_arrow": 0,
@@ -323,7 +323,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-16 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "Hatix",

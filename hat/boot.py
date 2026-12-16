@@ -10,6 +10,7 @@ def boot_session(bootinfo):
 	fix_erpnext_app_route(bootinfo)
 	boot_theme(bootinfo)
 	boot_verification(bootinfo)
+	boot_client_sectors(bootinfo)
 
 
 def keep_marketplace_users_in_hatix(bootinfo):
@@ -60,3 +61,21 @@ def fix_erpnext_app_route(bootinfo):
 			and frappe.db.exists("Workspace", "Home")
 		):
 			app["app_route"] = "/desk/home"
+
+
+def boot_client_sectors(bootinfo):
+	"""Which details each client sector has, so forms show Stars, Rooms and Seats as the sector is
+	chosen (hat.clients.has in hat.bundle.js)."""
+	rows = frappe.get_all(
+		"HAT Client Sector", fields=["name", "has_stars_rooms", "has_seats", "customer_group"]
+	)
+	bootinfo["hat_client_sectors"] = {
+		row.name: {
+			"has_stars_rooms": row.has_stars_rooms,
+			"has_seats": row.has_seats,
+			"customer_group": row.customer_group,
+		}
+		for row in rows
+	}
+	# {client customer group: sector}
+	bootinfo["hat_client_groups"] = {row.customer_group: row.name for row in rows if row.customer_group}

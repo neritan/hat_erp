@@ -309,7 +309,12 @@ def count_queries(fn):
 def make_hotel(name):
 	if not frappe.db.exists("Customer", name):
 		frappe.get_doc(
-			{"doctype": "Customer", "customer_name": name, "customer_group": "Hotel", "territory": "Tiranë"}
+			{
+				"doctype": "Customer",
+				"customer_name": name,
+				"customer_group": "Hotel & Accommodation",
+				"territory": "Tiranë",
+			}
 		).insert(ignore_permissions=True)
 	return name
 

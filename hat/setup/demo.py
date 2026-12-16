@@ -15,6 +15,7 @@ from functools import cache
 import frappe
 from frappe.utils import add_days, now_datetime, today
 
+from hat.clients import sector_group
 from hat.hatix.doctype.hat_listing.hat_listing import next_item_code
 from hat.setup.catalogue import CATALOGUE, CATEGORY_CODES
 
@@ -250,6 +251,9 @@ HOTELS = {
 	"Bujtina Theth Alpine": ("Shkodër", "Theth", "", "Apartments", 12, 42.3956, 19.7744),
 	"Hotel Pogradeci Liqen": ("Korçë", "Pogradec", "4", "Hotel", 66, 40.9025, 20.6525),
 	"Restorant Rrapi Korçë": ("Korçë", "Korçë", "", "Restaurant", 0, 40.6186, 20.7808),
+	# Clients beyond hotels (docs/specs/clients.md): the type gives the sector
+	"Kafe Piazza Durrës": ("Durrës", "Durrës", "", "Café", 0, 41.3133, 19.4458),
+	"Catering Festa Tiranë": ("Tiranë", "Tiranë", "", "Catering", 0, 41.3275, 19.8187),
 }
 
 # distributor: [(item group, title, uom, price or None for price on request, minimum qty, lead days)]
@@ -867,7 +871,7 @@ def create_hotel(name, county, city, stars, hotel_type, rooms, latitude, longitu
 		{
 			"doctype": "Customer",
 			"customer_name": name,
-			"customer_group": "Hotel",
+			"customer_group": sector_group(frappe.db.get_value("HAT Client Type", hotel_type, "sector")),
 			"customer_type": "Company",
 			"territory": county,
 			"hat_city": city,

@@ -25,7 +25,7 @@
    "label": "Quote Requests per Month"
   }
  ],
- "content": "[{\"id\": \"hdr1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Overview</b></span>\", \"col\": 12}}, {\"id\": \"nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hotels\", \"col\": 4}}, {\"id\": \"nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Distributors\", \"col\": 4}}, {\"id\": \"nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Partnerships\", \"col\": 4}}, {\"id\": \"nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Order Requests\", \"col\": 4}}, {\"id\": \"nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"HAT Commission Earned\", \"col\": 4}}, {\"id\": \"nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Published Listings\", \"col\": 4}}, {\"id\": \"nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Quote Requests\", \"col\": 4}}, {\"id\": \"nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Order Requests This Month\", \"col\": 4}}, {\"id\": \"nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales This Month\", \"col\": 4}}, {\"id\": \"sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr3\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Activity</b></span>\", \"col\": 12}}, {\"id\": \"ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Order Requests per Month\", \"col\": 6}}, {\"id\": \"ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sales per Month\", \"col\": 6}}, {\"id\": \"ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Order Requests by Status\", \"col\": 6}}, {\"id\": \"ch3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Top Distributors by Sales\", \"col\": 6}}, {\"id\": \"ch4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Listings by Category\", \"col\": 6}}, {\"id\": \"ch5\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Quote Requests per Month\", \"col\": 6}}, {\"id\": \"sp2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Go to</b></span>\", \"col\": 12}}, {\"id\": \"sc6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Marketplace\", \"col\": 4}}, {\"id\": \"sc7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quote Requests\", \"col\": 4}}, {\"id\": \"sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Hotels\", \"col\": 4}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Distributors\", \"col\": 4}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Order Requests\", \"col\": 4}}, {\"id\": \"sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Partnerships\", \"col\": 4}}, {\"id\": \"sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Distributor Ratings\", \"col\": 4}}, {\"id\": \"sc5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Categories\", \"col\": 4}}, {\"id\": \"sp3\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr4\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Catalogue\", \"col\": 4}}, {\"id\": \"rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quote Request Analysis\", \"col\": 4}}, {\"id\": \"rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales by Distributor\", \"col\": 4}}, {\"id\": \"rp3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Orders by Hotel\", \"col\": 4}}, {\"id\": \"rp4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Daily Activities\", \"col\": 4}}]",
+ "content": "[{\"id\": \"hdr1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Overview</b></span>\", \"col\": 12}}, {\"id\": \"nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Hotels\", \"col\": 4}}, {\"id\": \"nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Distributors\", \"col\": 4}}, {\"id\": \"nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Partnerships\", \"col\": 4}}, {\"id\": \"nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Order Requests\", \"col\": 4}}, {\"id\": \"nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"HAT Commission Earned\", \"col\": 4}}, {\"id\": \"nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Published Listings\", \"col\": 4}}, {\"id\": \"nc6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Quote Requests\", \"col\": 4}}, {\"id\": \"nc7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Order Requests This Month\", \"col\": 4}}, {\"id\": \"nc8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales This Month\", \"col\": 4}}, {\"id\": \"sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr3\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Activity</b></span>\", \"col\": 12}}, {\"id\": \"ch0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Order Requests per Month\", \"col\": 6}}, {\"id\": \"ch1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sales per Month\", \"col\": 6}}, {\"id\": \"ch2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Order Requests by Status\", \"col\": 6}}, {\"id\": \"ch3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Top Distributors by Sales\", \"col\": 6}}, {\"id\": \"ch4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Listings by Category\", \"col\": 6}}, {\"id\": \"ch5\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Quote Requests per Month\", \"col\": 6}}, {\"id\": \"sp2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Go to</b></span>\", \"col\": 12}}, {\"id\": \"sc6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Marketplace\", \"col\": 4}}, {\"id\": \"sc7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quote Requests\", \"col\": 4}}, {\"id\": \"sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Clients\", \"col\": 4}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Distributors\", \"col\": 4}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Order Requests\", \"col\": 4}}, {\"id\": \"sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Partnerships\", \"col\": 4}}, {\"id\": \"sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Distributor Ratings\", \"col\": 4}}, {\"id\": \"sc5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Categories\", \"col\": 4}}, {\"id\": \"sp3\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr4\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"rp0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Product Catalogue\", \"col\": 4}}, {\"id\": \"rp1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Quote Request Analysis\", \"col\": 4}}, {\"id\": \"rp2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales by Distributor\", \"col\": 4}}, {\"id\": \"rp3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Orders by Client\", \"col\": 4}}, {\"id\": \"rp4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Daily Activities\", \"col\": 4}}]",
  "creation": "2026-10-01 20:08:13.443489",
  "custom_blocks": [],
  "docstatus": 0,
@@ -38,13 +38,13 @@
  "label": "Hatix",
  "link_type": "DocType",
  "links": [],
- "modified": "2026-11-20 17:00:00.000000",
+ "modified": "2026-12-16 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "Hatix",
  "number_cards": [
   {
-   "label": "Hotels",
+   "label": "Clients",
    "number_card_name": "Hotels"
   },
   {
@@ -102,10 +102,11 @@
   },
   {
    "color": "Green",
-   "doc_view": "",
-   "label": "Hotels",
-   "type": "URL",
-   "url": "/desk/customer?customer_group=Hotel"
+   "doc_view": "List",
+   "label": "Clients",
+   "link_to": "Customer",
+   "stats_filter": "[[\"Customer\", \"customer_group\", \"descendants of (inclusive)\", \"Commercial\", false]]",
+   "type": "DocType"
   },
   {
    "color": "Blue",
@@ -169,7 +170,7 @@
   {
    "color": "Grey",
    "doc_view": "",
-   "label": "Orders by Hotel",
+   "label": "Orders by Client",
    "link_to": "Hatix Orders by Hotel",
    "report_ref_doctype": "HAT Order Request",
    "type": "Report"

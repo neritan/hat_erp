@@ -130,7 +130,7 @@ EN = {
 			{
 				"icon": "music",
 				"title": "Artists and events",
-				"text": "Live music and vocalists, DJs and performers, certified for hotel events and parties. Secure bookings.",
+				"text": "Live music and vocalists, DJs and performers, certified for your events and parties. Secure bookings.",
 			},
 			{
 				"icon": "messages-square",
@@ -301,16 +301,36 @@ EN = {
 		"email": "Email",
 		"phone": "Phone",
 		"stars": "Stars",
+		"sector": "Sector",
 		"hotel_type": "Type of business",
-		"hotel_types": {
+		# Sectors and types are records (HAT Client Sector / HAT Client Type); these are their names
+		# as the website shows them. A record missing here shows its own name.
+		"sector_labels": {
+			"Hotel & Accommodation": "Hotel & accommodation",
+			"Restaurant & Bar": "Restaurant & bar",
+			"Catering & Events": "Catering & events",
+			"Other": "Other",
+		},
+		"type_labels": {
 			"Hotel": "Hotel",
 			"Resort": "Resort",
 			"Boutique Hotel": "Boutique hotel",
 			"Apartments": "Apartments",
+			"Guesthouse": "Guesthouse",
+			"Hostel": "Hostel",
 			"Restaurant": "Restaurant",
 			"Bar": "Bar",
+			"Café": "Café",
+			"Fast Food": "Fast food",
+			"Beach Club": "Beach club",
+			"Catering": "Catering",
+			"Event Venue": "Event venue",
+			"Wedding Hall": "Wedding hall",
+			"Canteen": "Canteen",
+			"Other": "Other",
 		},
 		"rooms": "Number of rooms",
+		"seats": "Seats or guests",
 		"supplies": "What do you supply?",
 		"supplies_hint": "For example: dairy, meat, cleaning products, linen",
 		"regions": "Where do you deliver?",
@@ -360,9 +380,9 @@ EN = {
 				],
 			},
 			{
-				"title": "5. Hotels",
+				"title": "5. HoReCa businesses",
 				"text": [
-					"Hotels order in good faith and pay distributors as agreed with them. Ratings must reflect real experience with an order."
+					"HoReCa businesses order in good faith and pay distributors as agreed with them. Ratings must reflect real experience with an order."
 				],
 			},
 			{
@@ -380,7 +400,7 @@ EN = {
 			{
 				"title": "8. Liability",
 				"text": [
-					"Hatix provides the platform as it is. We are not liable for products, deliveries or payments between hotels and distributors, or for losses caused by how the platform is used, except where the law says otherwise."
+					"Hatix provides the platform as it is. We are not liable for products, deliveries or payments between HoReCa businesses and distributors, or for losses caused by how the platform is used, except where the law says otherwise."
 				],
 			},
 			{
@@ -421,7 +441,7 @@ EN = {
 			{
 				"title": "Who sees it",
 				"text": [
-					"The businesses you trade with on Hatix see what they need for the order or quote: for example a distributor sees the hotel's name and the contact for the order. Our hosting and storage providers process data for us under contract. We don't sell personal data."
+					"The businesses you trade with on Hatix see what they need for the order or quote: for example a distributor sees the business's name and the contact for the order. Our hosting and storage providers process data for us under contract. We don't sell personal data."
 				],
 			},
 			{
@@ -593,7 +613,7 @@ SQ = {
 			{
 				"icon": "music",
 				"title": "Artistë & evente",
-				"text": "Muzikë live & vokalistë, DJ & performancë, performues të certifikuar për evente & festa hoteli. Rezervime të sigurta.",
+				"text": "Muzikë live & vokalistë, DJ & performancë, performues të certifikuar për eventet & festat tuaja. Rezervime të sigurta.",
 			},
 			{
 				"icon": "messages-square",
@@ -764,16 +784,34 @@ SQ = {
 		"email": "Email",
 		"phone": "Telefon",
 		"stars": "Yje",
+		"sector": "Sektori",
 		"hotel_type": "Lloji i biznesit",
-		"hotel_types": {
+		"sector_labels": {
+			"Hotel & Accommodation": "Hotel & akomodim",
+			"Restaurant & Bar": "Restorant & bar",
+			"Catering & Events": "Catering & evente",
+			"Other": "Tjetër",
+		},
+		"type_labels": {
 			"Hotel": "Hotel",
 			"Resort": "Resort",
 			"Boutique Hotel": "Hotel butik",
 			"Apartments": "Apartamente",
+			"Guesthouse": "Bujtinë",
+			"Hostel": "Hostel",
 			"Restaurant": "Restorant",
 			"Bar": "Bar",
+			"Café": "Kafene",
+			"Fast Food": "Fast food",
+			"Beach Club": "Beach club",
+			"Catering": "Catering",
+			"Event Venue": "Ambient eventesh",
+			"Wedding Hall": "Sallë dasmash",
+			"Canteen": "Mensë",
+			"Other": "Tjetër",
 		},
 		"rooms": "Numri i dhomave",
+		"seats": "Vende ulëse ose të ftuar",
 		"supplies": "Çfarë furnizoni?",
 		"supplies_hint": "Për shembull: bulmet, mish, produkte pastrimi, tekstile",
 		"regions": "Ku dorëzoni?",
@@ -823,9 +861,9 @@ SQ = {
 				],
 			},
 			{
-				"title": "5. Hotelet",
+				"title": "5. Bizneset HoReCa",
 				"text": [
-					"Hotelet porosisin me mirëbesim dhe paguajnë distributorët siç kanë rënë dakord me ta. Vlerësimet duhet të pasqyrojnë përvojën e vërtetë me një porosi."
+					"Bizneset HoReCa porosisin me mirëbesim dhe paguajnë distributorët siç kanë rënë dakord me ta. Vlerësimet duhet të pasqyrojnë përvojën e vërtetë me një porosi."
 				],
 			},
 			{
@@ -843,7 +881,7 @@ SQ = {
 			{
 				"title": "8. Përgjegjësia",
 				"text": [
-					"Hatix e ofron platformën ashtu siç është. Nuk përgjigjemi për produktet, dorëzimet ose pagesat mes hoteleve dhe distributorëve, as për humbjet e shkaktuara nga mënyra e përdorimit të platformës, përveç rasteve kur ligji parashikon ndryshe."
+					"Hatix e ofron platformën ashtu siç është. Nuk përgjigjemi për produktet, dorëzimet ose pagesat mes bizneseve HoReCa dhe distributorëve, as për humbjet e shkaktuara nga mënyra e përdorimit të platformës, përveç rasteve kur ligji parashikon ndryshe."
 				],
 			},
 			{
@@ -886,7 +924,7 @@ SQ = {
 			{
 				"title": "Kush i sheh",
 				"text": [
-					"Bizneset me të cilat tregtoni në Hatix shohin atë që u duhet për porosinë ose ofertën: për shembull, një distributor sheh emrin e hotelit dhe kontaktin për porosinë. Ofruesit tanë të hostimit dhe ruajtjes i përpunojnë të dhënat për ne sipas kontratës. Nuk shesim të dhëna personale."
+					"Bizneset me të cilat tregtoni në Hatix shohin atë që u duhet për porosinë ose ofertën: për shembull, një distributor sheh emrin e biznesit dhe kontaktin për porosinë. Ofruesit tanë të hostimit dhe ruajtjes i përpunojnë të dhënat për ne sipas kontratës. Nuk shesim të dhëna personale."
 				],
 			},
 			{

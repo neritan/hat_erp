@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-11-29 12:00:00.000000",
+ "modified": "2026-12-16 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Join Request",
@@ -19,7 +19,7 @@
    "fieldname": "join_as",
    "fieldtype": "Select",
    "label": "Join As",
-   "options": "Hotel\nDistributor",
+   "options": "Client\nDistributor",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -38,7 +38,7 @@
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "Albanian tax number (NUIS) as typed on the website. Check it is active before approving. On approval it becomes the Tax ID of the hotel or distributor."
+   "description": "Albanian tax number (NUIS) as typed on the website. Check it is active before approving. On approval it becomes the Tax ID of the client or distributor."
   },
   {
    "fieldname": "city",
@@ -125,20 +125,29 @@
   {
    "fieldname": "hotel_section",
    "fieldtype": "Section Break",
-   "label": "Hotel",
-   "depends_on": "eval:doc.join_as==\"Hotel\""
+   "label": "Client",
+   "depends_on": "eval:doc.join_as==\"Client\""
+  },
+  {
+   "fieldname": "client_sector",
+   "fieldtype": "Link",
+   "label": "Sector",
+   "options": "HAT Client Sector",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "hotel_type",
+   "fieldtype": "Link",
+   "label": "Type",
+   "options": "HAT Client Type"
   },
   {
    "fieldname": "star_rating",
    "fieldtype": "Select",
    "label": "Stars",
-   "options": "\n1\n2\n3\n4\n5"
-  },
-  {
-   "fieldname": "hotel_type",
-   "fieldtype": "Select",
-   "label": "Property Type",
-   "options": "\nHotel\nResort\nBoutique Hotel\nApartments\nRestaurant\nBar"
+   "options": "\n1\n2\n3\n4\n5",
+   "depends_on": "eval:hat.clients.has(doc, 'has_stars_rooms', 'client_sector')"
   },
   {
    "fieldname": "column_break_hotel",
@@ -147,7 +156,15 @@
   {
    "fieldname": "number_of_rooms",
    "fieldtype": "Int",
-   "label": "Number of Rooms"
+   "label": "Number of Rooms",
+   "depends_on": "eval:hat.clients.has(doc, 'has_stars_rooms', 'client_sector')"
+  },
+  {
+   "fieldname": "seats",
+   "fieldtype": "Int",
+   "label": "Seats",
+   "description": "Restaurant seats, or guests for catering and events",
+   "depends_on": "eval:hat.clients.has(doc, 'has_seats', 'client_sector')"
   },
   {
    "fieldname": "distributor_section",
@@ -187,10 +204,10 @@
   {
    "fieldname": "customer",
    "fieldtype": "Link",
-   "label": "Hotel",
+   "label": "Client",
    "options": "Customer",
    "read_only": 1,
-   "depends_on": "eval:doc.join_as==\"Hotel\""
+   "depends_on": "eval:doc.join_as==\"Client\""
   },
   {
    "fieldname": "supplier",
@@ -237,10 +254,12 @@
   "email",
   "phone",
   "hotel_section",
-  "star_rating",
+  "client_sector",
   "hotel_type",
+  "star_rating",
   "column_break_hotel",
   "number_of_rooms",
+  "seats",
   "distributor_section",
   "supplies",
   "column_break_distributor",

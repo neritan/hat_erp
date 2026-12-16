@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-12-16 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hatix",
+ "name": "HAT Client Sector",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "autoname": "field:sector_name",
+ "naming_rule": "By fieldname",
+ "title_field": "sector_name",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "HAT Staff",
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Distributor",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "Hotel",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  }
+ ],
+ "fields": [
+  {
+   "fieldname": "sector_name",
+   "fieldtype": "Data",
+   "label": "Sector",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "A kind of client business, e.g. Hotel & Accommodation or Restaurant & Bar."
+  },
+  {
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group",
+   "options": "Customer Group",
+   "in_list_view": 1,
+   "description": "Clients of this sector are in this group, under Commercial. Hatix sets it from the sector."
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "has_stars_rooms",
+   "fieldtype": "Check",
+   "label": "Has Stars and Rooms",
+   "in_list_view": 1,
+   "description": "Clients of this sector give their star rating and number of rooms."
+  },
+  {
+   "fieldname": "has_seats",
+   "fieldtype": "Check",
+   "label": "Has Seats",
+   "in_list_view": 1,
+   "description": "Clients of this sector give their number of seats (or guests)."
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  }
+ ],
+ "field_order": [
+  "sector_name",
+  "customer_group",
+  "sort_order",
+  "has_stars_rooms",
+  "has_seats",
+  "disabled"
+ ]
+}

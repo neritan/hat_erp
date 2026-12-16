@@ -6,7 +6,7 @@ frappe.ui.form.on("HAT Join Request", {
 		if (frm.is_new() || frm.doc.status !== "New" || !frm.has_perm("write")) return;
 
 		frm.add_custom_button(__("Approve"), () => {
-			const what = frm.doc.join_as === "Hotel" ? __("hotel") : __("distributor");
+			const what = frm.doc.join_as === "Client" ? __("client") : __("distributor");
 			frappe.confirm(
 				__(
 					"Create the {0} {1} and a user for {2}? They get an email to set their password.",

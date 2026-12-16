@@ -1,9 +1,9 @@
 # Copyright (c) 2026, HAT and contributors
 # For license information, please see license.txt
 
-"""A hotel or distributor asking to join Hatix from the website (/join).
+"""A client or distributor asking to join Hatix from the website (/join).
 
-HAT staff approve it, which creates the hotel (Customer) or distributor (Supplier) and its first
+HAT staff approve it, which creates the client (Customer) or distributor (Supplier) and its first
 user, or reject it with a reason. Approval never marks a distributor verified: staff still check it.
 """
 
@@ -11,6 +11,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
+from hat.clients import check_client_details, sector_group
 from hat.notifications import can_send_email
 from hat.website import notify_staff
 
@@ -26,15 +27,16 @@ class HATJoinRequest(Document):
 
 		accepted_terms_on: DF.Datetime | None
 		business_name: DF.Data
-		city: DF.Data | None
+		city: DF.Data
+		client_sector: DF.Link | None
 		country: DF.Link | None
 		customer: DF.Link | None
 		delivery_regions: DF.SmallText | None
 		email: DF.Data
 		first_name: DF.Data
-		hotel_type: DF.Literal["", "Hotel", "Resort", "Boutique Hotel", "Apartments", "Restaurant", "Bar"]
+		hotel_type: DF.Link | None
 		job_title: DF.Data | None
-		join_as: DF.Literal["Hotel", "Distributor"]
+		join_as: DF.Literal["Client", "Distributor"]
 		language: DF.Literal["sq", "en"]
 		last_name: DF.Data | None
 		message: DF.Text | None
@@ -42,12 +44,19 @@ class HATJoinRequest(Document):
 		number_of_rooms: DF.Int
 		phone: DF.Data | None
 		rejection_reason: DF.SmallText | None
+		seats: DF.Int
 		star_rating: DF.Literal["", "1", "2", "3", "4", "5"]
 		status: DF.Literal["New", "Approved", "Rejected"]
 		supplier: DF.Link | None
 		supplies: DF.SmallText | None
 		user: DF.Link | None
 	# end: auto-generated types
+
+	def validate(self):
+		if self.join_as == "Client":
+			check_client_details(
+				self, "client_sector", "hotel_type", "star_rating", "number_of_rooms", "seats"
+			)
 
 	def after_insert(self):
 		notify_staff(
@@ -64,16 +73,16 @@ class HATJoinRequest(Document):
 
 	@frappe.whitelist()
 	def approve(self):
-		"""Create the hotel or distributor and its first user; Frappe emails them a welcome link."""
+		"""Create the client or distributor and its first user; Frappe emails them a welcome link."""
 		self._check_new()
 		if frappe.db.exists("User", self.email):
 			frappe.throw(
-				_("{0} already has a user. Link that user to the hotel or distributor by hand.").format(
+				_("{0} already has a user. Link that user to the client or distributor by hand.").format(
 					frappe.bold(self.email)
 				),
 				title=_("User exists"),
 			)
-		hotel = self.join_as == "Hotel"
+		hotel = self.join_as == "Client"
 		party_doctype = "Customer" if hotel else "Supplier"
 		for doctype in ("Customer", "Supplier"):
 			if existing := frappe.db.get_value(doctype, {"tax_id": self.nipt}):
@@ -96,13 +105,15 @@ class HATJoinRequest(Document):
 				{
 					"doctype": "Customer",
 					"customer_name": self.business_name,
-					"customer_group": "Hotel",
+					"customer_group": sector_group(self.client_sector),
 					"customer_type": "Company",
 					"tax_id": self.nipt,
 					"hat_city": self.city,
+					"hat_client_sector": self.client_sector,
 					"hat_star_rating": self.star_rating,
 					"hat_hotel_type": self.hotel_type,
 					"hat_number_of_rooms": self.number_of_rooms,
+					"hat_seats": self.seats,
 				}
 			)
 		else:
@@ -137,7 +148,8 @@ class HATJoinRequest(Document):
 				"mobile_no": self.phone,
 				# Without an outgoing email account Frappe can't send it and logs an error instead
 				"send_welcome_email": int(can_send_email()),
-				"roles": [{"role": self.join_as}],
+				# Clients have the Hotel role (internal id, docs/specs/clients.md)
+				"roles": [{"role": "Hotel" if hotel else "Distributor"}],
 				"hat_hotel" if hotel else "hat_distributor": party.name,
 			}
 		)

@@ -193,8 +193,8 @@ class HATMarketplace {
 				fieldname: "hotel",
 				fieldtype: "Link",
 				options: "Customer",
-				label: __("Prices for hotel"),
-				get_query: () => ({ filters: { customer_group: "Hotel" } }),
+				label: __("Prices for client"),
+				get_query: () => ({ filters: hat.clients.filters() }),
 				change: () => {
 					refresh();
 					this.update_cart_count();
@@ -324,7 +324,7 @@ class HATMarketplace {
 				? __("Prices for {0}. Partner prices are shown where you have a partnership.", [
 						this.hotel,
 				  ])
-				: __("Public prices. Choose a hotel to see its partner prices.")
+				: __("Public prices. Choose a client to see its partner prices.")
 		);
 		this.$more.html(
 			message.has_more

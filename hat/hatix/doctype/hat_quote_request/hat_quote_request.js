@@ -7,11 +7,12 @@ const is_hat_staff = () =>
 
 frappe.ui.form.on("HAT Quote Request", {
 	setup(frm) {
-		frm.set_query("hotel", () => ({ filters: { customer_group: "Hotel" } }));
+		frm.set_query("hotel", () => ({ filters: hat.clients.filters() }));
 		frm.set_query("item_group", "items", () => ({ filters: { is_group: 0 } }));
 		frm.set_query("item_group", "parts", () => ({ filters: { is_group: 0 } }));
 		frm.set_query("invited_distributors", () => ({
 			query: `${QUOTE_REQUEST_API}.distributor_query`,
+			filters: { hotel: frm.doc.hotel },
 		}));
 		// ERPNext's item search shortens the description in the dropdown (the default shows it whole)
 		frm.set_query("item", "items", () => ({
@@ -355,7 +356,7 @@ function render_questions(frm) {
 									q.name
 							  )}">${__("Answer")}</button>`
 							: `<div class="text-muted small">${__(
-									"Waiting for the hotel's answer"
+									"Waiting for the client's answer"
 							  )}</div>`;
 					return `<div class="hat-qa">
 						<div>${kind}<b>${who}</b></div>
@@ -406,7 +407,9 @@ function ask(frm, kind) {
 				reqd: 1,
 				description: visit
 					? __("Who comes, and what you need to see")
-					: __("The hotel's answer is shared with every distributor, without your name"),
+					: __(
+							"The client's answer is shared with every distributor, without your name"
+					  ),
 			},
 			...(visit
 				? [

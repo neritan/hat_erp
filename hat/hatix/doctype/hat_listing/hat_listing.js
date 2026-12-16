@@ -86,7 +86,7 @@ async function show_profile(frm) {
 	}
 	const notes = [
 		!frm.doc.published &&
-			__("Not published: hotels don't see this listing on the marketplace yet."),
+			__("Not published: clients don't see this listing on the marketplace yet."),
 		frm.is_dirty() && __("The profile shows the saved listing. Save to see your changes."),
 	].filter(Boolean);
 	wrapper
@@ -123,7 +123,7 @@ async function show_insights(frm) {
 				<span class="text-muted small">${
 					missing.length
 						? __("Complete listings come first on the marketplace.")
-						: __("Everything hotels look for is there.")
+						: __("Everything clients look for is there.")
 				}</span>
 			</div>
 			<div class="hat-ins-checks">${completeness.checks
@@ -150,8 +150,8 @@ async function show_insights(frm) {
 		)}"><div class="text-muted small">${label}</div><div class="hat-ins-value">${value}</div></div>`;
 	$numbers.html(`
 		<div class="hat-ins-stats">
-			${stat(__("Views"), format_number(n.views, null, 0), __("Times hotel users opened this listing"))}
-			${stat(__("Hotels"), format_number(n.hotels, null, 0), __("Different hotels that viewed it"))}
+			${stat(__("Views"), format_number(n.views, null, 0), __("Times client users opened this listing"))}
+			${stat(__("Clients"), format_number(n.hotels, null, 0), __("Different clients that viewed it"))}
 			${stat(
 				__("In carts"),
 				format_number(n.carts, null, 0),
@@ -162,11 +162,11 @@ async function show_insights(frm) {
 			${stat(
 				__("Conversion"),
 				n.conversion === null ? "–" : `${n.conversion}%`,
-				__("Orders for every 100 hotels that viewed it")
+				__("Orders for every 100 clients that viewed it")
 			)}
 		</div>
 		<div class="text-muted small">${__(
-			"Views are counted when a hotel opens the listing from the marketplace. Hotel names are not shown."
+			"Views are counted when a client opens the listing from the marketplace. Client names are not shown."
 		)}</div>`);
 }
 

@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-11-28 12:00:00.000000",
+ "modified": "2026-12-16 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Certification",
@@ -28,7 +28,7 @@
    "reqd": 1,
    "unique": 1,
    "in_list_view": 1,
-   "description": "As hotels will see it on the badge, e.g. EU Organic, HACCP, CE Marking"
+   "description": "As clients will see it on the badge, e.g. EU Organic, HACCP, CE Marking"
   },
   {
    "fieldname": "issuer",
@@ -67,7 +67,7 @@
    "fieldname": "description",
    "fieldtype": "Small Text",
    "label": "What it proves",
-   "description": "Shown to hotels when they hover the badge."
+   "description": "Shown to clients when they hover the badge."
   }
  ],
  "permissions": [

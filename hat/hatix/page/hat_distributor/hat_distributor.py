@@ -43,6 +43,12 @@ def get_distributor(distributor: str, hotel: str | None = None) -> dict:
 		pluck="item_group",
 		order_by="idx asc",
 	)
+	card.sectors = frappe.get_all(
+		"HAT Sector Served",
+		filters={"parenttype": "Supplier", "parentfield": "hat_sectors_served", "parent": distributor},
+		pluck="sector",
+		order_by="idx asc",
+	)
 	return {
 		"distributor": card,
 		"scores": get_scores(distributor),

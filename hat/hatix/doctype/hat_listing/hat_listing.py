@@ -9,6 +9,7 @@ from frappe.utils import cint, flt, getdate, today
 from frappe.utils.html_utils import sanitize_html
 from frappe.utils.nestedset import get_ancestors_of
 
+from hat.clients import check_serves, client_sector, is_client, serves, serving_condition
 from hat.hatix.doctype.hat_partnership.hat_partnership import (
 	get_active_partnership,
 	validate_party_group,
@@ -285,7 +286,7 @@ class HATListing(Document):
 				expired.append(row.certification)
 		if expired:
 			frappe.msgprint(
-				_("Expired, so not shown to hotels: {0}").format(", ".join(frappe.bold(c) for c in expired)),
+				_("Expired, so not shown to clients: {0}").format(", ".join(frappe.bold(c) for c in expired)),
 				indicator="orange",
 				alert=True,
 			)
@@ -578,7 +579,7 @@ def get_user_hotel(user=None):
 		filters={"user": user or frappe.session.user, "allow": "Customer"},
 		pluck="for_value",
 	)
-	hotels = [c for c in customers if frappe.db.get_value("Customer", c, "customer_group") == "Hotel"]
+	hotels = [c for c in customers if is_client(c)]
 	return hotels[0] if len(hotels) == 1 else None
 
 
@@ -590,9 +591,9 @@ def resolve_hotel(hotel=None):
 	if not hotel or hotel == own:
 		return own
 	if not set(frappe.get_roles()) & STAFF_ROLES or not frappe.has_permission("Customer", "read", hotel):
-		frappe.throw(_("You can only act for your own hotel"), frappe.PermissionError)
-	if frappe.db.get_value("Customer", hotel, "customer_group") != "Hotel":
-		frappe.throw(_("{0} is not a hotel").format(frappe.bold(hotel)))
+		frappe.throw(_("You can only act for your own business"), frappe.PermissionError)
+	if not is_client(hotel):
+		frappe.throw(_("{0} is not a client").format(frappe.bold(hotel)))
 	return hotel
 
 
@@ -619,7 +620,7 @@ def get_distributors_for_region(hotel: str | None = None) -> list[str]:
 	hotel = resolve_hotel(hotel)
 	territory = hotel and frappe.db.get_value("Customer", hotel, "territory")
 	if not territory:
-		frappe.throw(_("Set the hotel's Territory to filter by delivery region"))
+		frappe.throw(_("Set the client's Territory to filter by delivery region"))
 	coverage = {}
 	for row in frappe.get_all(
 		"HAT Coverage Area", filters={"parenttype": "Supplier"}, fields=["parent", "territory"]
@@ -1048,7 +1049,8 @@ def add_to_order(listing: str, qty: float, hotel: str | None = None) -> str:
 		frappe.throw(_("{0} is out of stock").format(frappe.bold(doc.title)))
 	hotel = resolve_hotel(hotel)
 	if not hotel:
-		frappe.throw(_("Select the hotel you are ordering for"))
+		frappe.throw(_("Select the client you are ordering for"))
+	check_serves(doc.distributor, hotel)
 
 	draft = frappe.get_list(
 		"HAT Order Request",
@@ -1085,13 +1087,16 @@ def is_hotel_only(user):
 
 
 def get_permission_query_conditions(user=None):
-	"""Hotels only see published listings of verified distributors."""
+	"""Clients only see published listings of verified distributors that serve their sector
+	(docs/specs/clients.md)."""
 	user = user or frappe.session.user
 	if not is_hotel_only(user):
 		return ""
+	sector = client_sector(get_user_hotel(user))
 	return (
 		"`tabHAT Listing`.published = 1 and `tabHAT Listing`.distributor in "
-		"(select name from `tabSupplier` where hat_verified = 1)"
+		"(select name from `tabSupplier` where hat_verified = 1) and "
+		+ serving_condition("`tabHAT Listing`.distributor", sector)
 	)
 
 
@@ -1099,7 +1104,11 @@ def has_permission(doc, ptype=None, user=None):
 	user = user or frappe.session.user
 	if not is_hotel_only(user):
 		return True
-	return bool(doc.published and frappe.db.get_value("Supplier", doc.distributor, "hat_verified"))
+	return bool(
+		doc.published
+		and frappe.db.get_value("Supplier", doc.distributor, "hat_verified")
+		and serves(doc.distributor, client_sector(get_user_hotel(user)))
+	)
 
 
 def get_product_kind(item_group):

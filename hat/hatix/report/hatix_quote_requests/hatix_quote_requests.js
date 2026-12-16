@@ -16,10 +16,26 @@ frappe.query_reports["Hatix Quote Requests"] = {
 		},
 		{
 			fieldname: "hotel",
-			label: __("Hotel"),
+			label: __("Client"),
 			fieldtype: "Link",
 			options: "Customer",
-			get_query: () => ({ filters: { customer_group: "Hotel" } }),
+			get_query: () => ({ filters: hat.clients.filters() }),
+		},
+		{
+			fieldname: "client_sector",
+			label: __("Sector"),
+			fieldtype: "Link",
+			options: "HAT Client Sector",
+		},
+		{
+			fieldname: "client_type",
+			label: __("Type"),
+			fieldtype: "Link",
+			options: "HAT Client Type",
+			get_query: () => {
+				const sector = frappe.query_report.get_filter_value("client_sector");
+				return { filters: sector ? { sector } : {} };
+			},
 		},
 		{
 			fieldname: "status",

@@ -6,6 +6,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate
 
+from hat.clients import validate_client
+
 
 class HATPartnership(Document):
 	# begin: auto-generated types
@@ -37,7 +39,7 @@ class HATPartnership(Document):
 	_DOCTYPE_NAME = "HAT Partnership"
 
 	def validate(self):
-		validate_party_group("Customer", self.hotel, "Hotel")
+		validate_client(self.hotel)
 		validate_party_group("Supplier", self.distributor, "Distributor")
 		if self.end_date and getdate(self.end_date) < getdate(self.start_date):
 			frappe.throw(_("End Date cannot be before Start Date"))
@@ -56,7 +58,7 @@ class HATPartnership(Document):
 		)
 		if other:
 			frappe.throw(
-				_("{0} is already an active partnership between this distributor and hotel").format(
+				_("{0} is already an active partnership between this distributor and client").format(
 					frappe.bold(other)
 				)
 			)

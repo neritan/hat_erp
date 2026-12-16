@@ -8,8 +8,10 @@ from frappe.model.workflow import apply_workflow
 from frappe.utils import add_days, flt, get_datetime, getdate, now_datetime, nowdate
 from frappe.utils.nestedset import get_ancestors_of, get_descendants_of
 
+from hat.clients import check_serves, client_sector, serving, validate_client
 from hat.hatix.doctype.hat_listing.hat_listing import (
 	STAFF_ROLES,
+	get_user_hotel,
 	is_hotel_only,
 	resolve_hotel,
 )
@@ -34,6 +36,8 @@ class HATQuoteRequest(Document):
 			HATQuoteRequestItem,
 		)
 
+		client_sector: DF.Link | None
+		client_type: DF.Link | None
 		delivery_address: DF.Link | None
 		hotel: DF.Link
 		hotel_city: DF.Data | None
@@ -52,7 +56,7 @@ class HATQuoteRequest(Document):
 	_DOCTYPE_NAME = "HAT Quote Request"
 
 	def validate(self):
-		validate_party_group("Customer", self.hotel, "Hotel")
+		validate_client(self.hotel)
 		if self.request_kind == "Project":
 			if not self.parts:
 				frappe.throw(_("Add at least one part to the project"))
@@ -94,6 +98,7 @@ class HATQuoteRequest(Document):
 				continue
 			seen.add(row.distributor)
 			validate_party_group("Supplier", row.distributor, "Distributor")
+			check_serves(row.distributor, self.hotel)
 
 	def validate_lines_locked(self):
 		"""Distributors quote on the request as published, so its products and parts only change
@@ -167,8 +172,11 @@ class HATQuoteRequest(Document):
 		"""Before publishing: how many distributors receive the request, and which products or
 		parts reach nobody (or, for Selected, which chosen distributors can't receive it)."""
 		self.check_permission("read")
+		sector = client_sector(self.hotel)
 		if self.audience == "Selected":
-			receiving = set(receiving_distributors({row.distributor for row in self.invited_distributors}))
+			receiving = set(
+				receiving_distributors({row.distributor for row in self.invited_distributors}, sector)
+			)
 			return {
 				"audience": "Selected",
 				"total": len(receiving),
@@ -182,7 +190,7 @@ class HATQuoteRequest(Document):
 		for kind, label, group in [("Part", part.title, part.item_group) for part in self.parts] + [
 			("Product", row.description, row.item_group) for row in self.items
 		]:
-			distributors = get_matching_distributors([group]) if group else []
+			distributors = get_matching_distributors([group], sector) if group else []
 			everyone.update(distributors)
 			rows.append({"kind": kind, "label": label, "category": group, "count": len(distributors)})
 		return {"audience": "Open", "total": len(everyone), "rows": rows}
@@ -501,37 +509,42 @@ def find_offer(offers, line, choice):
 	return line_offers[0] if len(line_offers) == 1 else None
 
 
-def receiving_distributors(distributors):
+def receiving_distributors(distributors, sector=None):
 	"""Of these distributors, the ones that may receive quote requests and projects. Today: verified
-	(the badge); with distributor contracts, those with a contract."""
+	(the badge); with distributor contracts, those with a contract. With `sector`, only those that
+	serve clients of that sector (docs/specs/clients.md)."""
 	if not distributors:
 		return []
-	return frappe.get_all(
-		"Supplier",
-		filters={
-			"name": ("in", list(distributors)),
-			"supplier_group": "Distributor",
-			"hat_verified": 1,
-			"disabled": 0,
-		},
-		pluck="name",
+	return serving(
+		frappe.get_all(
+			"Supplier",
+			filters={
+				"name": ("in", list(distributors)),
+				"supplier_group": "Distributor",
+				"hat_verified": 1,
+				"disabled": 0,
+			},
+			pluck="name",
+		),
+		sector,
 	)
 
 
 def get_request_distributors(doc):
 	"""Who receives a request: the distributors the hotel chose, or every distributor matching
 	its products' and parts' categories."""
+	sector = client_sector(doc.hotel)
 	if doc.audience == "Selected":
-		return receiving_distributors({row.distributor for row in doc.invited_distributors})
+		return receiving_distributors({row.distributor for row in doc.invited_distributors}, sector)
 	groups = [row.item_group for row in doc.items] + [
 		part.item_group for part in doc.parts if part.item_group
 	]
-	return get_matching_distributors(groups)
+	return get_matching_distributors(groups, sector)
 
 
-def get_matching_distributors(item_groups):
+def get_matching_distributors(item_groups, sector=None):
 	"""Receiving distributors that supply any of these groups: by Categories Supplied
-	(the group or a parent of it) or by a listing in the group."""
+	(the group or a parent of it) or by a listing in the group. With `sector`, only those serving it."""
 	item_groups = [g for g in item_groups if g]
 	if not item_groups:
 		return []
@@ -545,7 +558,7 @@ def get_matching_distributors(item_groups):
 	) | set(
 		frappe.get_all("HAT Listing", filters={"item_group": ("in", list(item_groups))}, pluck="distributor")
 	)
-	return receiving_distributors(candidates)
+	return receiving_distributors(candidates, sector)
 
 
 def get_distributor_groups(distributor):
@@ -606,7 +619,7 @@ def add_to_quote_request(item: str, qty: float, hotel: str | None = None) -> str
 	"""Add a product to the hotel's draft quote request, creating it if needed."""
 	hotel = resolve_hotel(hotel)
 	if not hotel:
-		frappe.throw(_("Select the hotel you are asking for"))
+		frappe.throw(_("Select the client you are asking for"))
 	draft = frappe.get_list(
 		"HAT Quote Request",
 		filters={"hotel": hotel, "status": "Draft"},
@@ -649,9 +662,11 @@ def add_to_quote_request(item: str, qty: float, hotel: str | None = None) -> str
 def distributor_query(
 	doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict | None
 ) -> list[tuple[str, str]]:
-	"""Distributors a hotel can send a request to. The standard search filters on Supplier.disabled,
-	a field hotels may not read, so they search here."""
+	"""Distributors a client can send a request to: receiving ones that serve the client's sector
+	(`filters.hotel`, else the user's own client). The standard search filters on Supplier.disabled,
+	a field clients may not read, so they search here."""
 	frappe.has_permission("HAT Quote Request", "create", throw=True)
+	client = (filters or {}).get("hotel") or get_user_hotel()
 	names = receiving_distributors(
 		frappe.get_all(
 			"Supplier",
@@ -659,7 +674,8 @@ def distributor_query(
 			or_filters={"name": ("like", f"%{txt}%"), "supplier_name": ("like", f"%{txt}%")},
 			pluck="name",
 			ignore_permissions=True,
-		)
+		),
+		client_sector(client) if client and frappe.has_permission("Customer", "read", client) else None,
 	)
 	rows = frappe.get_all(
 		"Supplier",
@@ -784,7 +800,7 @@ def answer_question(question: str, answer: str) -> None:
 		(
 			_("{0}: your site visit request was answered")
 			if doc.kind == "Site Visit"
-			else _("{0}: the hotel answered a question")
+			else _("{0}: the client answered a question")
 		).format(request.title),
 	)
 

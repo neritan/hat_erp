@@ -27,6 +27,8 @@ class HATQuote(Document):
 
 		from hat.hatix.doctype.hat_quote_item.hat_quote_item import HATQuoteItem
 
+		client_sector: DF.Link | None
+		client_type: DF.Link | None
 		delivery_days: DF.Int
 		distributor: DF.Link
 		distributor_name: DF.Data | None
@@ -133,7 +135,7 @@ class HATQuote(Document):
 					)
 				if flt(listing.minimum_qty) > flt(row.qty):
 					frappe.throw(
-						_("Row {0}: the minimum order for {1} is {2}, the hotel asks for {3}").format(
+						_("Row {0}: the minimum order for {1} is {2}, the client asks for {3}").format(
 							row.idx, frappe.bold(listing.title), listing.minimum_qty, row.qty
 						)
 					)
@@ -193,7 +195,7 @@ class HATQuote(Document):
 			row.can_supply and flt(row.price) > 0 for row in self.parts
 		):
 			frappe.throw(
-				_("To give a price for the whole project, price every part too, so the hotel can compare")
+				_("To give a price for the whole project, price every part too, so the client can compare")
 			)
 		if self.only_whole and not flt(self.whole_project_price):
 			frappe.throw(_("Enter the price for the whole project, or untick Only as a Whole"))

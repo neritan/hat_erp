@@ -89,7 +89,7 @@ def get_columns():
 		{"fieldname": "requests", "label": _("Requests"), "fieldtype": "Int", "width": 90},
 		{"fieldname": "orders", "label": _("Orders"), "fieldtype": "Int", "width": 80},
 		{"fieldname": "lost", "label": _("Rejected / Cancelled"), "fieldtype": "Int", "width": 140},
-		{"fieldname": "hotels", "label": _("Hotels"), "fieldtype": "Int", "width": 80},
+		{"fieldname": "hotels", "label": _("Clients"), "fieldtype": "Int", "width": 80},
 		{"fieldname": "sales", "label": _("Sales"), "fieldtype": "Currency", "width": 130},
 		{"fieldname": "commission", "label": _("Commission"), "fieldtype": "Currency", "width": 120},
 		{"fieldname": "average_order", "label": _("Average Order"), "fieldtype": "Currency", "width": 120},

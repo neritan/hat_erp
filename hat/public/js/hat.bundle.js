@@ -183,7 +183,7 @@ hat.verification.banner_html = (s, several) => {
 	} else if (s.verified && s.in_grace) {
 		color = "red";
 		text = __(
-			"Your {0} badge ended on {1}. Renew it now, or your listings will be hidden from hotels.",
+			"Your {0} badge ended on {1}. Renew it now, or your listings will be hidden from clients.",
 			[badge, until]
 		);
 		actions = s.can_apply ? button("start", __("Renew"), true) : "";
@@ -196,7 +196,9 @@ hat.verification.banner_html = (s, several) => {
 		text = until ? __("{0} until {1}", [badge, until]) : badge;
 	} else {
 		color = "orange";
-		text = __("Get the {0} badge to publish your listings and to be seen by hotels.", [badge]);
+		text = __("Get the {0} badge to publish your listings and to be seen by clients.", [
+			badge,
+		]);
 		actions = s.can_apply ? button("start", __("Apply for {0}", [badge]), true) : "";
 	}
 	return `<div class="hat-verification-banner hat-verification-${color}" data-distributor="${esc(
@@ -272,12 +274,12 @@ hat.marketplace.add_to_order = async (listing, hotel, qty) => {
 			{
 				fieldname: "hotel",
 				fieldtype: "Link",
-				label: __("Hotel"),
+				label: __("Client"),
 				options: "Customer",
 				reqd: 1,
 				default: price.hotel,
 				hidden: price.hotel ? 1 : 0,
-				get_query: () => ({ filters: { customer_group: "Hotel" } }),
+				get_query: () => ({ filters: hat.clients.filters() }),
 			},
 			{
 				fieldname: "qty",
@@ -447,7 +449,7 @@ hat.marketplace.distributor_card_html = (d) => {
 	const esc = frappe.utils.escape_html;
 	const rating = d.hat_average_rating
 		? `<span class="hat-pp-rating">★ ${(d.hat_average_rating * 5).toFixed(1)}</span> ${__(
-				"from hotels"
+				"from clients"
 		  )}`
 		: __("No ratings yet");
 	const region =
@@ -850,12 +852,12 @@ hat.marketplace.request_quotes = (product, hotel) => {
 			{
 				fieldname: "hotel",
 				fieldtype: "Link",
-				label: __("Hotel"),
+				label: __("Client"),
 				options: "Customer",
 				reqd: 1,
 				default: hotel,
 				hidden: hotel ? 1 : 0,
-				get_query: () => ({ filters: { customer_group: "Hotel" } }),
+				get_query: () => ({ filters: hat.clients.filters() }),
 			},
 			{ fieldname: "qty", fieldtype: "Float", label: __("Quantity"), reqd: 1, default: 1 },
 		],
@@ -1020,7 +1022,7 @@ hat.users.needs_structure = (doc, role) => {
 
 frappe.ui.form.on("User", {
 	setup(frm) {
-		frm.set_query("hat_hotel", () => ({ filters: { customer_group: "Hotel" } }));
+		frm.set_query("hat_hotel", () => ({ filters: hat.clients.filters() }));
 		frm.set_query("hat_distributor", () => ({ filters: { supplier_group: "Distributor" } }));
 	},
 	refresh(frm) {
@@ -1171,7 +1173,7 @@ hat.profile.HotelView = class HotelView {
 		} catch {
 			this.$body.html(
 				`<div class="text-muted hat-profile-loading">${__(
-					"This hotel is not available."
+					"This client is not available."
 				)}</div>`
 			);
 			return null;
@@ -1201,12 +1203,18 @@ hat.profile.HotelView = class HotelView {
 						"xs"
 				  )} ${__("Show on map")}</a>`
 				: "";
+		const has = (flag) => hat.clients.has(h, flag);
 		const facts = [
-			[__("Property type"), h.hat_hotel_type ? esc(__(h.hat_hotel_type)) : "–"],
-			[__("Stars"), stars ? `<span class="hat-profile-stars">${stars}</span>` : "–"],
-			[__("Rooms"), h.hat_number_of_rooms || "–"],
+			[__("Sector"), h.hat_client_sector ? esc(__(h.hat_client_sector)) : "–"],
+			[__("Type"), h.hat_hotel_type ? esc(__(h.hat_hotel_type)) : "–"],
+			has("has_stars_rooms") && [
+				__("Stars"),
+				stars ? `<span class="hat-profile-stars">${stars}</span>` : "–",
+			],
+			has("has_stars_rooms") && [__("Rooms"), h.hat_number_of_rooms || "–"],
+			has("has_seats") && [__("Seats"), h.hat_seats || "–"],
 			[__("Region"), h.territory ? esc(h.territory) : "–"],
-		];
+		].filter(Boolean);
 		return `
 			<div class="hat-profile-card hat-profile-head">
 				<div class="hat-profile-logo">${logo}</div>
@@ -1397,6 +1405,12 @@ hat.profile.DistributorView = class DistributorView {
 				d.coverage.length ? d.coverage.map((t) => esc(t)).join(", ") : __("All regions"),
 			],
 			[
+				__("Serves"),
+				d.sectors?.length
+					? d.sectors.map((s) => esc(__(s))).join(", ")
+					: __("All sectors"),
+			],
+			[
 				__("Minimum order value"),
 				d.hat_minimum_order ? format_currency(d.hat_minimum_order, "ALL", 0) : __("None"),
 			],
@@ -1447,7 +1461,7 @@ hat.profile.DistributorView = class DistributorView {
 			: "";
 		return `
 			<div class="hat-profile-section">
-				<h4>${__("With your hotel")}</h4>
+				<h4>${__("With your business")}</h4>
 				<div class="hat-profile-card hat-profile-stats">
 					${hat.profile.stat(__("Order requests"), w.orders)}
 					${hat.profile.stat(__("Ordered"), format_currency(w.ordered, "ALL", 0))}
@@ -1532,7 +1546,7 @@ hat.profile.DistributorView = class DistributorView {
 			: `<div class="text-muted hat-profile-empty">${__("No reviews yet.")}</div>`;
 		return `
 			<div class="hat-profile-section">
-				<h4>${__("Reviews from hotels")}</h4>
+				<h4>${__("Reviews from clients")}</h4>
 				<div class="hat-profile-card">${body}</div>
 			</div>`;
 	}
@@ -1548,9 +1562,69 @@ hat.profile.render_tab = (frm, View) => {
 	new View($body).load(frm.doc.name);
 };
 
+// Clients (docs/specs/clients.md): a client's type belongs to its sector, and the sector says
+// which details it has (stars and rooms, seats). Used in depends_on of Customer and HAT Join Request.
+frappe.provide("hat.clients");
+
+hat.clients.has = (doc, flag, field = "hat_client_sector") =>
+	!!frappe.boot.hat_client_sectors?.[doc[field]]?.[flag];
+
+// Clients are customers in the sector groups under Commercial (hat/clients.py)
+hat.clients.groups = () => Object.keys(frappe.boot.hat_client_groups || {});
+hat.clients.filters = () => ({ customer_group: ["in", hat.clients.groups()] });
+hat.clients.is_client_doc = (doc) =>
+	!!(frappe.boot.hat_client_groups?.[doc.customer_group] || doc.hat_client_sector);
+
+// Type limited to the sector; choosing a type first fills the sector; changing the sector clears a
+// type of another sector.
+hat.clients.setup_form = (doctype, sector_field, type_field) => {
+	frappe.ui.form.on(doctype, {
+		setup(frm) {
+			frm.set_query(type_field, () => ({
+				filters: Object.assign(
+					{ disabled: 0 },
+					frm.doc[sector_field] ? { sector: frm.doc[sector_field] } : {}
+				),
+			}));
+		},
+		[sector_field](frm) {
+			const type = frm.doc[type_field];
+			if (!type) return;
+			frappe.db.get_value("HAT Client Type", type, "sector").then(({ message }) => {
+				if (message?.sector !== frm.doc[sector_field]) frm.set_value(type_field, "");
+			});
+		},
+		[type_field](frm) {
+			const type = frm.doc[type_field];
+			if (!type || frm.doc[sector_field]) return;
+			frappe.db
+				.get_value("HAT Client Type", type, "sector")
+				.then(
+					({ message }) => message?.sector && frm.set_value(sector_field, message.sector)
+				);
+		},
+	});
+};
+
+hat.clients.setup_form("Customer", "hat_client_sector", "hat_hotel_type");
+hat.clients.setup_form("HAT Join Request", "client_sector", "hotel_type");
+
+// A client's customer group and sector go together: choosing one sets the other.
 frappe.ui.form.on("Customer", {
 	refresh(frm) {
-		if (frm.doc.customer_group === "Hotel") hat.profile.render_tab(frm, hat.profile.HotelView);
+		const client = hat.clients.is_client_doc(frm.doc);
+		frm.toggle_reqd("hat_client_sector", client);
+		if (client && !frm.is_new()) hat.profile.render_tab(frm, hat.profile.HotelView);
+	},
+	customer_group(frm) {
+		const sector = frappe.boot.hat_client_groups?.[frm.doc.customer_group];
+		if (sector && frm.doc.hat_client_sector !== sector)
+			frm.set_value("hat_client_sector", sector);
+		frm.toggle_reqd("hat_client_sector", hat.clients.is_client_doc(frm.doc));
+	},
+	hat_client_sector(frm) {
+		const group = frappe.boot.hat_client_sectors?.[frm.doc.hat_client_sector]?.customer_group;
+		if (group && frm.doc.customer_group !== group) frm.set_value("customer_group", group);
 	},
 });
 

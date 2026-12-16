@@ -5,7 +5,7 @@
 frappe.pages["hat-hotel"].on_page_load = (wrapper) => {
 	const page = frappe.ui.make_app_page({
 		parent: wrapper,
-		title: __("Hotel"),
+		title: __("Client"),
 		single_column: true,
 	});
 	wrapper.hotel_page = new HATHotelPage(page);

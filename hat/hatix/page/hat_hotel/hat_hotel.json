@@ -5,7 +5,7 @@
  "doctype": "Page",
  "icon": "hotel",
  "idx": 0,
- "modified": "2026-11-22 12:00:00.000000",
+ "modified": "2026-12-16 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "hat-hotel",
@@ -29,5 +29,5 @@
  "standard": "Yes",
  "style": null,
  "system_page": 0,
- "title": "Hotel"
+ "title": "Client"
 }

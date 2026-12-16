@@ -1,4 +1,4 @@
-"""What each hotel ordered through Hatix in a period: requests, how many are open, delivered or
+"""What each client ordered through Hatix in a period: requests, how many are open, delivered or
 lost, the value ordered, the distributors used and the last order date.
 
 The ordered value counts order requests a distributor accepted (Accepted, Delivered, Completed)."""
@@ -40,6 +40,8 @@ def execute(filters=None):
 			{
 				"hotel": hotel,
 				"hotel_name": rows[0].hotel_name,
+				"client_sector": rows[0].client_sector,
+				"client_type": rows[0].client_type,
 				"requests": len(rows),
 				"open": sum(1 for o in rows if o.status in OPEN_STATUSES),
 				"done": sum(1 for o in rows if o.status in DONE_STATUSES),
@@ -57,7 +59,27 @@ def execute(filters=None):
 
 def get_columns():
 	return [
-		{"fieldname": "hotel", "label": _("Hotel"), "fieldtype": "Link", "options": "Customer", "width": 180},
+		{
+			"fieldname": "hotel",
+			"label": _("Client"),
+			"fieldtype": "Link",
+			"options": "Customer",
+			"width": 180,
+		},
+		{
+			"fieldname": "client_sector",
+			"label": _("Sector"),
+			"fieldtype": "Link",
+			"options": "HAT Client Sector",
+			"width": 150,
+		},
+		{
+			"fieldname": "client_type",
+			"label": _("Type"),
+			"fieldtype": "Link",
+			"options": "HAT Client Type",
+			"width": 120,
+		},
 		{"fieldname": "requests", "label": _("Requests"), "fieldtype": "Int", "width": 90},
 		{"fieldname": "open", "label": _("Open"), "fieldtype": "Int", "width": 70},
 		{"fieldname": "done", "label": _("Delivered / Completed"), "fieldtype": "Int", "width": 150},
@@ -111,5 +133,5 @@ def get_summary(data):
 			"datatype": "Int",
 			"indicator": "Red",
 		},
-		{"label": _("Hotels"), "value": len(data), "datatype": "Int", "indicator": "Blue"},
+		{"label": _("Clients"), "value": len(data), "datatype": "Int", "indicator": "Blue"},
 	]

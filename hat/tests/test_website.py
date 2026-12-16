@@ -36,8 +36,9 @@ class TestWebsite(IntegrationTestCase):
 	def join(self, **overrides):
 		frappe.set_user("Guest")
 		data = {
-			"join_as": "Hotel",
+			"join_as": "Client",
 			"business_name": f"{PREFIX} Hotel",
+			"client_sector": "Hotel & Accommodation",
 			"nipt": "l 1234-5678 a",
 			"first_name": "Ana",
 			"last_name": "Test",
@@ -108,7 +109,7 @@ class TestWebsite(IntegrationTestCase):
 				request.number_of_rooms,
 				request.language,
 			),
-			("Hotel", f"{PREFIX} Hotel", "New", "4", 80, "en"),
+			("Client", f"{PREFIX} Hotel", "New", "4", 80, "en"),
 		)
 		self.assertEqual(request.nipt, "L12345678A", "spaces and dashes removed, upper case")
 		self.assertTrue(request.accepted_terms_on)
@@ -137,6 +138,16 @@ class TestWebsite(IntegrationTestCase):
 	def test_join_does_not_tell_who_is_registered(self):
 		self.assertEqual(self.join(email="Administrator@example.com"), {"ok": True})
 
+	def test_a_form_opened_before_clients_still_joins_as_client(self):
+		self.join(join_as="Hotel", client_sector=None)
+		request = self.latest("HAT Join Request")
+		self.assertEqual((request.join_as, request.client_sector), ("Client", "Hotel & Accommodation"))
+
+	def test_a_type_outside_the_chosen_sector_is_dropped(self):
+		self.join(client_sector="Restaurant & Bar", hotel_type="Resort")
+		request = self.latest("HAT Join Request")
+		self.assertEqual((request.client_sector, request.hotel_type), ("Restaurant & Bar", None))
+
 	def test_approve_hotel(self):
 		self.join()
 		request = self.latest("HAT Join Request")
@@ -149,10 +160,11 @@ class TestWebsite(IntegrationTestCase):
 				hotel.customer_name,
 				hotel.customer_group,
 				hotel.hat_city,
+				hotel.hat_client_sector,
 				hotel.hat_star_rating,
 				hotel.hat_hotel_type,
 			),
-			(f"{PREFIX} Hotel", "Hotel", "Tiranë", "4", "Resort"),
+			(f"{PREFIX} Hotel", "Hotel & Accommodation", "Tiranë", "Hotel & Accommodation", "4", "Resort"),
 		)
 		user = frappe.get_doc("User", request.user)
 		self.assertEqual(user.hat_hotel, hotel.name)

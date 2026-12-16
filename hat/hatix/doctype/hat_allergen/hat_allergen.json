@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-11-29 12:00:00.000000",
+ "modified": "2026-12-16 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Allergen",
@@ -32,7 +32,7 @@
    "fieldtype": "Small Text",
    "label": "Includes",
    "in_list_view": 1,
-   "description": "What it covers, shown to hotels on hover, e.g. wheat, rye, barley, oats."
+   "description": "What it covers, shown to clients on hover, e.g. wheat, rye, barley, oats."
   }
  ],
  "permissions": [

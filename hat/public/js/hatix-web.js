@@ -47,24 +47,53 @@
 		reveals.forEach((el) => el.classList.add("in"));
 	}
 
-	// Join form: hotel or distributor fields
+	// Join form: client or distributor fields; a client's type and details follow its sector
 	const joinForm = document.querySelector("[data-join]");
-	const syncJoin = () => {
-		const as = joinForm.querySelector("input[name=join_as]:checked")?.value || "Hotel";
-		joinForm.querySelectorAll("[data-for]").forEach((group) => {
-			const on = group.dataset.for === as;
-			group.hidden = !on;
-			group
-				.querySelectorAll("input, select, textarea")
-				.forEach((field) => (field.disabled = !on));
+	const showFields = (group, on) => {
+		group.hidden = !on;
+		group
+			.querySelectorAll("input, select, textarea")
+			.forEach((field) => (field.disabled = !on));
+	};
+	const syncSector = () => {
+		const sector = joinForm.querySelector("[data-sector]");
+		const type = joinForm.querySelector("[data-type]");
+		if (!sector || !type) return;
+		const chosen = sector.selectedOptions[0];
+		type.querySelectorAll("option[data-sector]").forEach((option) => {
+			option.hidden = option.disabled =
+				!!sector.value && option.dataset.sector !== sector.value;
 		});
+		if (type.selectedOptions[0]?.disabled) type.value = "";
+		const client = !sector.closest("[data-for]").hidden;
+		joinForm.querySelectorAll("[data-needs]").forEach((group) => {
+			const flag = group.dataset.needs === "stars" ? "stars" : "seats";
+			showFields(group, client && chosen?.dataset[flag] === "1");
+		});
+	};
+	const syncJoin = () => {
+		const as = joinForm.querySelector("input[name=join_as]:checked")?.value || "Client";
+		joinForm
+			.querySelectorAll("[data-for]")
+			.forEach((group) => showFields(group, group.dataset.for === as));
 		const name = joinForm.querySelector("[data-business-label]");
-		if (name) name.textContent = name.dataset[as === "Hotel" ? "hotel" : "distributor"];
+		if (name) name.textContent = name.dataset[as === "Client" ? "hotel" : "distributor"];
+		syncSector();
 	};
 	if (joinForm) {
 		joinForm
 			.querySelectorAll("input[name=join_as]")
 			.forEach((radio) => radio.addEventListener("change", syncJoin));
+		joinForm.querySelector("[data-sector]")?.addEventListener("change", syncSector);
+		joinForm.querySelector("[data-type]")?.addEventListener("change", (e) => {
+			// Choosing a type first picks its sector
+			const sector = joinForm.querySelector("[data-sector]");
+			const of = e.target.selectedOptions[0]?.dataset.sector;
+			if (of && sector && sector.value !== of) {
+				sector.value = of;
+				syncSector();
+			}
+		});
 		syncJoin();
 	}
 

@@ -11,7 +11,7 @@
 				<div class="hx-field hx-field-full">
 					<span class="hx-label" id="j-as">{{ p.as }}</span>
 					<div class="hx-segment" role="radiogroup" aria-labelledby="j-as">
-						<input type="radio" id="j-hotel" name="join_as" value="Hotel" {% if join_as == "hotel" %}checked{% endif %}>
+						<input type="radio" id="j-hotel" name="join_as" value="Client" {% if join_as == "client" %}checked{% endif %}>
 						<label for="j-hotel">{{ icon("hotel", 18) }} {{ p.hotel }}</label>
 						<input type="radio" id="j-distributor" name="join_as" value="Distributor" {% if join_as == "distributor" %}checked{% endif %}>
 						<label for="j-distributor">{{ icon("truck", 18) }} {{ p.distributor }}</label>
@@ -19,7 +19,7 @@
 				</div>
 
 				<div class="hx-field">
-					<label for="j-business"><span data-business-label data-hotel="{{ p.business_hotel }}" data-distributor="{{ p.business_distributor }}">{{ p.business_hotel if join_as == "hotel" else p.business_distributor }}</span> <span class="hx-req">*</span></label>
+					<label for="j-business"><span data-business-label data-hotel="{{ p.business_hotel }}" data-distributor="{{ p.business_distributor }}">{{ p.business_hotel if join_as == "client" else p.business_distributor }}</span> <span class="hx-req">*</span></label>
 					<input id="j-business" name="business_name" autocomplete="organization" required maxlength="140">
 				</div>
 				<div class="hx-field">
@@ -33,15 +33,24 @@
 					<input id="j-city" name="city" autocomplete="address-level2" maxlength="140">
 				</div>
 
-				<div data-for="Hotel" {% if join_as != "hotel" %}hidden{% endif %}>
-					<div class="hx-field">
-						<label for="j-type">{{ p.hotel_type }}</label>
-						<select id="j-type" name="hotel_type">
-							<option value=""></option>
-							{% for value, label in p.hotel_types.items() %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
-						</select>
-					</div>
+				<div data-for="Client" {% if join_as != "client" %}hidden{% endif %}>
 					<div class="hx-field" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+						<div class="hx-field">
+							<label for="j-sector">{{ p.sector }}</label>
+							<select id="j-sector" name="client_sector" data-sector>
+								<option value=""></option>
+								{% for s in client_options %}<option value="{{ s.sector }}" data-stars="{{ s.has_stars_rooms }}" data-seats="{{ s.has_seats }}">{{ p.sector_labels.get(s.sector, s.sector) }}</option>{% endfor %}
+							</select>
+						</div>
+						<div class="hx-field">
+							<label for="j-type">{{ p.hotel_type }}</label>
+							<select id="j-type" name="hotel_type" data-type>
+								<option value=""></option>
+								{% for s in client_options %}{% for t in s.types %}<option value="{{ t }}" data-sector="{{ s.sector }}">{{ p.type_labels.get(t, t) }}</option>{% endfor %}{% endfor %}
+							</select>
+						</div>
+					</div>
+					<div class="hx-field" style="display:grid;grid-template-columns:1fr 1fr;gap:12px" data-needs="stars" hidden>
 						<div class="hx-field">
 							<label for="j-stars">{{ p.stars }}</label>
 							<select id="j-stars" name="star_rating">
@@ -53,6 +62,10 @@
 							<label for="j-rooms">{{ p.rooms }}</label>
 							<input id="j-rooms" name="number_of_rooms" type="number" min="0" max="5000" inputmode="numeric">
 						</div>
+					</div>
+					<div class="hx-field" data-needs="seats" hidden>
+						<label for="j-seats">{{ p.seats }}</label>
+						<input id="j-seats" name="seats" type="number" min="0" max="50000" inputmode="numeric">
 					</div>
 				</div>
 
