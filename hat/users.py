@@ -25,6 +25,11 @@ STRUCTURES = {
 PARTY_DOCTYPES = ("Customer", "Supplier")
 
 
+def structure_label(role):
+	"""What a role's structure is called: users of the Hotel role work for a client."""
+	return _("Client") if role == "Hotel" else _(role)
+
+
 def get_structure_role(roles):
 	"""The Hotel or Distributor role of a marketplace-only user, or None for everyone else."""
 	roles = set(roles)
@@ -54,15 +59,13 @@ def validate(doc, method=None):
 	value = doc.get(field)
 	if not value:
 		frappe.throw(
-			_("Choose the {0} that {1} belongs to.").format(_(role).lower(), frappe.bold(doc.name)),
-			title=_("Missing {0}").format(_(role)),
+			_("Choose the {0} that {1} belongs to.").format(
+				structure_label(role).lower(), frappe.bold(doc.name)
+			),
+			title=_("Missing {0}").format(structure_label(role)),
 		)
 	if not belongs(role, value):
-		frappe.throw(
-			_("{0} is not a {1}").format(
-				frappe.bold(value), _("client") if role == "Hotel" else _(role).lower()
-			)
-		)
+		frappe.throw(_("{0} is not a {1}").format(frappe.bold(value), structure_label(role).lower()))
 
 
 def belongs(role, name):

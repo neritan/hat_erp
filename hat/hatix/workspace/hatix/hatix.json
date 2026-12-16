@@ -38,7 +38,7 @@
  "label": "Hatix",
  "link_type": "DocType",
  "links": [],
- "modified": "2026-12-16 16:00:00.000000",
+ "modified": "2026-12-16 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "Hatix",
@@ -105,7 +105,7 @@
    "doc_view": "List",
    "label": "Clients",
    "link_to": "Customer",
-   "stats_filter": "[[\"Customer\", \"customer_group\", \"descendants of (inclusive)\", \"Commercial\", false]]",
+   "stats_filter": "[[\"Customer\", \"customer_group\", \"descendants of (inclusive)\", \"Commercial\"]]",
    "type": "DocType"
   },
   {

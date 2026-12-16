@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hatix Marketplace VERSION\n"
 "Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
-"POT-Creation-Date: 2026-12-16 11:30+0000\n"
-"PO-Revision-Date: 2026-12-16 11:30+0000\n"
+"POT-Creation-Date: 2026-12-16 12:28+0000\n"
+"PO-Revision-Date: 2026-12-16 12:28+0000\n"
 "Last-Translator: neritan.milaqi@gmail.com\n"
 "Language-Team: neritan.milaqi@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -798,7 +798,7 @@ msgstr ""
 msgid "Choose client or distributor."
 msgstr ""
 
-#: hat/users.py:57
+#: hat/users.py:62
 msgid "Choose the {0} that {1} belongs to."
 msgstr ""
 
@@ -838,6 +838,7 @@ msgstr ""
 #: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:93
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:19
 #: hat/public/js/hat.bundle.js:277 hat/public/js/hat.bundle.js:855
+#: hat/users.py:30
 msgid "Client"
 msgstr ""
 
@@ -2283,7 +2284,7 @@ msgstr ""
 msgid "Minimum order: {0}"
 msgstr ""
 
-#: hat/users.py:58
+#: hat/users.py:65
 msgid "Missing {0}"
 msgstr ""
 
@@ -2578,7 +2579,7 @@ msgstr ""
 msgid "One row per quantity range: the price applies from its From Quantity up to the next row's. The whole ordered quantity gets the price of its range."
 msgstr ""
 
-#: hat/users.py:46
+#: hat/users.py:51
 msgid "One structure per user"
 msgstr ""
 
@@ -4921,7 +4922,7 @@ msgstr ""
 msgid "Your {0} badge was revoked: {1}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_join_request/hat_join_request.js:9 hat/users.py:63
+#: hat/hatix/doctype/hat_join_request/hat_join_request.js:9
 msgid "client"
 msgstr ""
 
@@ -5023,7 +5024,7 @@ msgstr ""
 msgid "{0} below the minimum order of {1}"
 msgstr ""
 
-#: hat/users.py:43
+#: hat/users.py:48
 msgid "{0} can belong to one client or one distributor, not both. Keep only the Hotel (client) or the Distributor role."
 msgstr ""
 
@@ -5101,7 +5102,7 @@ msgstr ""
 msgid "{0} is not a valid barcode: it needs 8, 12, 13 or 14 digits with a correct check digit"
 msgstr ""
 
-#: hat/users.py:62
+#: hat/users.py:68
 msgid "{0} is not a {1}"
 msgstr ""
 

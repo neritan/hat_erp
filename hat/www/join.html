@@ -34,7 +34,7 @@
 				</div>
 
 				<div data-for="Client" {% if join_as != "client" %}hidden{% endif %}>
-					<div class="hx-field" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+					<div class="hx-field hx-field-full" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 						<div class="hx-field">
 							<label for="j-sector">{{ p.sector }}</label>
 							<select id="j-sector" name="client_sector" data-sector>
@@ -50,7 +50,7 @@
 							</select>
 						</div>
 					</div>
-					<div class="hx-field" style="display:grid;grid-template-columns:1fr 1fr;gap:12px" data-needs="stars" hidden>
+					<div class="hx-field hx-field-full" style="display:grid;grid-template-columns:1fr 1fr;gap:12px" data-needs="stars" hidden>
 						<div class="hx-field">
 							<label for="j-stars">{{ p.stars }}</label>
 							<select id="j-stars" name="star_rating">
