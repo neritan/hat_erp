@@ -1051,6 +1051,11 @@ body.hx {
 	display: none;
 }
 
+/* Sector-dependent rows carry an inline grid display, which would otherwise beat [hidden] */
+.hx-form [data-needs][hidden] {
+	display: none !important;
+}
+
 .hx-form-error {
 	grid-column: 1 / -1;
 	padding: 12px 16px;
