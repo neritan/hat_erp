@@ -5,6 +5,7 @@
  "engine": "InnoDB",
  "field_order": [
   "quote_request",
+  "request_kind",
   "title",
   "hotel",
   "hotel_name",
@@ -15,6 +16,10 @@
   "quote_deadline",
   "valid_until",
   "delivery_days",
+  "parts_section",
+  "parts",
+  "whole_project_price",
+  "only_whole",
   "items_section",
   "items",
   "total_amount",
@@ -29,6 +34,14 @@
    "options": "HAT Quote Request",
    "reqd": 1,
    "in_standard_filter": 1
+  },
+  {
+   "fieldname": "request_kind",
+   "fieldtype": "Data",
+   "label": "Kind",
+   "fetch_from": "quote_request.request_kind",
+   "read_only": 1,
+   "hidden": 1
   },
   {
    "fieldname": "title",
@@ -103,6 +116,31 @@
    "label": "Delivery Time (Days)"
   },
   {
+   "fieldname": "parts_section",
+   "fieldtype": "Section Break",
+   "label": "Project Parts",
+   "depends_on": "eval:doc.request_kind=='Project'"
+  },
+  {
+   "fieldname": "parts",
+   "fieldtype": "Table",
+   "label": "Parts",
+   "options": "HAT Quote Part"
+  },
+  {
+   "fieldname": "whole_project_price",
+   "fieldtype": "Currency",
+   "label": "Price for the Whole Project",
+   "description": "Optional: your price if the hotel gives you every part, excluding VAT"
+  },
+  {
+   "fieldname": "only_whole",
+   "fieldtype": "Check",
+   "label": "Only as a Whole",
+   "depends_on": "eval:doc.whole_project_price",
+   "description": "Tick if you take the project only with all its parts"
+  },
+  {
    "fieldname": "items_section",
    "fieldtype": "Section Break",
    "label": "Prices"
@@ -133,7 +171,7 @@
   }
  ],
  "links": [],
- "modified": "2026-10-09 18:00:00.000000",
+ "modified": "2026-12-15 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Quote",

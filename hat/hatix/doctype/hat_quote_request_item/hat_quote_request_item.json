@@ -12,7 +12,10 @@
   "award_section",
   "awarded_distributor",
   "awarded_rate",
-  "awarded_quote"
+  "awarded_quote",
+  "awarded_variant",
+  "awarded_listing",
+  "awarded_quote_item"
  ],
  "fields": [
   {
@@ -87,10 +90,34 @@
    "options": "HAT Quote",
    "read_only": 1,
    "permlevel": 1
+  },
+  {
+   "fieldname": "awarded_variant",
+   "fieldtype": "Data",
+   "label": "Awarded Variant",
+   "read_only": 1,
+   "permlevel": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "awarded_listing",
+   "fieldtype": "Link",
+   "label": "Awarded Listing",
+   "options": "HAT Listing",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "awarded_quote_item",
+   "fieldtype": "Data",
+   "label": "Awarded Quote Line",
+   "read_only": 1,
+   "permlevel": 1,
+   "hidden": 1
   }
  ],
  "links": [],
- "modified": "2026-10-09 18:00:00.000000",
+ "modified": "2026-12-15 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Quote Request Item",

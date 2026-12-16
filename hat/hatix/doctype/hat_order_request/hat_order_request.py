@@ -100,6 +100,17 @@ class HATOrderRequest(Document):
 				],
 				as_dict=True,
 			)
+			if self.quote:
+				# awarded from a quote: the quoted price stands, and the quote checked the minimum
+				if listing.distributor != self.distributor:
+					frappe.throw(
+						_("Row {0}: {1} is not a listing of {2}").format(
+							item.idx,
+							frappe.bold(listing.title),
+							frappe.bold(self.distributor_name or self.distributor),
+						)
+					)
+				continue
 			if listing.price_type == "Price on Request":
 				item.listing_discount = 0
 			else:

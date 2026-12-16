@@ -63,6 +63,38 @@ unawarded. For each winning distributor one `HAT Order Request` (type *Order*) i
 the quoted rates and sent to the distributor (*Send to Distributor*); the distributor then runs
 *Accept Order* as usual. Quotes become *Awarded* (won at least one line) or *Not Awarded*.
 
+## Variants (HAT-94, HAT-95)
+Status: **built** (2026-12-15), awaiting HAT review. Epic HAT-93.
+
+A distributor may answer one requested product with several variants (brands, pack sizes), each
+with its own price; the hotel compares them and awards the one it prefers.
+
+| Topic | Decision (HAT, 2026-12-15) |
+|---|---|
+| What a variant is | One of the distributor's **published listings** of the product (of the category, for a line that names only a category), **or a variant typed in** (e.g. *Brand X, 5 L*) when it has no listing |
+| How a quote starts | **One row per requested product**, as before, from the distributor's cheapest priced listing of it; the distributor adds more with **Add Variant** |
+| Comparison | One row per requested product, one column per quote; each cell lists that quote's variants, cheapest first; the hotel picks **one variant per product** (default: the cheapest of all) |
+
+**Quote line** (`HAT Quote Item`): new *Listing* and *Variant*. Choosing a listing fills the variant
+with the listing's title and the rate with its price for the requested quantity. Product, quantity
+and unit always come from the request.
+
+**Rules**
+- A product may have several rows; at most one of them offers the product *as requested* (no
+  listing, no variant). The same listing or variant can't be offered twice for one product.
+- A listing must be published, belong to the distributor, be of the requested product (or its
+  category) and have a minimum order no higher than the requested quantity.
+- Rows can't be added in the grid: Add Variant asks which requested product the variant is for.
+
+**Award**: the hotel's choice is a quote line. The request line records the winning quote,
+distributor, rate, variant and listing (*Awarded Variant*, *Awarded Listing*, permlevel 1). The
+order line gets the listing, the quoted rate and the variant in its description. An order awarded
+from a quote keeps the quoted rates: it is not re-priced from the listing, and the listing's
+minimum and *Price on Request* do not change it (the quote checked them).
+
+**Also fixed**: counting quotes no longer changes the request's timestamp, so a hotel with the
+request open can award it after a new quote arrives.
+
 ## Rules
 - A request needs at least one line; categories must be product groups (leaf).
 - Publishing needs a deadline in the future.
@@ -92,4 +124,4 @@ Verified 2026-10-09 on test data as real Hotel / Distributor users (32 checks, r
 
 ## Out of scope (this version)
 Counter-offers / negotiation rounds, partial quantities per line, attachments
-on quotes, automatic award.
+on quotes, automatic award, awarding more than one variant of the same product.

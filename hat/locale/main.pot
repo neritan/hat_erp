@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hatix Marketplace VERSION\n"
 "Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
-"POT-Creation-Date: 2026-12-15 11:46+0000\n"
-"PO-Revision-Date: 2026-12-15 11:46+0000\n"
+"POT-Creation-Date: 2026-12-15 16:45+0000\n"
+"PO-Revision-Date: 2026-12-15 16:45+0000\n"
 "Last-Translator: neritan.milaqi@gmail.com\n"
 "Language-Team: neritan.milaqi@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -67,25 +67,39 @@ msgstr ""
 msgid "A discount for every hotel, e.g. a promotion. It ends on the end date or after the number of units, whichever comes first. A hotel with a partnership gets the bigger of the two discounts."
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:337
+msgid "A distributor"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:114
+msgid "A distributor can't be removed once the request is published"
+msgstr ""
+
 #. Description of the 'Empty unused carts after (days)' (Int) field in DocType
 #. 'HAT Settings'
 #: hat/hatix/doctype/hat_settings/hat_settings.json
 msgid "A hotel's cart is emptied when nobody at the hotel has changed it for this many days. 0 keeps carts forever."
 msgstr ""
 
+#. Description of the 'Attachment' (Attach) field in DocType 'HAT Quote Request
+#. Part'
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
+msgid "A photo, plan or document for this part"
+msgstr ""
+
 #: hat/hatix/doctype/hat_join_request/hat_join_request.py:88
 msgid "A {0} named {1} already exists."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:58
+#: hat/hatix/doctype/hat_quote/hat_quote.py:59
 msgid "A {0} quote cannot be changed"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:140
+#: hat/hatix/doctype/hat_quote/hat_quote.py:258
 msgid "A {0} quote cannot be withdrawn"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:110
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:210
 msgid "A {0} request cannot be cancelled"
 msgstr ""
 
@@ -116,9 +130,9 @@ msgstr ""
 msgid "Accepted Terms On"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:35
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:38
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:48
+#: hat/hatix/doctype/hat_quote/hat_quote.js:40
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:45
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:55
 msgid "Actions"
 msgstr ""
 
@@ -132,11 +146,26 @@ msgstr ""
 msgid "Active Partnerships"
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote/hat_quote.js:192
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:592
 msgid "Add"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:57
+#: hat/tests/test_translations.py:52
+msgctxt "Button in list view actions menu"
+msgid "Add Tags"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:33
+#: hat/hatix/doctype/hat_quote/hat_quote.js:149
+msgid "Add Variant"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:58
+msgid "Add at least one part to the project"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:64
 msgid "Add at least one product"
 msgstr ""
 
@@ -257,6 +286,34 @@ msgstr ""
 msgid "Amount"
 msgstr ""
 
+#. Label of the answer (Text) field in DocType 'HAT Quote Question'
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:356
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:436
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:444
+msgid "Answer"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote Question'
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+msgid "Answered"
+msgstr ""
+
+#. Label of the answered_by (Link) field in DocType 'HAT Quote Question'
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+msgid "Answered By"
+msgstr ""
+
+#. Label of the answered_on (Datetime) field in DocType 'HAT Quote Question'
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+msgid "Answered On"
+msgstr ""
+
+#. Description of the 'Remarks' (Small Text) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "Anything else the hotel should know about this offer"
+msgstr ""
+
 #. Option for the 'Property Type' (Select) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
 msgid "Apartments"
@@ -303,14 +360,38 @@ msgstr ""
 msgid "As hotels will see it on the badge, e.g. EU Organic, HACCP, CE Marking"
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:230
+msgid "As requested"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:368
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:429
+msgid "Ask a Question"
+msgstr ""
+
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:480
 #: hat/hatix/page/hat_product/hat_product.js:155
 #: hat/hatix/page/hat_product/hat_product.js:296
 msgid "Ask all distributors of this category for a price"
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:373
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:429
+msgid "Ask for a Site Visit"
+msgstr ""
+
+#. Label of the distributor (Link) field in DocType 'HAT Quote Question'
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+msgid "Asked By"
+msgstr ""
+
 #: hat/hatix/doctype/hat_listing/hat_listing.py:1137
 msgid "At least one gallery picture"
+msgstr ""
+
+#. Label of the attachment (Attach) field in DocType 'HAT Quote Request Part'
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
+msgid "Attachment"
 msgstr ""
 
 #. Label of the attribute (Link) field in DocType 'HAT Listing Attribute'
@@ -362,11 +443,14 @@ msgstr ""
 
 #. Label of the award_section (Section Break) field in DocType 'HAT Quote
 #. Request Item'
+#. Label of the award_section (Section Break) field in DocType 'HAT Quote
+#. Request Part'
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
 msgid "Award"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:139
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:248
 msgid "Award & Send Orders"
 msgstr ""
 
@@ -378,9 +462,29 @@ msgstr ""
 msgid "Awarded"
 msgstr ""
 
-#. Label of the awarded_quote (Link) field in DocType 'HAT Quote Request Item'
+#. Label of the awarded_listing (Link) field in DocType 'HAT Quote Request
+#. Item'
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+msgid "Awarded Listing"
+msgstr ""
+
+#. Label of the awarded_price (Currency) field in DocType 'HAT Quote Request
+#. Part'
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
+msgid "Awarded Price"
+msgstr ""
+
+#. Label of the awarded_quote (Link) field in DocType 'HAT Quote Request Item'
+#. Label of the awarded_quote (Link) field in DocType 'HAT Quote Request Part'
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
 msgid "Awarded Quote"
+msgstr ""
+
+#. Label of the awarded_quote_item (Data) field in DocType 'HAT Quote Request
+#. Item'
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+msgid "Awarded Quote Line"
 msgstr ""
 
 #. Label of the awarded_rate (Currency) field in DocType 'HAT Quote Request
@@ -391,20 +495,29 @@ msgstr ""
 
 #. Label of the awarded_distributor (Link) field in DocType 'HAT Quote Request
 #. Item'
+#. Label of the awarded_distributor (Link) field in DocType 'HAT Quote Request
+#. Part'
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
 #: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:104
 msgid "Awarded To"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:210
+#. Label of the awarded_variant (Data) field in DocType 'HAT Quote Request
+#. Item'
+#: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+msgid "Awarded Variant"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:395
 msgid "Awarded from quote request {0}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:76
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:89
 msgid "Awarded. Orders were sent to the selected distributors."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:49
+#: hat/hatix/doctype/hat_quote/hat_quote.js:54
 msgid "Awarded: an order was sent to you for the products you won."
 msgstr ""
 
@@ -466,6 +579,25 @@ msgstr ""
 msgid "Brand"
 msgstr ""
 
+#. Description of the 'Variant' (Data) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "Brand, pack size… Filled from the listing; type it when you offer something you have not listed"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:187
+msgid "Brand, pack size… as the hotel will see it"
+msgstr ""
+
+#. Label of the brief (Text Editor) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Brief"
+msgstr ""
+
+#. Label of the budget (Currency) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Budget"
+msgstr ""
+
 #. Label of the business_name (Data) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
 msgid "Business Name"
@@ -488,15 +620,21 @@ msgid "Button gradient: start"
 msgstr ""
 
 #. Label of the can_supply (Check) field in DocType 'HAT Quote Item'
+#. Label of the can_supply (Check) field in DocType 'HAT Quote Part'
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
 msgid "Can Supply"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:43
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:505
+msgid "Cancel"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:50
 msgid "Cancel Request"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:45
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:52
 msgid "Cancel this quote request?"
 msgstr ""
 
@@ -547,14 +685,18 @@ msgstr ""
 #. Label of the item_group (Link) field in DocType 'HAT Listing'
 #. Label of the item_group (Link) field in DocType 'HAT Order Request Item'
 #. Label of the item_group (Link) field in DocType 'HAT Quote Item'
+#. Label of the item_group (Link) field in DocType 'HAT Quote Part'
 #. Label of the item_group (Link) field in DocType 'HAT Quote Request Item'
+#. Label of the item_group (Link) field in DocType 'HAT Quote Request Part'
 #: hat/hatix/doctype/hat_category/hat_category.json
 #: hat/hatix/doctype/hat_category_commission/hat_category_commission.json
 #: hat/hatix/doctype/hat_listing/hat_listing.js:250
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 #: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:162
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.js:12
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:96
@@ -646,12 +788,12 @@ msgstr ""
 msgid "Choose a period of at most {0} days"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:180
-msgid "Choose a quote for at least one product"
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:348
+msgid "Choose a quote for at least one product or part"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:146
-msgid "Choose a quote for at least one product."
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:260
+msgid "Choose a quote for at least one product or part."
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.py:326
@@ -677,7 +819,7 @@ msgstr ""
 msgid "Clear all filters"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:36
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:43
 msgid "Close"
 msgstr ""
 
@@ -688,7 +830,7 @@ msgstr ""
 msgid "Closed"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:71
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:84
 msgid "Closed for new quotes. Compare and award the quotes received ({0})."
 msgstr ""
 
@@ -756,12 +898,12 @@ msgstr ""
 msgid "Compact list"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:31
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:32
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:38
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:39
 msgid "Compare & Award"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:136
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:245
 msgid "Compare quotes: {0}"
 msgstr ""
 
@@ -976,12 +1118,17 @@ msgstr ""
 #. Label of the description (Small Text) field in DocType 'HAT Order Request
 #. Item'
 #. Label of the description (Small Text) field in DocType 'HAT Quote Item'
+#. Label of the description (Small Text) field in DocType 'HAT Quote Part'
 #. Label of the description (Small Text) field in DocType 'HAT Quote Request
 #. Item'
+#. Label of the description (Small Text) field in DocType 'HAT Quote Request
+#. Part'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 #: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
 #: hat/hatix/page/hat_product/hat_product.js:186
 msgid "Description"
 msgstr ""
@@ -1034,6 +1181,8 @@ msgstr ""
 #. Label of the distributor (Link) field in DocType 'HAT Order Request'
 #. Label of the distributor (Link) field in DocType 'HAT Partnership'
 #. Label of the distributor (Link) field in DocType 'HAT Quote'
+#. Label of the distributor (Link) field in DocType 'HAT Quote Request
+#. Distributor'
 #. Label of the distributor (Link) field in DocType 'HATix Verification
 #. Request'
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
@@ -1046,6 +1195,7 @@ msgstr ""
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+#: hat/hatix/doctype/hat_quote_request_distributor/hat_quote_request_distributor.json
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
 #: hat/hatix/page/hat_distributor/hat_distributor.js:8
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:169
@@ -1064,6 +1214,8 @@ msgstr ""
 #. Label of the distributor_name (Data) field in DocType 'HAT Order Request'
 #. Label of the distributor_name (Data) field in DocType 'HAT Partnership'
 #. Label of the distributor_name (Data) field in DocType 'HAT Quote'
+#. Label of the distributor_name (Data) field in DocType 'HAT Quote Request
+#. Distributor'
 #. Label of the distributor_name (Data) field in DocType 'HATix Verification
 #. Request'
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.json
@@ -1071,6 +1223,7 @@ msgstr ""
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request_distributor/hat_quote_request_distributor.json
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
 msgid "Distributor Name"
 msgstr ""
@@ -1094,15 +1247,22 @@ msgstr ""
 msgid "Distributor Verification"
 msgstr ""
 
+#. Label of the invited_distributors (Table MultiSelect) field in DocType 'HAT
+#. Quote Request'
 #. Label of a Sidebar Item
 #. Label of a number card in the Hatix Workspace
 #. Label of a shortcut in the Hatix Workspace
 #. Label of a Workspace Sidebar Item
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 #: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:68
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:170
 #: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
 #: hat/workspace_sidebar/hatix.json
 msgid "Distributors"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:486
+msgid "Distributors per product or part"
 msgstr ""
 
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.py:142
@@ -1150,11 +1310,11 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:62
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:69
 msgid "Draft: distributors see it once you publish."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:42
+#: hat/hatix/doctype/hat_quote/hat_quote.js:47
 msgid "Draft: the hotel sees your quote once you submit it. Due by {0}."
 msgstr ""
 
@@ -1185,7 +1345,9 @@ msgid "Empty unused carts after (days)"
 msgstr ""
 
 #. Label of the end_date (Date) field in DocType 'HAT Partnership'
+#. Label of the end_date (Date) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 msgid "End Date"
 msgstr ""
 
@@ -1198,20 +1360,28 @@ msgstr ""
 msgid "Ends On"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:92
-msgid "Enter a price for at least one product you can supply"
+#: hat/hatix/doctype/hat_quote/hat_quote.py:205
+msgid "Enter a price for at least one product or part you can supply"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.py:119
 msgid "Enter a price, or set Price Type to Price on Request"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:189
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:200
 msgid "Enter a rate for item rows {0} before the request is quoted"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.py:351
 msgid "Enter a value for {0}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:199
+msgid "Enter the price for the whole project, or untick Only as a Whole"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:192
+msgid "Every part to one distributor, at its price for the whole project"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:126
@@ -1299,6 +1469,12 @@ msgstr ""
 #. Label of the food_section (Section Break) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid "Food"
+msgstr ""
+
+#. Description of the 'Products' (Section Break) field in DocType 'HAT Quote
+#. Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "For a project, optional: products you already know you need"
 msgstr ""
 
 #. Label of the discount_units (Float) field in DocType 'HAT Listing'
@@ -1523,13 +1699,33 @@ msgid "HAT Quote Item"
 msgstr ""
 
 #. Name of a DocType
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
+msgid "HAT Quote Part"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+msgid "HAT Quote Question"
+msgstr ""
+
+#. Name of a DocType
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 msgid "HAT Quote Request"
 msgstr ""
 
 #. Name of a DocType
+#: hat/hatix/doctype/hat_quote_request_distributor/hat_quote_request_distributor.json
+msgid "HAT Quote Request Distributor"
+msgstr ""
+
+#. Name of a DocType
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
 msgid "HAT Quote Request Item"
+msgstr ""
+
+#. Name of a DocType
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
+msgid "HAT Quote Request Part"
 msgstr ""
 
 #. Name of a DocType
@@ -1549,6 +1745,7 @@ msgstr ""
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 #: hat/hatix/doctype/hat_settings/hat_settings.json
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
@@ -1771,6 +1968,10 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
+#: hat/tests/test_translations.py:51
+msgid "Item Group"
+msgstr ""
+
 #. Label of the items_section (Section Break) field in DocType 'HAT Order
 #. Request'
 #. Label of the items (Table) field in DocType 'HAT Order Request'
@@ -1795,6 +1996,15 @@ msgstr ""
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
 msgid "Join Requests"
+msgstr ""
+
+#. Label of the request_kind (Data) field in DocType 'HAT Quote'
+#. Label of the kind (Select) field in DocType 'HAT Quote Question'
+#. Label of the request_kind (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Kind"
 msgstr ""
 
 #. Label of the language (Select) field in DocType 'HAT Contact Message'
@@ -1844,10 +2054,21 @@ msgstr ""
 msgid "Leave empty for an overall review of the distributor"
 msgstr ""
 
+#. Description of the 'Where' (Data) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Leave empty if it is at the hotel"
+msgstr ""
+
 #. Description of the 'Valid Until' (Date) field in DocType 'HAT Listing
 #. Certification'
 #: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
 msgid "Leave empty if the certificate doesn't expire. Expired certificates are not shown to hotels."
+msgstr ""
+
+#. Description of the 'Category' (Link) field in DocType 'HAT Quote Request
+#. Part'
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
+msgid "Leave empty if you are not sure: Hatix helps you choose it"
 msgstr ""
 
 #. Label of the legal_entity (Data) field in DocType 'HAT Settings'
@@ -1866,8 +2087,11 @@ msgstr ""
 
 #. Label of the listing (Link) field in DocType 'HAT Listing View'
 #. Label of the listing (Link) field in DocType 'HAT Order Request Item'
+#. Label of the listing (Link) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_listing_view/hat_listing_view.json
 #: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/doctype/hat_quote/hat_quote.js:166
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 #: hat/hatix/page/hat_product/hat_product.js:376
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:87
 msgid "Listing"
@@ -1954,6 +2178,7 @@ msgstr ""
 #. Label of the message (Text) field in DocType 'HAT Join Request'
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
 #: hat/hatix/doctype/hat_join_request/hat_join_request.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:405
 msgid "Message"
 msgstr ""
 
@@ -2053,11 +2278,15 @@ msgstr ""
 msgid "New order {order} from {hotel}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:133
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:192
+msgid "New project from {0}: {1}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:251
 msgid "New quote from {0} for {1}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:90
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:194
 msgid "New quote request from {0}: {1}"
 msgstr ""
 
@@ -2077,11 +2306,15 @@ msgstr ""
 msgid "No Category"
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:181
+msgid "No category yet"
+msgstr ""
+
 #: hat/hatix/page/hat_cart/hat_cart.js:177
 msgid "No longer available"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:156
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:167
 msgid "No longer available on the marketplace: {0}"
 msgstr ""
 
@@ -2106,7 +2339,11 @@ msgstr ""
 msgid "No products match these filters."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:86
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:387
+msgid "No questions yet."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:100
 msgid "No quotes have been submitted yet."
 msgstr ""
 
@@ -2127,15 +2364,23 @@ msgstr ""
 msgid "No. {0}"
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:470
+msgid "Nobody on Hatix supplies these yet, so no one will price them:"
+msgstr ""
+
 #. Option for the 'Commission Type' (Select) field in DocType 'HAT Partnership'
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:173
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:289
 #: hat/public/js/hat.bundle.js:486 hat/public/js/hat.bundle.js:1401
 msgid "None"
 msgstr ""
 
 #: hat/public/js/hat.bundle.js:544
 msgid "None of the 14 allergens"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:155
+msgid "None of the chosen distributors can receive requests yet"
 msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'HAT Quote'
@@ -2155,6 +2400,11 @@ msgstr ""
 
 #: hat/public/js/hat.bundle.js:457 hat/public/js/hat.bundle.js:1381
 msgid "Not in your region"
+msgstr ""
+
+#. Option for the 'Site Visit' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Not needed"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.py:639
@@ -2219,6 +2469,13 @@ msgstr ""
 msgid "Off: the desk and the login page look as Frappe's do."
 msgstr ""
 
+#. Option for the 'Site Visit' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "On a set date"
+msgstr ""
+
+#. Option for the 'Site Visit' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 #: hat/hatix/page/hat_cart/hat_cart.js:190
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:448
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:559
@@ -2229,6 +2486,15 @@ msgstr ""
 #. Description of the 'Allergen' (Data) field in DocType 'HAT Allergen'
 #: hat/hatix/doctype/hat_allergen/hat_allergen.json
 msgid "One of the 14 allergens food labels must show (EU Regulation 1169/2011), e.g. Milk, Peanuts."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:168
+msgid "One of your listings of this product; leave empty to type the variant"
+msgstr ""
+
+#. Description of the 'Listing' (Link) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+msgid "One of your published listings of this product, if you have one"
 msgstr ""
 
 #. Description of the 'Price by Quantity' (Table) field in DocType 'HAT
@@ -2250,11 +2516,11 @@ msgstr ""
 msgid "Only Without Image"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:126
+#: hat/hatix/doctype/hat_quote/hat_quote.py:244
 msgid "Only a Draft quote can be submitted"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:81
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:133
 msgid "Only a Draft request can be published"
 msgstr ""
 
@@ -2262,16 +2528,25 @@ msgstr ""
 msgid "Only a hotel can review a distributor"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:154
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:283
 msgid "Only an Open or Closed request can be awarded"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:102
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:202
 msgid "Only an Open request can be closed"
 msgstr ""
 
 #: hat/verification.py:52
 msgid "Only an approved verification request gives the {0} badge. Approve the distributor's request instead."
+msgstr ""
+
+#. Label of the only_whole (Check) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Only as a Whole"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:166
+msgid "Only as a whole"
 msgstr ""
 
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.py:69
@@ -2282,7 +2557,10 @@ msgstr ""
 msgid "Only distributors with the {0} badge can publish listings. Untick Published to save it, and apply for the badge from the dashboard of {1}."
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote Question'
 #. Option for the 'Status' (Select) field in DocType 'HAT Quote Request'
+#. Option for the 'Send To' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 #: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:62
 #: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:103
@@ -2301,7 +2579,7 @@ msgstr ""
 msgid "Open Quote Requests"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:64
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:77
 msgid "Open for quotes until {0}. Quotes received: {1}."
 msgstr ""
 
@@ -2313,10 +2591,37 @@ msgstr ""
 msgid "Open request"
 msgstr ""
 
+#. Description of the 'Send To' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Open: every distributor that supplies these categories. Selected: only the distributors you choose"
+msgstr ""
+
 #. Label of a Sidebar Item
 #. Label of a Workspace Sidebar Item
 #: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
 msgid "Operations"
+msgstr ""
+
+#. Description of the 'Quantity' (Float) field in DocType 'HAT Quote Request
+#. Part'
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
+msgid "Optional, e.g. 20 rooms, 200 guests"
+msgstr ""
+
+#. Description of the 'Budget' (Currency) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Optional. Distributors see it"
+msgstr ""
+
+#. Description of the 'Price for the Whole Project' (Currency) field in DocType
+#. 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Optional: your price if the hotel gives you every part, excluding VAT"
+msgstr ""
+
+#. Description of the 'Start Date' (Date) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Or the date of the event"
 msgstr ""
 
 #. Option for the 'Review Type' (Select) field in DocType 'HAT Distributor
@@ -2443,7 +2748,7 @@ msgstr ""
 msgid "Orders placed"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:158
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:272
 msgid "Orders sent"
 msgstr ""
 
@@ -2513,6 +2818,37 @@ msgstr ""
 msgid "Paid On"
 msgstr ""
 
+#. Label of the title (Data) field in DocType 'HAT Quote Part'
+#. Label of the title (Data) field in DocType 'HAT Quote Request Part'
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
+msgid "Part"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:288
+msgid "Part or product"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:82
+msgid "Part {0}: the quantity can't be negative"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:353
+msgid "Part {0}: {1} has no category yet. Set it (Hatix can help) before the award."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:337
+msgid "Part {0}: {1} has no price for {2}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:77
+msgid "Part {0}: {1} is a category; choose one of its groups"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:343
+msgid "Part {0}: {1} takes this project only as a whole"
+msgstr ""
+
 #: hat/hatix/page/hat_cart/hat_cart.js:130
 msgid "Partner prices"
 msgstr ""
@@ -2528,6 +2864,20 @@ msgstr ""
 #: hat/hatix/sidebar/hatix/hatix.json hat/hatix/workspace/hatix/hatix.json
 #: hat/workspace_sidebar/hatix.json
 msgid "Partnerships"
+msgstr ""
+
+#. Label of the parts (Table) field in DocType 'HAT Quote'
+#. Label of the parts_section (Section Break) field in DocType 'HAT Quote
+#. Request'
+#. Label of the parts (Table) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:211
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Parts"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:108
+msgid "Parts can only be changed while the request is a Draft"
 msgstr ""
 
 #. Label of the fee_reference (Data) field in DocType 'HATix Verification
@@ -2633,9 +2983,21 @@ msgstr ""
 msgid "Please fill in the required fields."
 msgstr ""
 
+#. Label of the preferred_date (Datetime) field in DocType 'HAT Quote Question'
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:416
+msgid "Preferred Date"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:344
+msgid "Preferred date: {0}"
+msgstr ""
+
 #. Label of the price_tab (Tab Break) field in DocType 'HAT Listing'
 #. Label of the price (Currency) field in DocType 'HAT Listing'
+#. Label of the price (Currency) field in DocType 'HAT Quote Part'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
 #: hat/hatix/page/hat_cart/hat_cart.js:150
 #: hat/hatix/page/hat_product/hat_product.js:378
 #: hat/hatix/report/hatix_product_catalogue/hatix_product_catalogue.py:111
@@ -2672,6 +3034,11 @@ msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.py:307
 msgid "Price by Quantity: two rows start at quantity {0}"
+msgstr ""
+
+#. Label of the whole_project_price (Currency) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Price for the Whole Project"
 msgstr ""
 
 #. Option for the 'Price Type' (Select) field in DocType 'HAT Listing'
@@ -2738,7 +3105,7 @@ msgstr ""
 #. Label of the item (Link) field in DocType 'HAT Quote Request Item'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:173
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:288
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
 #: hat/hatix/page/hat_cart/hat_cart.js:149
 #: hat/hatix/page/hat_product/hat_product.js:10
@@ -2786,22 +3153,45 @@ msgstr ""
 msgid "Product quality"
 msgstr ""
 
+#. Option for the 'Kind' (Select) field in DocType 'HAT Quote Request'
 #. Label of the items_section (Section Break) field in DocType 'HAT Quote
 #. Request'
 #. Label of the items (Table) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:214
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 #: hat/public/js/hat.bundle.js:1506
 msgid "Products"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:75
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:106
 msgid "Products can only be changed while the request is a Draft"
+msgstr ""
+
+#. Description of the 'Kind' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Products: a list of products and quantities. Project: a renovation, an event or another job, described in parts"
 msgstr ""
 
 #. Label of the profile_tab (Tab Break) field in DocType 'HAT Listing'
 #. Label of the profile_html (HTML) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid "Profile"
+msgstr ""
+
+#. Option for the 'Kind' (Select) field in DocType 'HAT Quote Request'
+#. Label of the project_section (Section Break) field in DocType 'HAT Quote
+#. Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Project"
+msgstr ""
+
+#. Label of the parts_section (Section Break) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Project Parts"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:145
+msgid "Project from {0} needs categories: {1}"
 msgstr ""
 
 #. Label of the hotel_type (Select) field in DocType 'HAT Join Request'
@@ -2836,9 +3226,14 @@ msgstr ""
 msgid "Public prices. Choose a hotel to see its partner prices."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:25
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:28
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:30
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:35
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:500
 msgid "Publish"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:497
+msgid "Publish this request?"
 msgstr ""
 
 #. Label of the published (Check) field in DocType 'HAT Listing'
@@ -2854,16 +3249,20 @@ msgstr ""
 msgid "Published Listings"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:93
-msgid "Published to {0} matching distributors"
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:160
+msgid "Published to {0} distributors"
 msgstr ""
 
 #. Label of the qty (Float) field in DocType 'HAT Order Request Item'
 #. Label of the qty (Float) field in DocType 'HAT Quote Item'
+#. Label of the qty (Float) field in DocType 'HAT Quote Part'
 #. Label of the qty (Float) field in DocType 'HAT Quote Request Item'
+#. Label of the qty (Float) field in DocType 'HAT Quote Request Part'
 #: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
 #: hat/hatix/page/hat_cart/hat_cart.js:151
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:570
 #: hat/public/js/hat.bundle.js:369 hat/public/js/hat.bundle.js:860
@@ -2874,6 +3273,28 @@ msgstr ""
 msgid "Quantity ({0})"
 msgstr ""
 
+#. Option for the 'Kind' (Select) field in DocType 'HAT Quote Question'
+#. Label of the question (Text) field in DocType 'HAT Quote Question'
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:405
+msgid "Question"
+msgstr ""
+
+#. Label of the questions_html (HTML) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Questions"
+msgstr ""
+
+#. Label of the questions_section (Section Break) field in DocType 'HAT Quote
+#. Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Questions & Site Visits"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:725
+msgid "Questions can only be asked while the request is open"
+msgstr ""
+
 #. Label of the quote (Link) field in DocType 'HAT Order Request'
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 msgid "Quote"
@@ -2881,8 +3302,10 @@ msgstr ""
 
 #. Label of the quote_request (Link) field in DocType 'HAT Order Request'
 #. Label of the quote_request (Link) field in DocType 'HAT Quote'
+#. Label of the quote_request (Link) field in DocType 'HAT Quote Question'
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
 #: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:84
 msgid "Quote Request"
 msgstr ""
@@ -2917,15 +3340,15 @@ msgstr ""
 msgid "Quote Requests per Month"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:348
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:624
 msgid "Quote request {0}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:62
+#: hat/hatix/doctype/hat_quote/hat_quote.py:63
 msgid "Quote request {0} is not open for quotes"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:177
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:291
 msgid "Quote total"
 msgstr ""
 
@@ -2969,6 +3392,7 @@ msgstr ""
 #. Label of the rate (Currency) field in DocType 'HAT Order Request Item'
 #. Label of the rate (Currency) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+#: hat/hatix/doctype/hat_quote/hat_quote.js:189
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 msgid "Rate"
 msgstr ""
@@ -3111,6 +3535,7 @@ msgid "Reload"
 msgstr ""
 
 #. Label of the remarks (Small Text) field in DocType 'HAT Quote Item'
+#: hat/hatix/doctype/hat_quote/hat_quote.js:190
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 msgid "Remarks"
 msgstr ""
@@ -3148,6 +3573,11 @@ msgstr ""
 msgid "Request Line"
 msgstr ""
 
+#. Label of the request_part (Data) field in DocType 'HAT Quote Part'
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
+msgid "Request Part"
+msgstr ""
+
 #. Label of the title (Data) field in DocType 'HAT Quote'
 #: hat/hatix/doctype/hat_quote/hat_quote.json
 msgid "Request Title"
@@ -3170,6 +3600,10 @@ msgstr ""
 
 #: hat/public/js/hat.bundle.js:848
 msgid "Request quotes: {0}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:154
+msgid "Requested Product"
 msgstr ""
 
 #: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:61
@@ -3260,20 +3694,24 @@ msgstr ""
 msgid "Rooms"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:66
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:73
 msgid "Row {0}: enter a quantity"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:174
-msgid "Row {0}: quote {1} has no price for this product"
+#: hat/hatix/doctype/hat_quote/hat_quote.py:130
+msgid "Row {0}: listing {1} is not a {2}"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:165
 msgid "Row {0}: the file is larger than 10 MB."
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:130
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:141
 msgid "Row {0}: the minimum order for {1} is {2}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:136
+msgid "Row {0}: the minimum order for {1} is {2}, the hotel asks for {3}"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:161
@@ -3284,16 +3722,29 @@ msgstr ""
 msgid "Row {0}: upload the file as private, so only you and Hatix staff can open it."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:61
+#: hat/hatix/doctype/hat_quote/hat_quote.py:156
+msgid "Row {0}: {1} has more than one offer; choose a listing or type the variant"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:68
 msgid "Row {0}: {1} is a category; choose one of its product groups"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:122
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:107
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:133
 msgid "Row {0}: {1} is not a listing of {2}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:171
-msgid "Row {0}: {1} is not a submitted quote for this request"
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:305
+msgid "Row {0}: {1} is not a priced offer for this product in a submitted quote"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:120
+msgid "Row {0}: {1} is not a published listing of {2}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:152
+msgid "Row {0}: {1} is offered twice for {2}"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:189
@@ -3339,6 +3790,10 @@ msgstr ""
 msgid "Sales per Month"
 msgstr ""
 
+#: hat/tests/test_translations.py:50 hat/tests/test_translations.py:56
+msgid "Save"
+msgstr ""
+
 #: hat/public/js/hat.bundle.js:966
 msgid "Save review"
 msgstr ""
@@ -3359,7 +3814,11 @@ msgstr ""
 msgid "See products"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:304
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:737
+msgid "Select the distributor asking"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:580
 msgid "Select the distributor to quote for"
 msgstr ""
 
@@ -3367,7 +3826,7 @@ msgstr ""
 msgid "Select the hotel whose cart you want to see"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:333
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:609
 msgid "Select the hotel you are asking for"
 msgstr ""
 
@@ -3375,16 +3834,31 @@ msgstr ""
 msgid "Select the hotel you are ordering for"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:52
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:57
+#. Option for the 'Send To' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Selected"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:430
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:445
+msgid "Send"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:59
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:64
 msgid "Send Quote"
+msgstr ""
+
+#. Label of the audience (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Send To"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.js:50
 msgid "Send for Review"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:154
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:268
 msgid "Sending orders..."
 msgstr ""
 
@@ -3403,8 +3877,16 @@ msgstr ""
 msgid "Sent for review"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:83
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:148
+msgid "Sent to Hatix: we help you choose the categories of the parts, then publish it."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:135
 msgid "Set Quotes Due By to a time in the future"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:138
+msgid "Set a category on every part before publishing"
 msgstr ""
 
 #. Description of the 'Partnership' (Link) field in DocType 'HAT Order Request'
@@ -3465,10 +3947,27 @@ msgstr ""
 msgid "Shown to hotels when they hover the badge."
 msgstr ""
 
+#. Option for the 'Kind' (Select) field in DocType 'HAT Quote Question'
+#. Label of the site_visit (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:340
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Site Visit"
+msgstr ""
+
+#. Label of the site_visit_date (Datetime) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Site Visit Date"
+msgstr ""
+
 #. Label of the site_visit_done (Check) field in DocType 'HATix Verification
 #. Request'
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
 msgid "Site visit done"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:382
+msgid "Site visit: {0}"
 msgstr ""
 
 #. Option for the 'Greys' (Select) field in DocType 'HAT Settings'
@@ -3481,8 +3980,18 @@ msgstr ""
 msgid "Slate: the website's blue-tinted greys. Neutral: Frappe's."
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:497
+msgid "Some of it reaches nobody yet"
+msgstr ""
+
 #: hat/hatix/page/hat_cart/hat_cart.js:300
 msgid "Some orders were not placed"
+msgstr ""
+
+#. Description of the 'Parts' (Section Break) field in DocType 'HAT Quote
+#. Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Split the project into the parts a distributor can price. Attach photos and plans to a part or to the request"
 msgstr ""
 
 #. Description of the 'Issued By' (Data) field in DocType 'HAT Certification'
@@ -3499,7 +4008,9 @@ msgid "Stars"
 msgstr ""
 
 #. Label of the start_date (Date) field in DocType 'HAT Partnership'
+#. Label of the start_date (Date) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 msgid "Start Date"
 msgstr ""
 
@@ -3513,6 +4024,7 @@ msgstr ""
 #. Label of the status (Select) field in DocType 'HAT Order Request'
 #. Label of the status (Select) field in DocType 'HAT Partnership'
 #. Label of the status (Select) field in DocType 'HAT Quote'
+#. Label of the status (Select) field in DocType 'HAT Quote Question'
 #. Label of the status (Select) field in DocType 'HAT Quote Request'
 #. Label of the status (Select) field in DocType 'HATix Verification Request'
 #: hat/hatix/doctype/hat_contact_message/hat_contact_message.json
@@ -3520,6 +4032,7 @@ msgstr ""
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
 #: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.js:33
@@ -3542,8 +4055,8 @@ msgstr ""
 msgid "Subject"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:21
-#: hat/hatix/doctype/hat_quote/hat_quote.js:26
+#: hat/hatix/doctype/hat_quote/hat_quote.js:24
+#: hat/hatix/doctype/hat_quote/hat_quote.js:29
 msgid "Submit Quote"
 msgstr ""
 
@@ -3552,7 +4065,7 @@ msgstr ""
 msgid "Submitted"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:46
+#: hat/hatix/doctype/hat_quote/hat_quote.js:51
 msgid "Submitted. You can still change prices until {0}."
 msgstr ""
 
@@ -3581,6 +4094,7 @@ msgstr ""
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/hatix/doctype/hat_partnership/hat_partnership.json
 #: hat/hatix/doctype/hat_quote/hat_quote.json
+#: hat/hatix/doctype/hat_quote_question/hat_quote_question.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 #: hat/hatix/doctype/hat_settings/hat_settings.json
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.json
@@ -3644,8 +4158,8 @@ msgstr ""
 msgid "The certificate (PDF or picture). Hotels who can see the listing can open it."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:168
-msgid "The cheapest price per product is selected. Pick another distributor or 'None' to leave a product out. One order is sent to each selected distributor."
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:282
+msgid "The cheapest offer per product is selected. A distributor may offer several variants of a product; pick the one you want, or 'None' to leave a product out. One order is sent to each selected distributor."
 msgstr ""
 
 #. Description of the 'Legal Entity' (Data) field in DocType 'HAT Settings'
@@ -3653,7 +4167,7 @@ msgstr ""
 msgid "The company that runs Hatix, as named in the terms and the privacy policy."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:64
+#: hat/hatix/doctype/hat_quote/hat_quote.py:65
 msgid "The deadline for quote request {0} has passed"
 msgstr ""
 
@@ -3671,7 +4185,7 @@ msgstr ""
 msgid "The discount must be more than 0% and less than 100%"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:137
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:148
 msgid "The discount on {0} has ended or has too few units left, so the price is updated."
 msgstr ""
 
@@ -3679,8 +4193,16 @@ msgstr ""
 msgid "The distributor sees it."
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:50
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:60
+msgid "The end date is before the start date"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.js:55
 msgid "The hotel chose other quotes this time."
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:409
+msgid "The hotel's answer is shared with every distributor, without your name"
 msgstr ""
 
 #. Description of the 'Ends On' (Date) field in DocType 'HAT Listing'
@@ -3737,6 +4259,14 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:461
+msgid "These distributors can't receive requests yet:"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:480
+msgid "These parts have no category: Hatix helps you choose them before the request goes out:"
+msgstr ""
+
 #: hat/public/js/hat.bundle.js:1348
 msgid "This distributor is not available."
 msgstr ""
@@ -3771,6 +4301,10 @@ msgstr ""
 msgid "This product is not on the marketplace."
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:729
+msgid "This request has no site visit"
+msgstr ""
+
 #: hat/hatix/doctype/hat_join_request/hat_join_request.py:63
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:202
 msgid "This request is already {0}."
@@ -3792,6 +4326,11 @@ msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:227
 msgid "Tick every check first. Not done yet: {0}."
+msgstr ""
+
+#. Description of the 'Only as a Whole' (Check) field in DocType 'HAT Quote'
+#: hat/hatix/doctype/hat_quote/hat_quote.json
+msgid "Tick if you take the project only with all its parts"
 msgstr ""
 
 #. Description of the 'Verified by Hatix' (Check) field in DocType 'HAT Listing
@@ -3817,6 +4356,10 @@ msgstr ""
 #: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:12
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:12
 msgid "To Date"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote/hat_quote.py:196
+msgid "To give a price for the whole project, price every part too, so the hotel can compare"
 msgstr ""
 
 #. Description of the 'Ratings in the Last 12 Months' (Section Break) field in
@@ -3863,17 +4406,25 @@ msgstr ""
 
 #. Label of the uom (Link) field in DocType 'HAT Listing'
 #. Label of the uom (Link) field in DocType 'HAT Quote Item'
+#. Label of the uom (Link) field in DocType 'HAT Quote Part'
 #. Label of the uom (Link) field in DocType 'HAT Quote Request Item'
+#. Label of the uom (Link) field in DocType 'HAT Quote Request Part'
 #: hat/hatix/doctype/hat_listing/hat_listing.js:255
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
 #: hat/public/js/hat.bundle.js:665
 msgid "Unit"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing.js:161
 msgid "Units ordered"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:727
+msgid "Unknown kind of question"
 msgstr ""
 
 #: hat/hatix/doctype/hat_listing/hat_listing_list.js:4
@@ -3944,7 +4495,10 @@ msgid "Values already used for {0}:"
 msgstr ""
 
 #. Label of the variant_tab (Tab Break) field in DocType 'HAT Listing'
+#. Label of the variant (Data) field in DocType 'HAT Quote Item'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_quote/hat_quote.js:185
+#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 msgid "Variant"
 msgstr ""
 
@@ -4009,6 +4563,10 @@ msgstr ""
 msgid "Visited On"
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:357
+msgid "Waiting for the hotel's answer"
+msgstr ""
+
 #. Label of the website (Data) field in DocType 'HAT Certification'
 #. Label of the website_section (Section Break) field in DocType 'HAT Settings'
 #. Label of a Sidebar Item
@@ -4049,6 +4607,23 @@ msgstr ""
 msgid "What makes this offer one variant of the product, e.g. Type = Burger Plus, Weight = 92 g. Leave empty if the listing is the product itself."
 msgstr ""
 
+#. Description of the 'Brief' (Text Editor) field in DocType 'HAT Quote
+#. Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "What the project is, why, and the result you expect"
+msgstr ""
+
+#. Description of the 'Description' (Small Text) field in DocType 'HAT Quote
+#. Request Part'
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
+msgid "What you need, as precisely as you can"
+msgstr ""
+
+#. Label of the included (Small Text) field in DocType 'HAT Quote Part'
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
+msgid "What's Included"
+msgstr ""
+
 #. Label of the completeness_html (HTML) field in DocType 'HAT Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid "What's Missing"
@@ -4060,10 +4635,40 @@ msgstr ""
 msgid "When the visitor accepted the terms and the privacy policy."
 msgstr ""
 
+#. Label of the venue (Data) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "Where"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:408
+msgid "Who comes, and what you need to see"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:110
+msgid "Who receives the request can't change once it is published"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:192
+msgid "Whole project"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:393
+msgid "Whole project awarded from {0}"
+msgstr ""
+
 #. Option for the 'Document Type' (Select) field in DocType 'HAT Verification
 #. Document'
 #: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
 msgid "Wholesale Purchase Invoice"
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'HAT Quote Request'
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
+msgid "With Hatix"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:71
+msgid "With Hatix: we are choosing the categories of the parts with you, so the right distributors receive it. Then it is published."
 msgstr ""
 
 #. Description of the 'Minimum Order Quantity' (Float) field in DocType 'HAT
@@ -4076,11 +4681,11 @@ msgstr ""
 msgid "With your hotel"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:30
+#: hat/hatix/doctype/hat_quote/hat_quote.js:35
 msgid "Withdraw"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.js:32
+#: hat/hatix/doctype/hat_quote/hat_quote.js:37
 msgid "Withdraw this quote?"
 msgstr ""
 
@@ -4097,8 +4702,22 @@ msgstr ""
 msgid "Without Quotes"
 msgstr ""
 
+#. Description of the 'What's Included' (Small Text) field in DocType 'HAT
+#. Quote Part'
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
+msgid "Work, materials, delivery, timing…"
+msgstr ""
+
 #: hat/public/js/hat.bundle.js:1389
 msgid "Write a review"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:768
+msgid "Write your answer"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:731
+msgid "Write your question"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:161
@@ -4110,8 +4729,20 @@ msgstr ""
 msgid "Yearly fee paid"
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:336
+msgid "You"
+msgstr ""
+
 #: hat/hatix/doctype/hat_listing/hat_listing.py:593
 msgid "You can only act for your own hotel"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:734
+msgid "You can only ask for your own company"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:492
+msgid "You can still publish, choose Selected distributors instead, or ask Hatix to find companies."
 msgstr ""
 
 #: hat/hatix/page/hat_cart/hat_cart.js:252
@@ -4141,6 +4772,11 @@ msgstr ""
 
 #: hat/public/js/hat.bundle.js:370
 msgid "Your partner price / unit"
+msgstr ""
+
+#. Description of the 'Price' (Currency) field in DocType 'HAT Quote Part'
+#: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
+msgid "Your price for the whole part, excluding VAT"
 msgstr ""
 
 #: hat/public/js/hat.bundle.js:178
@@ -4184,14 +4820,14 @@ msgstr ""
 msgid "distributor"
 msgstr ""
 
+#. Description of the 'Part' (Data) field in DocType 'HAT Quote Request Part'
+#: hat/hatix/doctype/hat_quote_request_part/hat_quote_request_part.json
+msgid "e.g. Bathrooms, Sound & lights, Interior design"
+msgstr ""
+
 #. Description of the 'Title' (Data) field in DocType 'HAT Quote Request'
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.json
 msgid "e.g. Drinks for the summer season"
-msgstr ""
-
-#. Description of the 'Remarks' (Small Text) field in DocType 'HAT Quote Item'
-#: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
-msgid "e.g. brand offered, alternative pack size"
 msgstr ""
 
 #. Option for the 'Language' (Select) field in DocType 'HAT Contact Message'
@@ -4285,7 +4921,7 @@ msgstr ""
 msgid "{0} can't be both in Contains and May Contain Traces"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:99
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:113
 #: hat/hatix/page/hat_marketplace/hat_marketplace.js:424
 #: hat/hatix/page/hat_product/hat_product.js:366
 #: hat/public/js/hat.bundle.js:540 hat/public/js/hat.bundle.js:667
@@ -4296,20 +4932,24 @@ msgstr ""
 msgid "{0} distributors"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:201
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:212
 msgid "{0} does not list {1} in its delivery coverage"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:71
-msgid "{0} does not supply the products in this request, or doesn't have the {1} badge"
+#: hat/hatix/doctype/hat_quote/hat_quote.py:70
+msgid "{0} does not receive this request: it was sent to other distributors, or {0} doesn't have the {1} badge"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote/hat_quote.py:106
+#: hat/hatix/doctype/hat_quote/hat_quote.py:219
 msgid "{0} has already quoted on this request: {1}"
 msgstr ""
 
 #: hat/hatix/doctype/hat_distributor_rating/hat_distributor_rating.py:54
 msgid "{0} has already reviewed {1}: edit review {2} instead"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:320
+msgid "{0} has no price for the whole project"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:107
@@ -4425,6 +5065,14 @@ msgstr ""
 msgid "{0}% off"
 msgstr ""
 
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:754
+msgid "{0}: a distributor asked a question"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:752
+msgid "{0}: a distributor asks for a site visit"
+msgstr ""
+
 #: hat/commission.py:104
 msgid "{0}: category {1} is listed twice"
 msgstr ""
@@ -4433,15 +5081,23 @@ msgstr ""
 msgid "{0}: row {1}: the rate must be between 0 and 100"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:193
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:787
+msgid "{0}: the hotel answered a question"
+msgstr ""
+
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:369
 msgid "{0}: your quote was awarded"
 msgstr ""
 
-#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:195
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:371
 msgid "{0}: your quote was not selected"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:213
+#: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:785
+msgid "{0}: your site visit request was answered"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:224
 msgid "{0}: {1} is below the minimum order of {2}"
 msgstr ""
 
