@@ -9,6 +9,7 @@ from frappe.utils import add_days, flt, get_datetime, getdate, now_datetime, now
 from frappe.utils.nestedset import get_ancestors_of, get_descendants_of
 
 from hat.clients import check_serves, client_sector, serving, validate_client
+from hat.contracts import check_can_sell, selling_filters
 from hat.hatix.doctype.hat_listing.hat_listing import (
 	STAFF_ROLES,
 	get_user_hotel,
@@ -92,6 +93,8 @@ class HATQuoteRequest(Document):
 			self.set("invited_distributors", [])
 			return
 		seen = set()
+		before = self.get_doc_before_save()
+		invited = {r.distributor for r in before.invited_distributors} if before else set()
 		for row in list(self.invited_distributors):
 			if row.distributor in seen:
 				self.remove(row)
@@ -99,6 +102,8 @@ class HATQuoteRequest(Document):
 			seen.add(row.distributor)
 			validate_party_group("Supplier", row.distributor, "Distributor")
 			check_serves(row.distributor, self.hotel)
+			if row.distributor not in invited:
+				check_can_sell(row.distributor)
 
 	def validate_lines_locked(self):
 		"""Distributors quote on the request as published, so its products and parts only change
@@ -510,9 +515,9 @@ def find_offer(offers, line, choice):
 
 
 def receiving_distributors(distributors, sector=None):
-	"""Of these distributors, the ones that may receive quote requests and projects. Today: verified
-	(the badge); with distributor contracts, those with a contract. With `sector`, only those that
-	serve clients of that sector (docs/specs/clients.md)."""
+	"""Of these distributors, the ones that may receive quote requests and projects: those that may
+	sell (the badge, and an active contract when Hatix Settings require one, docs/specs/contracts.md).
+	With `sector`, only those that serve clients of that sector (docs/specs/clients.md)."""
 	if not distributors:
 		return []
 	return serving(
@@ -521,8 +526,8 @@ def receiving_distributors(distributors, sector=None):
 			filters={
 				"name": ("in", list(distributors)),
 				"supplier_group": "Distributor",
-				"hat_verified": 1,
 				"disabled": 0,
+				**selling_filters(),
 			},
 			pluck="name",
 		),

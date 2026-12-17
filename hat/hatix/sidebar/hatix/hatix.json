@@ -20,7 +20,8 @@
    "link_type": "Workspace",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 1
   },
   {
    "added": 0,
@@ -36,7 +37,8 @@
    "link_type": "Page",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 2
   },
   {
    "added": 0,
@@ -52,7 +54,8 @@
    "link_type": "Page",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 3
   },
   {
    "added": 0,
@@ -68,7 +71,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 4
   },
   {
    "added": 0,
@@ -85,7 +89,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 5
   },
   {
    "added": 0,
@@ -102,7 +107,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 6
   },
   {
    "added": 0,
@@ -116,7 +122,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "idx": 7
   },
   {
    "added": 0,
@@ -132,7 +139,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 8
   },
   {
    "added": 0,
@@ -148,7 +156,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 9
   },
   {
    "added": 0,
@@ -162,7 +171,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "idx": 10
   },
   {
    "added": 0,
@@ -178,7 +188,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 11
   },
   {
    "added": 0,
@@ -194,7 +205,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 12
   },
   {
    "added": 0,
@@ -210,7 +222,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 13
   },
   {
    "added": 0,
@@ -226,7 +239,25 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 14
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "icon": "file-pen-line",
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Contracts",
+   "link_to": "HAT Distributor Contract",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "idx": 15
   },
   {
    "added": 0,
@@ -240,7 +271,8 @@
    "child": 0,
    "indent": 1,
    "label": "Website",
-   "type": "Section Break"
+   "type": "Section Break",
+   "idx": 16
   },
   {
    "added": 0,
@@ -256,7 +288,8 @@
    "indent": 0,
    "label": "Join Requests",
    "link_to": "HAT Join Request",
-   "type": "Link"
+   "type": "Link",
+   "idx": 17
   },
   {
    "added": 0,
@@ -272,7 +305,8 @@
    "indent": 0,
    "label": "Contact Messages",
    "link_to": "HAT Contact Message",
-   "type": "Link"
+   "type": "Link",
+   "idx": 18
   },
   {
    "added": 0,
@@ -286,7 +320,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "idx": 19
   },
   {
    "added": 0,
@@ -302,7 +337,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 20
   },
   {
    "added": 0,
@@ -318,23 +354,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
-  },
-  {
-   "added": 0,
-   "child": 1,
-   "collapsible": 1,
-   "hidden": 0,
-   "icon": "settings",
-   "indent": 0,
-   "is_default_module": 0,
-   "keep_closed": 0,
-   "label": "Hatix Settings",
-   "link_to": "HAT Settings",
-   "link_type": "DocType",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 21
   },
   {
    "added": 0,
@@ -348,7 +369,8 @@
    "link_type": "DocType",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Section Break"
+   "type": "Section Break",
+   "idx": 22
   },
   {
    "added": 0,
@@ -364,7 +386,8 @@
    "link_type": "Report",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 23
   },
   {
    "added": 0,
@@ -380,7 +403,8 @@
    "link_type": "Report",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 24
   },
   {
    "added": 0,
@@ -396,7 +420,8 @@
    "link_type": "Report",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 25
   },
   {
    "added": 0,
@@ -412,7 +437,8 @@
    "link_type": "Report",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 26
   },
   {
    "added": 0,
@@ -428,10 +454,60 @@
    "link_type": "Report",
    "open_in_new_tab": 0,
    "show_arrow": 0,
-   "type": "Link"
+   "type": "Link",
+   "idx": 27
+  },
+  {
+   "added": 0,
+   "child": 0,
+   "collapsible": 1,
+   "hidden": 0,
+   "indent": 1,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Hatix",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Section Break",
+   "idx": 28
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "icon": "settings",
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Hatix Settings",
+   "link_to": "HAT Settings",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "idx": 29
+  },
+  {
+   "added": 0,
+   "child": 1,
+   "collapsible": 1,
+   "hidden": 0,
+   "icon": "file-text",
+   "indent": 0,
+   "is_default_module": 0,
+   "keep_closed": 0,
+   "label": "Contract Templates",
+   "link_to": "HAT Contract Template",
+   "link_type": "DocType",
+   "open_in_new_tab": 0,
+   "show_arrow": 0,
+   "type": "Link",
+   "idx": 30
   }
  ],
- "modified": "2026-12-16 16:00:00.000000",
+ "modified": "2026-12-17 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "Hatix",

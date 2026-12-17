@@ -8,6 +8,7 @@ from frappe.utils import flt, today
 
 from hat.clients import check_serves, validate_client
 from hat.commission import clear_line_commissions, set_line_commissions
+from hat.contracts import check_can_sell
 from hat.hatix.doctype.hat_partnership.hat_partnership import (
 	get_active_partnership,
 	validate_party_group,
@@ -59,6 +60,7 @@ class HATOrderRequest(Document):
 		if self.status == "Draft" or (self.status == "Sent" and self.has_value_changed("status")):
 			if not self.quote:  # a quote's distributor already received the client's request
 				check_serves(self.distributor, self.hotel)
+				check_can_sell(self.distributor)
 			self.validate_listings()
 		self.calculate_totals()
 		self.set_partnership_and_commission()

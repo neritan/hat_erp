@@ -127,7 +127,14 @@ def get_status(distributor: str | None = None) -> dict | None:
 		"can_renew": bool(supplier.hat_verified) and can_renew(supplier.hat_verified_until),
 		"request": request[0] if request else None,
 		"can_apply": frappe.has_permission("HATix Verification Request", "create"),
+		"contract": contract_status(supplier.name),
 	}
+
+
+def contract_status(distributor):
+	from hat.contracts import get_status
+
+	return get_status(distributor)
 
 
 def get_ratings(distributor, since=None):

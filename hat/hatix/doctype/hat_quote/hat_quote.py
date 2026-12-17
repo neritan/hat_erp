@@ -6,6 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt, get_datetime, now_datetime
 
+from hat.contracts import check_can_sell
 from hat.hatix.doctype.hat_partnership.hat_partnership import (
 	validate_party_group,
 )
@@ -244,6 +245,7 @@ class HATQuote(Document):
 		self.check_permission("write")
 		if self.status != "Draft":
 			frappe.throw(_("Only a Draft quote can be submitted"))
+		check_can_sell(self.distributor)
 		self.status = "Submitted"
 		self.save()
 		request = frappe.get_doc("HAT Quote Request", self.quote_request)

@@ -31,7 +31,21 @@
   "default_commission_rate",
   "category_commissions",
   "commission_reductions_section",
-  "commission_reductions"
+  "commission_reductions",
+  "contracts_tab",
+  "contracts_section",
+  "require_active_contract",
+  "docusign_section",
+  "docusign_enabled",
+  "docusign_environment",
+  "docusign_integration_key",
+  "docusign_user_id",
+  "docusign_account_id",
+  "docusign_private_key",
+  "docusign_column",
+  "docusign_hatix_signer_name",
+  "docusign_hatix_signer_email",
+  "docusign_webhook_secret"
  ],
  "fields": [
   {
@@ -202,10 +216,103 @@
    "fieldtype": "Table",
    "label": "Reductions",
    "options": "HAT Commission Reduction"
+  },
+  {
+   "fieldname": "contracts_tab",
+   "fieldtype": "Tab Break",
+   "label": "Contracts"
+  },
+  {
+   "fieldname": "contracts_section",
+   "fieldtype": "Section Break",
+   "label": "Distributor Contracts",
+   "description": "Every distributor signs a contract with Hatix. The active contract's commission terms apply to its orders."
+  },
+  {
+   "fieldname": "require_active_contract",
+   "fieldtype": "Check",
+   "label": "Require an Active Contract",
+   "default": "0",
+   "description": "When on, a distributor without an active contract can't sell: clients don't see its listings, it gets no quote requests and can't be ordered from. Turn it on once the contracts are signed."
+  },
+  {
+   "fieldname": "docusign_section",
+   "fieldtype": "Section Break",
+   "label": "DocuSign",
+   "permlevel": 1,
+   "description": "Signing contracts through DocuSign (JWT grant). Create an integration key with an RSA key pair in DocuSign, grant consent for the API user once, then fill in these fields."
+  },
+  {
+   "fieldname": "docusign_enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "0",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "docusign_environment",
+   "fieldtype": "Select",
+   "label": "Environment",
+   "options": "Demo\nProduction",
+   "default": "Demo",
+   "permlevel": 1,
+   "description": "Demo: the free developer sandbox (account-d.docusign.com). Production: the live account."
+  },
+  {
+   "fieldname": "docusign_integration_key",
+   "fieldtype": "Data",
+   "label": "Integration Key",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "docusign_user_id",
+   "fieldtype": "Data",
+   "label": "API User ID",
+   "permlevel": 1,
+   "description": "The user Hatix acts as (its GUID in DocuSign)."
+  },
+  {
+   "fieldname": "docusign_account_id",
+   "fieldtype": "Data",
+   "label": "Account ID",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "docusign_private_key",
+   "fieldtype": "Password",
+   "label": "RSA Private Key",
+   "permlevel": 1,
+   "description": "The private key of the integration key's RSA pair, as downloaded (-----BEGIN RSA PRIVATE KEY----- …)."
+  },
+  {
+   "fieldname": "docusign_column",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "docusign_hatix_signer_name",
+   "fieldtype": "Data",
+   "label": "Hatix Signer Name",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "docusign_hatix_signer_email",
+   "fieldtype": "Data",
+   "options": "Email",
+   "label": "Hatix Signer Email",
+   "permlevel": 1,
+   "description": "Signs every contract for Hatix, after the distributor."
+  },
+  {
+   "fieldname": "docusign_webhook_secret",
+   "fieldtype": "Password",
+   "label": "Connect HMAC Secret",
+   "permlevel": 1,
+   "description": "Optional. With an HMAC key of DocuSign Connect here, DocuSign tells Hatix at once when a contract is signed; otherwise Hatix asks every hour."
   }
  ],
  "links": [],
- "modified": "2026-12-16 15:00:00.000000",
+ "modified": "2026-12-16 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Settings",
@@ -222,6 +329,12 @@
    "role": "HAT Staff",
    "create": 1,
    "print": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
    "read": 1,
    "write": 1
   }

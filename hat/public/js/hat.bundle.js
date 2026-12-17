@@ -208,7 +208,62 @@ hat.verification.banner_html = (s, several) => {
 		${several ? `<b>${esc(s.distributor_name || s.distributor)}</b>` : ""}
 		<span class="hat-verification-text">${text}</span>
 		<span class="hat-verification-actions">${actions}</span>
+	</div>${hat.contracts.banner_html(s.contract)}`;
+};
+
+// Distributor contracts (docs/specs/contracts.md): the line under the badge on a distributor's
+// dashboard, and the pill on the distributor profile for Hatix staff
+frappe.provide("hat.contracts");
+
+hat.contracts.banner_html = (c) => {
+	if (!c) return "";
+	const date = (d) => frappe.datetime.str_to_user(d);
+	const link = (name, label) =>
+		`<a class="btn btn-sm btn-default" href="/desk/hat-distributor-contract/${encodeURIComponent(
+			name
+		)}">${label}</a>`;
+	let color = "green";
+	let text;
+	let action = "";
+	if (c.active) {
+		color = c.ends_soon ? "orange" : "green";
+		text = __("Your contract with Hatix runs until {0}.", [date(c.active.end_date)]);
+		action = link(c.active.name, __("See contract"));
+	} else if (c.upcoming) {
+		color = "blue";
+		text = __("Your contract with Hatix starts on {0}.", [date(c.upcoming.start_date)]);
+		action = link(c.upcoming.name, __("See contract"));
+	} else if (c.required) {
+		color = "red";
+		text = __(
+			"You have no active contract with Hatix: clients don't see your listings until it is signed. Contact Hatix."
+		);
+	} else {
+		return "";
+	}
+	return `<div class="hat-verification-banner hat-verification-${color}">
+		<span class="indicator-pill ${color}">${__("Contract")}</span>
+		<span class="hat-verification-text">${text}</span>
+		<span class="hat-verification-actions">${action}</span>
 	</div>`;
+};
+
+hat.contracts.pill = (c) => {
+	if (!c) return "";
+	const colors = { Active: "green", Signed: "blue", Sent: "blue", Draft: "gray" };
+	if (!c.status)
+		return `<span class="indicator-pill ${c.required ? "red" : "gray"}">${__(
+			"No contract"
+		)}</span>`;
+	const until =
+		c.status === "Active" && c.end_date
+			? " " + __("until {0}", [frappe.datetime.str_to_user(c.end_date)])
+			: "";
+	return `<a class="indicator-pill ${
+		colors[c.status] || "gray"
+	}" href="/desk/hat-distributor-contract/${encodeURIComponent(c.name)}">${__("Contract")}: ${__(
+		c.status
+	)}${until}</a>`;
 };
 
 hat.verification.render = async () => {
@@ -1383,6 +1438,7 @@ hat.profile.DistributorView = class DistributorView {
 						hat.verification.badge()
 				  )}</span>`
 				: "",
+			hat.contracts.pill(d.contract),
 			d.delivers_to_hotel === true
 				? `<span class="indicator-pill green">${__("Delivers to your region")}</span>`
 				: d.delivers_to_hotel === false
