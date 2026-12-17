@@ -103,6 +103,9 @@ async function compare_and_award(frm) {
 	}
 	const esc = frappe.utils.escape_html;
 	const money = (v) => format_currency(v, "ALL", 0);
+	// before the rows: offer_choice uses it
+	const offers_of = (line, quote) =>
+		data.quotes.find((q) => q.name === quote)?.offers[line.name];
 	const header = data.quotes
 		.map(
 			(q) => `<th class="text-right">
@@ -214,9 +217,6 @@ async function compare_and_award(frm) {
 			  whole_row +
 			  (data.lines.length ? section(__("Products")) + rows : "")
 			: rows;
-
-	const offers_of = (line, quote) =>
-		data.quotes.find((q) => q.name === quote)?.offers[line.name];
 
 	function offer_choice(line, offer, is_best) {
 		// with several offers, the one that names no variant is the product as requested
