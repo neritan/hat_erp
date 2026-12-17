@@ -97,12 +97,14 @@ class TestContracts(IntegrationTestCase):
 		)
 
 	def test_only_distributors_get_contracts(self):
+		group = f"{PREFIX} Suppliers"
+		if not frappe.db.exists("Supplier Group", group):
+			# A leaf group of its own: "All Supplier Groups" is a group on a fresh site
+			frappe.get_doc({"doctype": "Supplier Group", "supplier_group_name": group, "is_group": 0}).insert(
+				ignore_permissions=True
+			)
 		supplier = frappe.get_doc(
-			{
-				"doctype": "Supplier",
-				"supplier_name": f"{PREFIX} Plain",
-				"supplier_group": "All Supplier Groups",
-			}
+			{"doctype": "Supplier", "supplier_name": f"{PREFIX} Plain", "supplier_group": group}
 		).insert(ignore_permissions=True)
 		with self.assertRaisesRegex(frappe.ValidationError, "not a distributor"):
 			make_contract(supplier.name)
