@@ -13,6 +13,7 @@ hat.patches.score_listings
 hat.patches.give_verified_distributors_a_request
 hat.patches.add_construction_categories
 hat.patches.clients_beyond_hotels #2026-12-16 sector customer groups
+hat.patches.draft_distributor_contracts
 
 [post_fixture_sync]
 # Patches added in this section will be executed after fixtures and customizations

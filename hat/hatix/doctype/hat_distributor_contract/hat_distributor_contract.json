@@ -1,0 +1,359 @@
+{
+ "actions": [],
+ "autoname": "CTR-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "creation": "2026-12-16 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "distributor",
+  "distributor_name",
+  "template",
+  "language",
+  "column_break_status",
+  "status",
+  "start_date",
+  "end_date",
+  "signing_method",
+  "signer_section",
+  "signer_name",
+  "column_break_signer",
+  "signer_email",
+  "terms_tab",
+  "commission_rates",
+  "commission_reductions",
+  "document_tab",
+  "contract_pdf",
+  "signed_pdf",
+  "column_break_signed",
+  "sent_on",
+  "signed_on",
+  "contract_text_section",
+  "contract_text",
+  "history_tab",
+  "renewed_from",
+  "renewed_by",
+  "column_break_end",
+  "termination_date",
+  "termination_reason",
+  "status_reason",
+  "staff_section",
+  "internal_notes",
+  "column_break_docusign",
+  "docusign_envelope_id",
+  "docusign_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "distributor",
+   "fieldtype": "Link",
+   "label": "Distributor",
+   "options": "Supplier",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1,
+   "description": "The distributor that signs."
+  },
+  {
+   "fieldname": "distributor_name",
+   "fieldtype": "Data",
+   "label": "Distributor Name",
+   "fetch_from": "distributor.supplier_name",
+   "read_only": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "label": "Template",
+   "options": "HAT Contract Template"
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Data",
+   "label": "Language",
+   "fetch_from": "template.language",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSent\nSigned\nActive\nExpired\nTerminated\nDeclined\nVoided\nCancelled",
+   "default": "Draft",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Default: one year from the start."
+  },
+  {
+   "fieldname": "signing_method",
+   "fieldtype": "Select",
+   "label": "Signing Method",
+   "options": "DocuSign\nUpload signed PDF",
+   "default": "Upload signed PDF",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "DocuSign: Hatix sends the contract to sign online. Upload signed PDF: it is signed outside Hatix and the signed scan is uploaded here."
+  },
+  {
+   "fieldname": "signer_section",
+   "fieldtype": "Section Break",
+   "label": "Signer for the Distributor"
+  },
+  {
+   "fieldname": "signer_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "depends_on": "eval:doc.signing_method=='DocuSign' || doc.signer_name"
+  },
+  {
+   "fieldname": "column_break_signer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signer_email",
+   "fieldtype": "Data",
+   "options": "Email",
+   "label": "Email",
+   "depends_on": "eval:doc.signing_method=='DocuSign' || doc.signer_email",
+   "description": "DocuSign emails the contract to this address."
+  },
+  {
+   "fieldname": "terms_tab",
+   "fieldtype": "Tab Break",
+   "label": "Commission Terms"
+  },
+  {
+   "fieldname": "commission_rates",
+   "fieldtype": "Table",
+   "label": "Commission Rates",
+   "options": "HAT Category Commission",
+   "description": "Rates agreed with the distributor per category. While the contract is active they win over the category rates in Hatix Settings, for the category and every category under it."
+  },
+  {
+   "fieldname": "commission_reductions",
+   "fieldtype": "Table",
+   "label": "Reductions by Order Amount",
+   "options": "HAT Commission Reduction",
+   "description": "If there are rows here, they replace the reductions in Hatix Settings for the distributor's orders."
+  },
+  {
+   "fieldname": "document_tab",
+   "fieldtype": "Tab Break",
+   "label": "Contract"
+  },
+  {
+   "fieldname": "contract_pdf",
+   "fieldtype": "Attach",
+   "label": "Contract PDF",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "contract_pdf",
+   "description": "The contract as it was sent for signature."
+  },
+  {
+   "fieldname": "signed_pdf",
+   "fieldtype": "Attach",
+   "label": "Signed PDF",
+   "no_copy": 1,
+   "read_only_depends_on": "eval:doc.status!='Draft'",
+   "description": "The signed contract: from DocuSign, or uploaded with Mark as Signed."
+  },
+  {
+   "fieldname": "column_break_signed",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Datetime",
+   "label": "Sent On",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "sent_on"
+  },
+  {
+   "fieldname": "signed_on",
+   "fieldtype": "Date",
+   "label": "Signed On",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "signed_on"
+  },
+  {
+   "fieldname": "contract_text_section",
+   "fieldtype": "Section Break",
+   "label": "Contract Text"
+  },
+  {
+   "fieldname": "contract_text",
+   "fieldtype": "Text Editor",
+   "label": "Contract Text",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "The template filled in. Frozen when the contract is sent or marked as signed; use Preview PDF to see a draft."
+  },
+  {
+   "fieldname": "history_tab",
+   "fieldtype": "Tab Break",
+   "label": "Renewal and End"
+  },
+  {
+   "fieldname": "renewed_from",
+   "fieldtype": "Link",
+   "label": "Renews",
+   "options": "HAT Distributor Contract",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "renewed_by",
+   "fieldtype": "Link",
+   "label": "Renewed By",
+   "options": "HAT Distributor Contract",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_end",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "termination_date",
+   "fieldtype": "Date",
+   "label": "Termination Date",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "termination_date"
+  },
+  {
+   "fieldname": "termination_reason",
+   "fieldtype": "Small Text",
+   "label": "Termination Reason",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "termination_reason"
+  },
+  {
+   "fieldname": "status_reason",
+   "fieldtype": "Small Text",
+   "label": "Declined or Voided Because",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "status_reason"
+  },
+  {
+   "fieldname": "staff_section",
+   "fieldtype": "Section Break",
+   "label": "Hatix Only",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "internal_notes",
+   "fieldtype": "Small Text",
+   "label": "Internal Notes",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_docusign",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "docusign_envelope_id",
+   "fieldtype": "Data",
+   "label": "DocuSign Envelope ID",
+   "read_only": 1,
+   "no_copy": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "docusign_status",
+   "fieldtype": "Data",
+   "label": "DocuSign Status",
+   "read_only": 1,
+   "no_copy": 1,
+   "permlevel": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-16 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hatix",
+ "name": "HAT Distributor Contract",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "HAT Staff",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "HAT Staff",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Distributor",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "distributor_name,status",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "distributor_name",
+ "track_changes": 1
+}

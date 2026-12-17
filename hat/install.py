@@ -80,6 +80,9 @@ def setup():
 	from hat.clients import create_client_sectors
 
 	create_client_sectors()
+	from hat.setup.contract_templates import create_contract_templates
+
+	create_contract_templates()
 
 
 # Product links show the product name, not the item code (HAT-FB-0001 means nothing to users):
@@ -335,11 +338,24 @@ def get_custom_fields():
 				no_copy=1,
 				depends_on="hat_verification_request",
 			),
+			# Kept in step with the distributor's contracts (hat/contracts.py): with Require an Active
+			# Contract on in Hatix Settings, only distributors with this sell
+			dict(
+				fieldname="hat_contract_active",
+				fieldtype="Check",
+				label="Active Contract",
+				insert_after="hat_verification_request",
+				permlevel=1,
+				read_only=1,
+				no_copy=1,
+				depends_on=distributor_only,
+				description="Ticked while the distributor has an active contract with Hatix.",
+			),
 			dict(
 				fieldname="hat_average_rating",
 				fieldtype="Rating",
 				label="Average Rating from Clients",
-				insert_after="hat_verification_request",
+				insert_after="hat_contract_active",
 				read_only=1,
 				no_copy=1,
 			),
@@ -370,13 +386,28 @@ def get_custom_fields():
 				depends_on=distributor_only,
 				permlevel=1,
 			),
+			# The contract whose terms are in force (docs/specs/contracts.md): once set, the terms below
+			# change only through a new contract
+			dict(
+				fieldname="hat_contract",
+				fieldtype="Link",
+				label="Terms from Contract",
+				options="HAT Distributor Contract",
+				insert_after="hat_commission_tab",
+				permlevel=1,
+				read_only=1,
+				no_copy=1,
+				depends_on="hat_contract",
+				description="The terms below come from this contract. To change them, make a new contract.",
+			),
 			dict(
 				fieldname="hat_commission_rates",
 				fieldtype="Table",
 				label="Agreed Commission Rates",
 				options="HAT Category Commission",
-				insert_after="hat_commission_tab",
+				insert_after="hat_contract",
 				permlevel=1,
+				read_only_depends_on="eval:doc.hat_contract",
 				description="Rates agreed with this distributor. They win over the category rates in Hatix "
 				"Settings, for the category and every category under it.",
 			),
@@ -387,6 +418,7 @@ def get_custom_fields():
 				options="HAT Commission Reduction",
 				insert_after="hat_commission_rates",
 				permlevel=1,
+				read_only_depends_on="eval:doc.hat_contract",
 				description="If this distributor has rows here, they replace the reductions in Hatix "
 				"Settings for its orders.",
 			),

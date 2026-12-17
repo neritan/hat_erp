@@ -110,7 +110,16 @@ def hidden_from(user=None) -> bool:
 	return "Hotel" in roles and is_marketplace_only(roles)
 
 
+# Cards for Hatix staff only (docs/specs/contracts.md)
+STAFF_CARDS = ("Contracts Ending Soon",)
+
+
 def number_card_permission(doc, ptype=None, user=None, debug=False):
-	"""has_permission hook for Number Card: hotels do not get the partnership and commission cards.
-	A has_permission hook can only refuse, so anything else is allowed (True)."""
+	"""has_permission hook for Number Card: hotels do not get the partnership and commission cards,
+	and clients and distributors do not get the staff cards. A has_permission hook can only refuse,
+	so anything else is allowed (True)."""
+	from hat.navigation import is_marketplace_only
+
+	if doc.name in STAFF_CARDS and is_marketplace_only(frappe.get_roles(user)):
+		return False
 	return not (doc.name in PARTNERSHIP_CARDS and hidden_from(user))

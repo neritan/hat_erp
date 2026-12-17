@@ -126,12 +126,14 @@ permission_query_conditions = {
 	"HAT Listing": "hat.hatix.doctype.hat_listing.hat_listing.get_permission_query_conditions",
 	"HAT Quote Request": "hat.hatix.doctype.hat_quote_request.hat_quote_request.get_permission_query_conditions",
 	"HAT Quote": "hat.hatix.doctype.hat_quote_request.hat_quote_request.get_quote_permission_query_conditions",
+	"HAT Distributor Contract": "hat.contracts.get_permission_query_conditions",
 }
 
 has_permission = {
 	"HAT Listing": "hat.hatix.doctype.hat_listing.hat_listing.has_permission",
 	"HAT Quote Request": "hat.hatix.doctype.hat_quote_request.hat_quote_request.has_permission",
 	"HAT Quote": "hat.hatix.doctype.hat_quote_request.hat_quote_request.has_quote_permission",
+	"HAT Distributor Contract": "hat.contracts.has_permission",
 	"Number Card": "hat.hatix.doctype.hat_partnership.hat_partnership.number_card_permission",
 	# Hotels and distributors only see Hatix, and can't add workspaces (hat/navigation.py)
 	"Workspace": "hat.navigation.desk_layout_permission",
@@ -141,16 +143,21 @@ has_permission = {
 }
 
 scheduler_events = {
-	"hourly": ["hat.hatix.doctype.hat_quote_request.hat_quote_request.close_expired_requests"],
+	"hourly": [
+		"hat.hatix.doctype.hat_quote_request.hat_quote_request.close_expired_requests",
+		"hat.contracts.hourly",
+	],
 	"daily": [
 		"hat.website.delete_old_messages",
 		"hat.cart.empty_unused_carts",
 		"hat.verification.expire_verifications",
+		"hat.contracts.daily",
 	],
 }
 
 override_doctype_dashboards = {
 	"Item": "hat.hatix.doctype.hat_listing.hat_listing.get_item_dashboard",
+	"Supplier": "hat.contracts.get_supplier_dashboard",
 }
 
 # Hotels and distributors only see Hatix in the desk (see hat/navigation.py)
@@ -162,7 +169,11 @@ doc_events = {
 		"validate": "hat.clients.validate_customer",
 	},
 	"Supplier": {
-		"validate": ["hat.commission.validate_distributor", "hat.verification.validate_supplier"],
+		"validate": [
+			"hat.commission.validate_distributor",
+			"hat.verification.validate_supplier",
+			"hat.contracts.validate_supplier",
+		],
 	},
 	# Saving Stock Settings makes ERPNext reset Item Code to required: put HAT's field settings back
 	"Stock Settings": {

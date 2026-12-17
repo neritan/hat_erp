@@ -10,6 +10,7 @@ from frappe.utils.html_utils import sanitize_html
 from frappe.utils.nestedset import get_ancestors_of
 
 from hat.clients import check_serves, client_sector, is_client, serves, serving_condition
+from hat.contracts import can_sell, check_can_sell, selling_condition, selling_filters
 from hat.hatix.doctype.hat_partnership.hat_partnership import (
 	get_active_partnership,
 	validate_party_group,
@@ -126,6 +127,16 @@ class HATListing(Document):
 				_(
 					"Only distributors with the {0} badge can publish listings. Untick Published to save it, and apply for the badge from the dashboard of {1}."
 				).format(_(badge_name()), frappe.bold(self.distributor_name or self.distributor))
+			)
+		if self.published and not can_sell(self.distributor):
+			# Published but not on the marketplace yet: the distributor prepares while its contract
+			# is being signed (docs/specs/contracts.md)
+			frappe.msgprint(
+				_("Clients will see this listing once {0} has an active contract with Hatix.").format(
+					frappe.bold(self.distributor_name or self.distributor)
+				),
+				indicator="orange",
+				alert=True,
 			)
 		self.validate_discount()
 		if len(self.gallery) > MAX_GALLERY_IMAGES:
@@ -1051,6 +1062,7 @@ def add_to_order(listing: str, qty: float, hotel: str | None = None) -> str:
 	if not hotel:
 		frappe.throw(_("Select the client you are ordering for"))
 	check_serves(doc.distributor, hotel)
+	check_can_sell(doc.distributor)
 
 	draft = frappe.get_list(
 		"HAT Order Request",
@@ -1094,8 +1106,9 @@ def get_permission_query_conditions(user=None):
 		return ""
 	sector = client_sector(get_user_hotel(user))
 	return (
-		"`tabHAT Listing`.published = 1 and `tabHAT Listing`.distributor in "
-		"(select name from `tabSupplier` where hat_verified = 1) and "
+		"`tabHAT Listing`.published = 1 and "
+		+ selling_condition("`tabHAT Listing`.distributor")
+		+ " and "
 		+ serving_condition("`tabHAT Listing`.distributor", sector)
 	)
 
@@ -1106,7 +1119,7 @@ def has_permission(doc, ptype=None, user=None):
 		return True
 	return bool(
 		doc.published
-		and frappe.db.get_value("Supplier", doc.distributor, "hat_verified")
+		and can_sell(doc.distributor)
 		and serves(doc.distributor, client_sector(get_user_hotel(user)))
 	)
 
@@ -1256,7 +1269,7 @@ def verified_distributor_query(
 	txt = f"%{txt or ''}%"
 	return frappe.get_all(
 		"Supplier",
-		filters={"supplier_group": "Distributor", "hat_verified": 1, "disabled": 0},
+		filters={"supplier_group": "Distributor", "disabled": 0, **selling_filters()},
 		or_filters=[["name", "like", txt], ["supplier_name", "like", txt]],
 		fields=["name", "supplier_name"],
 		order_by="supplier_name asc",

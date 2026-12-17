@@ -9,6 +9,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
+from hat.contracts import can_sell, contract_summary
 from hat.hatix.doctype.hat_listing.hat_listing import (
 	STAFF_ROLES,
 	get_distributor_cards,
@@ -49,6 +50,8 @@ def get_distributor(distributor: str, hotel: str | None = None) -> dict:
 		pluck="sector",
 		order_by="idx asc",
 	)
+	if set(frappe.get_roles()) & STAFF_ROLES:
+		card.contract = contract_summary(distributor)
 	return {
 		"distributor": card,
 		"scores": get_scores(distributor),
@@ -69,7 +72,7 @@ def check_access(distributor, hotel):
 	if "Distributor" in roles and distributor in get_user_distributors(frappe.session.user):
 		return
 	if hotel and (
-		frappe.db.get_value("Supplier", distributor, "hat_verified")
+		can_sell(distributor)
 		or frappe.db.exists("HAT Order Request", {"hotel": hotel, "distributor": distributor})
 	):
 		return
