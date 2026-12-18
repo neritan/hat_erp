@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hatix Marketplace VERSION\n"
 "Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
-"POT-Creation-Date: 2026-12-17 08:38+0000\n"
+"POT-Creation-Date: 2026-12-17 15:38+0000\n"
 "PO-Revision-Date: 2026-12-15 11:46+0000\n"
 "Last-Translator: neritan.milaqi@gmail.com\n"
 "Language: sq\n"
@@ -882,7 +882,7 @@ msgstr "Zgjidhni një atribut nga lista, p.sh. Lloji, Pesha ose Shija"
 msgid "Choose client or distributor."
 msgstr "Zgjidhni klient ose distributor."
 
-#: hat/users.py:62
+#: hat/users.py:118
 msgid "Choose the {0} that {1} belongs to."
 msgstr "Zgjidhni {0} ku bën pjesë {1}."
 
@@ -920,7 +920,7 @@ msgstr "Hiq të gjitha filtrat"
 #: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.js:19
 #: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:93
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:19
-#: hat/public/js/hat.bundle.js:332 hat/public/js/hat.bundle.js:910 hat/users.py:30
+#: hat/public/js/hat.bundle.js:332 hat/public/js/hat.bundle.js:910 hat/users.py:40
 msgid "Client"
 msgstr "Klient"
 
@@ -2726,7 +2726,7 @@ msgstr "Vlera minimale e porosisë"
 msgid "Minimum order: {0}"
 msgstr "Porosia minimale: {0}"
 
-#: hat/users.py:65
+#: hat/users.py:121
 msgid "Missing {0}"
 msgstr "Mungon {0}"
 
@@ -3068,7 +3068,7 @@ msgstr ""
 "ajo e rreshtit tjetër. E gjithë sasia e porositur merr çmimin e intervalit "
 "të saj."
 
-#: hat/users.py:51
+#: hat/users.py:107
 msgid "One structure per user"
 msgstr "Një strukturë për përdorues"
 
@@ -3089,6 +3089,14 @@ msgstr "Vetëm një ofertë Draft mund të dorëzohet"
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:143
 msgid "Only a Draft request can be published"
 msgstr "Vetëm një kërkesë Draft mund të publikohet"
+
+#: hat/users.py:83
+msgid "Only a System Manager can change {0}."
+msgstr "Vetëm një Menaxher Sistemi mund të ndryshojë {0}."
+
+#: hat/users.py:89
+msgid "Only a System Manager can give or take away these roles: {0}"
+msgstr "Vetëm një Menaxher Sistemi mund t'i japë ose t'i heqë këto role: {0}"
 
 #: hat/reviews.py:21 hat/reviews.py:45
 msgid "Only a client can review a distributor"
@@ -5589,6 +5597,12 @@ msgstr "Përdoruesi"
 msgid "User exists"
 msgstr "Përdoruesi ekziston"
 
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Users"
+msgstr "Përdoruesit"
+
 #. Label of the valid_until (Date) field in DocType 'HAT Listing Certification'
 #: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
 msgid "Valid Until"
@@ -6135,7 +6149,7 @@ msgstr "{0} kërkon distinktivin {1} ({2})"
 msgid "{0} below the minimum order of {1}"
 msgstr "{0} nën porosinë minimale prej {1}"
 
-#: hat/users.py:48
+#: hat/users.py:104
 msgid ""
 "{0} can belong to one client or one distributor, not both. Keep only the "
 "Hotel (client) or the Distributor role."
@@ -6238,7 +6252,7 @@ msgstr ""
 "{0} nuk është barkod i vlefshëm: duhen 8, 12, 13 ose 14 shifra me shifër "
 "kontrolli të saktë"
 
-#: hat/users.py:68
+#: hat/users.py:124
 msgid "{0} is not a {1}"
 msgstr "{0} nuk është {1}"
 

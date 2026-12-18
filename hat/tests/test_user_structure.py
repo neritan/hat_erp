@@ -72,6 +72,17 @@ class TestUserStructure(IntegrationTestCase):
 		user = new_user(f"{EMAIL}.wrong@example.com", ["Distributor"], hat_distributor=self.hotel)
 		self.assertRaises(frappe.ValidationError, user.insert, ignore_permissions=True)
 
+	def test_the_structure_is_the_users_default(self):
+		# So the desk fills it into new documents, e.g. a distributor's new listing
+		user = new_user(f"{EMAIL}.default@example.com", ["Distributor"], hat_distributor=self.dist)
+		user.insert(ignore_permissions=True)
+		self.assertEqual(
+			frappe.db.get_value(
+				"User Permission", {"user": user.name, "allow": "Supplier"}, ["for_value", "is_default"]
+			),
+			(self.dist, 1),
+		)
+
 	def test_user_permission_follows_the_structure(self):
 		user = new_user(f"{EMAIL}.hotel@example.com", ["Hotel"], hat_hotel=self.hotel)
 		user.insert(ignore_permissions=True)
@@ -96,3 +107,54 @@ class TestUserStructure(IntegrationTestCase):
 		user = new_user(f"{EMAIL}.staff@example.com", ["Hotel", "Distributor", "HAT Staff"])
 		user.insert(ignore_permissions=True)
 		self.assertEqual(party_permissions(user.name), [])
+
+
+class TestStaffManageUsers(IntegrationTestCase):
+	"""HAT staff manage the marketplace's users, and nothing above them (hat/users.py)."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		frappe.set_user("Administrator")
+		cls.hotel = make_hotel(f"{PREFIX} Staff Hotel")
+
+	def setUp(self):
+		frappe.set_user("Administrator")
+		for user in frappe.get_all("User", filters={"name": ("like", f"{EMAIL}.%")}, pluck="name"):
+			frappe.db.delete("User Permission", {"user": user})
+			frappe.delete_doc("User", user, force=True, ignore_permissions=True)
+		self.staff = new_user(f"{EMAIL}.staffer@example.com", ["HAT Staff"]).insert().name
+		self.manager = new_user(f"{EMAIL}.manager@example.com", ["System Manager"]).insert().name
+
+	def tearDown(self):
+		frappe.set_user("Administrator")
+
+	def test_staff_add_a_client_user(self):
+		frappe.set_user(self.staff)
+		user = new_user(f"{EMAIL}.newclient@example.com", ["Hotel"], hat_hotel=self.hotel).insert()
+		user.reload()
+		user.first_name = "Renamed"
+		user.save()
+		self.assertEqual(frappe.db.get_value("User", user.name, "first_name"), "Renamed")
+
+	def test_staff_cannot_give_other_roles(self):
+		frappe.set_user(self.staff)
+		user = new_user(f"{EMAIL}.client@example.com", ["Hotel"], hat_hotel=self.hotel).insert()
+		user.append("roles", {"role": "System Manager"})
+		self.assertRaises(frappe.PermissionError, user.save)
+		user = new_user(f"{EMAIL}.admin@example.com", ["System Manager"])
+		self.assertRaises(frappe.PermissionError, user.insert)
+
+	def test_staff_cannot_make_themselves_system_manager(self):
+		frappe.set_user(self.staff)
+		me = frappe.get_doc("User", self.staff)
+		me.append("roles", {"role": "System Manager"})
+		self.assertRaises(frappe.PermissionError, me.save)
+
+	def test_staff_read_but_cannot_change_a_system_manager(self):
+		frappe.set_user(self.staff)
+		manager = frappe.get_doc("User", self.manager)
+		self.assertTrue(frappe.has_permission("User", "read", manager))
+		self.assertFalse(frappe.has_permission("User", "write", manager))
+		manager.new_password = "Another-Passw0rd!"
+		self.assertRaises(frappe.PermissionError, manager.save)

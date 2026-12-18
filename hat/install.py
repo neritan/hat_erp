@@ -564,6 +564,15 @@ def set_role_permissions():
 	if not frappe.db.exists("Custom DocPerm", {"parent": "Supplier", "role": "HAT Staff", "permlevel": 1}):
 		add_permission("Supplier", "HAT Staff", 1)
 	update_permission_property("Supplier", "HAT Staff", 1, "write", 1, validate=False)
+	# HAT staff manage the marketplace's users. Level 1 holds the roles: hat.users limits staff to
+	# the Hotel and Distributor roles and to users that have no other
+	for permlevel, ptypes in ((0, ("read", "write", "create")), (1, ("read", "write"))):
+		if not frappe.db.exists(
+			"Custom DocPerm", {"parent": "User", "role": "HAT Staff", "permlevel": permlevel}
+		):
+			add_permission("User", "HAT Staff", permlevel)
+		for ptype in ptypes:
+			update_permission_property("User", "HAT Staff", permlevel, ptype, 1, validate=False)
 	# Distributors read their agreed commission rates and their badge with its end date, read-only
 	if not frappe.db.exists("Custom DocPerm", {"parent": "Supplier", "role": "Distributor", "permlevel": 1}):
 		add_permission("Supplier", "Distributor", 1)

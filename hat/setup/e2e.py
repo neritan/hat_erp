@@ -4,6 +4,8 @@
 	bench --site <site> execute hat.setup.e2e.reset_verification
 	bench --site <site> execute hat.setup.e2e.create_contract_logins
 	bench --site <site> execute hat.setup.e2e.reset_contracts
+	bench --site <site> execute hat.setup.e2e.create_manual_logins
+	bench --site <site> execute hat.setup.e2e.reset_manual
 
 The verification scenarios (e2e/scenarios/*/verification-*.yaml) need a distributor without the
 Verified by HATix badge, so they never touch the demo distributors the other scenarios order from,
@@ -20,6 +22,13 @@ VERIFY_USER = "demo.verify.distributor@example.com"
 STAFF_USER = "demo.staff@example.com"
 CONTRACT_DISTRIBUTOR = "E2E Contract Distributor"
 CONTRACT_USER = "demo.contract.distributor@example.com"
+# The user manuals (e2e/manuals): a client and a distributor of their own, so the journeys never
+# order from or quote for the demo businesses
+MANUAL_CLIENT = "Hotel Demo Tirana"
+MANUAL_CLIENT_USER = "demo.manual.client@example.com"
+MANUAL_DISTRIBUTOR = "Demo Furnizime sh.p.k."
+MANUAL_DISTRIBUTOR_USER = "demo.manual.distributor@example.com"
+MANUAL_CATEGORY = "Brumëra & Bukë"
 
 
 def create_verification_logins(password: str | None = None):
@@ -163,3 +172,74 @@ def reset_contracts():
 		)
 	frappe.db.commit()  # nosemgrep: a setup command run from bench execute
 	print(f"{CONTRACT_DISTRIBUTOR}: no contracts, no commission terms")
+
+
+def create_manual_logins(password: str | None = None):
+	"""The user manuals' client, distributor and their users, and the HAT staff user. Safe to run
+	again."""
+	if not frappe.db.exists("Customer", MANUAL_CLIENT):
+		frappe.get_doc(
+			{
+				"doctype": "Customer",
+				"customer_name": MANUAL_CLIENT,
+				"customer_type": "Company",
+				"hat_client_sector": "Hotel & Accommodation",
+				"hat_hotel_type": "Hotel",
+				"hat_star_rating": "4",
+				"hat_number_of_rooms": 60,
+				"territory": "Tiranë" if frappe.db.exists("Territory", "Tiranë") else None,
+				"hat_city": "Tiranë",
+			}
+		).insert(ignore_permissions=True)
+	if not frappe.db.exists("Supplier", MANUAL_DISTRIBUTOR):
+		frappe.get_doc(
+			{
+				"doctype": "Supplier",
+				"supplier_name": MANUAL_DISTRIBUTOR,
+				"supplier_group": "Distributor",
+				"supplier_type": "Company",
+				"country": "Albania",
+				"tax_id": "L00000001A",
+				"hat_categories": [{"item_group": MANUAL_CATEGORY}],
+				"hat_minimum_order": 5000,
+				"hat_verified": 1,
+				"supplier_details": "Distributor of the user manuals' journeys. Not a real business.",
+			}
+		).insert(ignore_permissions=True)
+	if not frappe.db.get_value("Supplier", MANUAL_DISTRIBUTOR, "hat_verified_until"):
+		frappe.db.set_value(
+			"Supplier",
+			MANUAL_DISTRIBUTOR,
+			"hat_verified_until",
+			frappe.utils.add_years(frappe.utils.today(), 1),
+		)
+	make_user(MANUAL_CLIENT_USER, "Arta", "Demo", "Hotel", password, hat_hotel=MANUAL_CLIENT, language="en")
+	make_user(
+		MANUAL_DISTRIBUTOR_USER,
+		"Besnik",
+		"Demo",
+		"Distributor",
+		password,
+		hat_distributor=MANUAL_DISTRIBUTOR,
+		language="en",
+	)
+	make_user(STAFF_USER, "Demo", "Staff", "HAT Staff", password)
+	frappe.db.commit()  # nosemgrep: a setup command run from bench execute
+	print(f"Client: {MANUAL_CLIENT}, distributor: {MANUAL_DISTRIBUTOR}")
+
+
+def reset_manual():
+	"""Start the manual journeys again: delete what they made for the manual client and
+	distributor (orders, quotes, quote requests, reviews, listings). Only touches those two."""
+	for doctype, field, value in (
+		("HAT Distributor Rating", "hotel", MANUAL_CLIENT),
+		("HAT Quote", "distributor", MANUAL_DISTRIBUTOR),
+		("HAT Order Request", "hotel", MANUAL_CLIENT),
+		("HAT Order Request", "distributor", MANUAL_DISTRIBUTOR),
+		("HAT Quote Request", "hotel", MANUAL_CLIENT),
+		("HAT Listing", "distributor", MANUAL_DISTRIBUTOR),
+	):
+		for name in frappe.get_all(doctype, filters={field: value}, pluck="name"):
+			frappe.delete_doc(doctype, name, ignore_permissions=True, force=True, ignore_on_trash=True)
+	frappe.db.commit()  # nosemgrep: a setup command run from bench execute
+	print(f"{MANUAL_CLIENT} and {MANUAL_DISTRIBUTOR}: no orders, quotes, reviews or listings")
