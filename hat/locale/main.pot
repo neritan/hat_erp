@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hatix Marketplace VERSION\n"
 "Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
-"POT-Creation-Date: 2026-12-17 08:38+0000\n"
-"PO-Revision-Date: 2026-12-17 08:38+0000\n"
+"POT-Creation-Date: 2026-12-17 15:38+0000\n"
+"PO-Revision-Date: 2026-12-17 15:38+0000\n"
 "Last-Translator: neritan.milaqi@gmail.com\n"
 "Language-Team: neritan.milaqi@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -849,7 +849,7 @@ msgstr ""
 msgid "Choose client or distributor."
 msgstr ""
 
-#: hat/users.py:62
+#: hat/users.py:118
 msgid "Choose the {0} that {1} belongs to."
 msgstr ""
 
@@ -889,7 +889,7 @@ msgstr ""
 #: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:93
 #: hat/hatix/report/hatix_sales_by_distributor/hatix_sales_by_distributor.js:19
 #: hat/public/js/hat.bundle.js:332 hat/public/js/hat.bundle.js:910
-#: hat/users.py:30
+#: hat/users.py:40
 msgid "Client"
 msgstr ""
 
@@ -2638,7 +2638,7 @@ msgstr ""
 msgid "Minimum order: {0}"
 msgstr ""
 
-#: hat/users.py:65
+#: hat/users.py:121
 msgid "Missing {0}"
 msgstr ""
 
@@ -2957,7 +2957,7 @@ msgstr ""
 msgid "One row per quantity range: the price applies from its From Quantity up to the next row's. The whole ordered quantity gets the price of its range."
 msgstr ""
 
-#: hat/users.py:51
+#: hat/users.py:107
 msgid "One structure per user"
 msgstr ""
 
@@ -2977,6 +2977,14 @@ msgstr ""
 
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.py:143
 msgid "Only a Draft request can be published"
+msgstr ""
+
+#: hat/users.py:83
+msgid "Only a System Manager can change {0}."
+msgstr ""
+
+#: hat/users.py:89
+msgid "Only a System Manager can give or take away these roles: {0}"
 msgstr ""
 
 #: hat/reviews.py:21 hat/reviews.py:45
@@ -5286,6 +5294,12 @@ msgstr ""
 msgid "User exists"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a Workspace Sidebar Item
+#: hat/hatix/sidebar/hatix/hatix.json hat/workspace_sidebar/hatix.json
+msgid "Users"
+msgstr ""
+
 #. Label of the valid_until (Date) field in DocType 'HAT Listing Certification'
 #: hat/hatix/doctype/hat_listing_certification/hat_listing_certification.json
 msgid "Valid Until"
@@ -5775,7 +5789,7 @@ msgstr ""
 msgid "{0} below the minimum order of {1}"
 msgstr ""
 
-#: hat/users.py:48
+#: hat/users.py:104
 msgid "{0} can belong to one client or one distributor, not both. Keep only the Hotel (client) or the Distributor role."
 msgstr ""
 
@@ -5858,7 +5872,7 @@ msgstr ""
 msgid "{0} is not a valid barcode: it needs 8, 12, 13 or 14 digits with a correct check digit"
 msgstr ""
 
-#: hat/users.py:68
+#: hat/users.py:124
 msgid "{0} is not a {1}"
 msgstr ""
 

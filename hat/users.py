@@ -9,10 +9,16 @@ their own hotel's or distributor's records.
 
 HAT staff and System Managers are left alone: they work across every hotel and distributor, and a
 User Permission would shut them out of all the others.
+
+HAT staff manage the marketplace's users (see `has_permission` and `check_staff_changes`): they
+add and change the people of clients and distributors, and give or take away the Hotel and
+Distributor roles. Every other role, and the users that have one (staff, System Managers), stay
+with the System Manager: whoever can set roles could otherwise make themselves System Manager.
 """
 
 import frappe
 from frappe import _
+from frappe.permissions import AUTOMATIC_ROLES
 
 from hat.clients import is_client
 from hat.navigation import is_marketplace_only
@@ -23,6 +29,10 @@ STRUCTURES = {
 	"Distributor": ("hat_distributor", "Supplier"),
 }
 PARTY_DOCTYPES = ("Customer", "Supplier")
+STAFF_ROLE = "HAT Staff"
+# What HAT staff may give, take away, and find on the users they edit: the marketplace roles and
+# the ones Frappe gives everybody
+STAFF_MANAGED_ROLES = frozenset(STRUCTURES) | (frozenset(AUTOMATIC_ROLES) - {"Administrator"})
 
 
 def structure_label(role):
@@ -38,8 +48,54 @@ def get_structure_role(roles):
 	return next(role for role in STRUCTURES if role in roles)
 
 
+def is_staff_only(user=None):
+	"""HAT staff who are not System Managers: they manage marketplace users only."""
+	user = user or frappe.session.user
+	if user == "Administrator":
+		return False
+	roles = frappe.get_roles(user)
+	return STAFF_ROLE in roles and "System Manager" not in roles
+
+
+def saved_roles(user):
+	return set(frappe.get_all("Has Role", filters={"parenttype": "User", "parent": user}, pluck="role"))
+
+
+def has_permission(doc, ptype=None, user=None, debug=False):
+	"""User: HAT staff read every user, and change only marketplace users and themselves."""
+	user = user or frappe.session.user
+	if ptype in (None, "read", "select", "print", "email", "export", "report"):
+		return True
+	if not is_staff_only(user) or doc.is_new() or doc.name == user:
+		return True
+	return saved_roles(doc.name) <= STAFF_MANAGED_ROLES
+
+
+def check_staff_changes(doc):
+	"""HAT staff give and take away only the Hotel and Distributor roles, and change no staff or
+	System Manager user but themselves."""
+	editor = frappe.session.user
+	if not is_staff_only(editor):
+		return
+	before = set() if doc.is_new() else saved_roles(doc.name)
+	if before and doc.name != editor and not before <= STAFF_MANAGED_ROLES:
+		frappe.throw(
+			_("Only a System Manager can change {0}.").format(frappe.bold(doc.name)),
+			frappe.PermissionError,
+		)
+	changed = sorted((before ^ {row.role for row in doc.roles}) - STAFF_MANAGED_ROLES)
+	if changed:
+		frappe.throw(
+			_("Only a System Manager can give or take away these roles: {0}").format(
+				", ".join(frappe.bold(_(role)) for role in changed)
+			),
+			frappe.PermissionError,
+		)
+
+
 def validate(doc, method=None):
 	"""User validate: a marketplace user has one role, Hotel or Distributor, and its structure."""
+	check_staff_changes(doc)
 	roles = {row.role for row in doc.roles}
 	if not is_marketplace_only(roles):
 		return
@@ -90,15 +146,24 @@ def sync_permission(doc, method=None):
 	for perm in frappe.get_all(
 		"User Permission",
 		filters={"user": doc.name, "allow": ("in", PARTY_DOCTYPES)},
-		fields=["name", "allow", "for_value"],
+		fields=["name", "allow", "for_value", "is_default"],
 	):
 		if not kept and perm.allow == doctype and perm.for_value == value:
 			kept = True
+			if not perm.is_default:
+				frappe.db.set_value("User Permission", perm.name, "is_default", 1)
 		else:
 			frappe.delete_doc("User Permission", perm.name, ignore_permissions=True)
 	if not kept:
+		# Default: the desk fills the user's own client or distributor into new documents
 		frappe.get_doc(
-			{"doctype": "User Permission", "user": doc.name, "allow": doctype, "for_value": value}
+			{
+				"doctype": "User Permission",
+				"user": doc.name,
+				"allow": doctype,
+				"for_value": value,
+				"is_default": 1,
+			}
 		).insert(ignore_permissions=True)
 
 

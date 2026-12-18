@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hatix - Production release plan</title>
+<style>
+	@page { size: A4; margin: 16mm 15mm 18mm; }
+	body { font: 10pt/1.5 Inter, "Segoe UI", Arial, sans-serif; color: #1f2937; }
+	h1 { font-size: 19pt; color: #4c1d95; margin: 22px 0 8px; page-break-after: avoid; }
+	h1 .num { display: inline-block; background: #4c1d95; color: #fff; border-radius: 7px; min-width: 30px; text-align: center; margin-right: 10px; }
+	h2 { font-size: 12.5pt; margin: 16px 0 4px; color: #111827; page-break-after: avoid; }
+	p { margin: 4px 0 8px; }
+	ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+	li { margin: 2px 0; }
+	table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; page-break-inside: avoid; }
+	td, th { border: 1px solid #e5e7eb; padding: 6px 8px; text-align: left; vertical-align: top; }
+	th { background: #f5f3ff; color: #3b0764; }
+	td.num, th.num { text-align: right; white-space: nowrap; }
+	.section { page-break-before: always; }
+	.cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; }
+	.kicker { letter-spacing: .15em; color: #7c3aed; font-weight: 600; font-size: 10pt; }
+	.cover h1 { font-size: 34pt; margin: 8px 0 14px; color: #1e1b4b; }
+	.cover p { font-size: 13pt; color: #4b5563; max-width: 150mm; }
+	.keyfacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 28px; }
+	.keyfacts div { background: #f5f3ff; border-radius: 10px; padding: 12px; }
+	.keyfacts b { display: block; font-size: 15pt; color: #4c1d95; }
+	.keyfacts span { font-size: 9pt; color: #6b7280; }
+	.note { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 8px 12px; border-radius: 4px; margin: 8px 0; }
+	.ok { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 8px 12px; border-radius: 4px; margin: 8px 0; }
+	.tag { display: inline-block; border-radius: 5px; padding: 1px 7px; font-size: 8.5pt; color: #fff; white-space: nowrap; }
+	.you { background: #0f766e; } .dev { background: #7c3aed; } .both { background: #475569; }
+	.diagram { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; align-items: stretch; margin: 10px 0 14px; font-size: 9.5pt; }
+	.box { border: 1.5px solid #c4b5fd; border-radius: 10px; padding: 8px 10px; background: #faf5ff; }
+	.box b { color: #4c1d95; }
+	.box.ext { border-color: #cbd5e1; background: #f8fafc; }
+	.check li { list-style: none; margin-left: -18px; }
+	.check li::before { content: "☐  "; color: #7c3aed; }
+	.small { font-size: 9pt; color: #6b7280; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+	<div class="kicker">HATIX · RELEASE PLAN</div>
+	<h1>Going to production</h1>
+	<p>How Hatix moves from the dev server to production on Hetzner: the server and costs, how releases happen, backups, security, monitoring, the timeline to launch on 10 January 2027, and who does what.</p>
+	<div class="keyfacts">
+		<div><b>~27 Dec</b><span>Pilot opens for the first distributors and hotels</span></div>
+		<div><b>10 Jan 2027</b><span>Launch</span></div>
+		<div><b>≈ €17/month</b><span>Production server, backups and storage (excl. VAT)</span></div>
+		<div><b>app.hatix.al</b><span>Production address</span></div>
+	</div>
+	<p class="small" style="margin-top:40px">Version 1.0 · 17 December 2026 · Hatix sh.p.k. (registration early January 2027)</p>
+</div>
+
+<!-- 1 -->
+<div class="section">
+<h1><span class="num">1</span>Summary</h1>
+<p>Hatix runs today on a dev server that every merge updates automatically. Production will be a <b>second, separate server</b> at Hetzner, built the same way as dev (proven for weeks), with its own domain, email, nightly backups, monitoring and a release process that only goes live when Neritan approves it.</p>
+<ul>
+	<li><b>Pilot</b> from about <b>27 December</b>: a few distributors and hotels use production with real data. That data stays; there is no wipe before launch.</li>
+	<li><b>Launch on 10 January 2027.</b> Hatix sh.p.k. is registered in early January; its NUIS and address then go into the contract and the legal pages, and the distributors sign their contracts.</li>
+	<li><b>Cost:</b> about <b>€17 a month</b> (excl. VAT) for the production server, its backups and the file storage.</li>
+</ul>
+
+<h2>Is the application ready?</h2>
+<p>The stress test (HAT-128) ran against the dev server, which is <b>half the size</b> of the planned production server (2 vCPU, 4 GB RAM):</p>
+<table>
+	<tr><th>Virtual hotel users</th><th class="num">Requests / second</th><th class="num">Median response</th><th class="num">95% of responses under</th></tr>
+	<tr><td>20</td><td class="num">6.6</td><td class="num">61 ms</td><td class="num">100 ms</td></tr>
+	<tr><td>50</td><td class="num">17.8</td><td class="num">69 ms</td><td class="num">220 ms</td></tr>
+	<tr><td>100 (the maximum tested)</td><td class="num">34.6</td><td class="num">64 ms</td><td class="num">130 ms</td></tr>
+</table>
+<p>Each virtual user acts about every 3 seconds, far more than a real person. 100 of them is well above what launch will bring.</p>
+<div class="note"><b>One bug to fix before production.</b> All 32 failed requests (0.15% of 21,769) were the same: when two hotels start a cart at the same moment, both need the next order number and the database refuses one of them, which sees an error. Fix: retry automatically, or give the order its number only when it is sent. Planned for the first week (see the timeline).</div>
+</div>
+
+<!-- 2 -->
+<div class="section">
+<h1><span class="num">2</span>Production setup</h1>
+<div class="diagram">
+	<div class="box ext"><b>Users</b><br>Hotels and other clients, distributors, Hatix staff<br><br><b>Host.al DNS</b><br><code>app.hatix.al</code> → production<br><code>dev.hatix.al</code> → dev</div>
+	<div class="box"><b>Production server</b> (Hetzner CX33, Germany)<br>
+		Caddy: HTTPS (Let's Encrypt)<br>
+		Frappe / ERPNext v16 + Hatix app, in Docker:<br>
+		· web, websocket<br>· background workers, scheduler<br>
+		MariaDB 11.8 (database) · Redis (cache, queues)</div>
+	<div class="box ext"><b>Hetzner Object Storage</b><br>Uploaded files and pictures (private bucket)<br>Nightly backups (bucket in another location)<br><br><b>Google Workspace</b><br>Email from <code>noreply@hatix.al</code> (SMTP relay)</div>
+</div>
+<table>
+	<tr><th></th><th>Dev (today)</th><th>Production</th></tr>
+	<tr><td>Address</td><td>2.31.138.132 → <code>dev.hatix.al</code></td><td><code>app.hatix.al</code></td></tr>
+	<tr><td>Server</td><td>2 vCPU, 4 GB RAM</td><td>CX33: 4 vCPU, 8 GB RAM, 80 GB disk</td></tr>
+	<tr><td>Updates</td><td>Automatically on every merge to <code>dev</code></td><td>Only a tagged release, after Neritan approves it</td></tr>
+	<tr><td>Data</td><td>Test and demo data</td><td>Real data only; no demo users</td></tr>
+	<tr><td>Backups</td><td>Files only</td><td>Nightly database + files, off the server; Hetzner server backups</td></tr>
+	<tr><td>Email</td><td>None</td><td>Google Workspace relay</td></tr>
+	<tr><td>Software</td><td colspan="2">The same Docker image, Frappe / ERPNext <b>v16</b> (what the tests run on). An upgrade to v17 is a separate project after launch.</td></tr>
+</table>
+
+<h2>Monthly cost (excl. VAT)</h2>
+<table>
+	<tr><th>Item</th><th class="num">€ / month</th></tr>
+	<tr><td>Server CX33 (4 vCPU, 8 GB)</td><td class="num">8.49</td></tr>
+	<tr><td>Hetzner server backups (+20% of the server)</td><td class="num">1.70</td></tr>
+	<tr><td>IPv4 address</td><td class="num">0.50</td></tr>
+	<tr><td>Object Storage (files and backups; 1 TB included; may already be paid by dev)</td><td class="num">6.49</td></tr>
+	<tr><th>Total</th><th class="num">≈ 17.20 (≈ €206 a year)</th></tr>
+</table>
+<p class="small">Prices after Hetzner's increase of 15 June 2026, from price comparison sites; confirm on hetzner.com when ordering. Alternatives: CPX32 (faster shared CPU) ≈ €50/month in total, CCX13 (dedicated CPU) ≈ €59/month. Moving to a bigger server later takes a few minutes. CX33 is sometimes sold out in one location: order it where it is in stock (Falkenstein, Nuremberg or Helsinki).</p>
+<p>Domain (hatix.al at Host.al) and Google Workspace are already paid; nothing new there.</p>
+</div>
+
+<!-- 3 -->
+<div class="section">
+<h1><span class="num">3</span>How a release goes live</h1>
+<ol>
+	<li>Changes are built and tested on <b>dev</b> as today (pull request → tests → merge → dev).</li>
+	<li>When dev is ready for a release, a pull request <code>dev → main</code> is merged and tagged with a version: <b>v1.0.0</b> for the launch, then v1.0.1 for fixes, v1.1.0 for new features.</li>
+	<li>The workflow <b>Deploy production</b> starts and <b>waits for Neritan's approval</b> in GitHub (production environment, one reviewer during the first year).</li>
+	<li>On approval it deploys <b>the same image that ran on dev</b> (no rebuild):
+		<ul>
+			<li>takes a backup of the database and files;</li>
+			<li>pulls the image, updates the database (<code>migrate</code>) and restarts the app;</li>
+			<li>checks that the site answers; if not, the workflow fails and says so.</li>
+		</ul></li>
+	<li>Release notes (what changed for each type of user) go with the tag.</li>
+</ol>
+<h2>When something goes wrong</h2>
+<table>
+	<tr><th>Situation</th><th>What to do</th></tr>
+	<tr><td>A bug after a release, data fine</td><td>Deploy the previous version again (one click, the image is kept), then fix forward.</td></tr>
+	<tr><td>The database update broke data</td><td>Deploy the previous version and restore the backup taken just before the release.</td></tr>
+	<tr><td>The server is lost</td><td>Create a new server from the setup guide (cloud-init), deploy the release, restore the last nightly backup; files are already in Object Storage. Target: back within 2 hours, at most one day of data lost.</td></tr>
+</table>
+<p><b>Release window:</b> weekday evenings, not on Fridays, announced to pilot users by email when there is a visible change.</p>
+
+<h1><span class="num">4</span>Backups</h1>
+<ul>
+	<li><b>Nightly</b> (03:00): database and file list to Object Storage, in a bucket in <b>another Hetzner location</b> than the server.</li>
+	<li><b>Kept:</b> 7 daily, 4 weekly and 12 monthly copies.</li>
+	<li><b>Hetzner server backups</b>: 7 daily images of the whole server, as a second safety net.</li>
+	<li><b>Before every release</b>: an extra backup (section 3).</li>
+	<li><b>Restore test</b> before the pilot: restore a backup onto a fresh server and check it. Then once a quarter.</li>
+	<li>An alert when a nightly backup is missing (section 6).</li>
+</ul>
+</div>
+
+<!-- 5 -->
+<div>
+<h1><span class="num">5</span>Security</h1>
+<table>
+	<tr><th>Area</th><th>Measure</th></tr>
+	<tr><td>Server access</td><td>SSH with keys only, no passwords, no root login; SSH open only from Neritan's IP address and GitHub's deploy; firewall: only HTTPS (443) and HTTP (80, redirects) public.</td></tr>
+	<tr><td>Updates</td><td>Automatic security updates for the server; protection against password guessing (fail2ban).</td></tr>
+	<tr><td>Secrets</td><td>A new set for production (database, admin, S3 keys), kept in GitHub's production environment and on the server only. The S3 keys shown during the dev setup are replaced.</td></tr>
+	<tr><td>Accounts</td><td>No demo users or demo data. Strong Administrator password, two-factor login for System Managers and Hatix staff. Users are created by Hatix staff or through approved join requests.</td></tr>
+	<tr><td>Application</td><td>Developer mode off; private files only through Hatix; distributors and clients see only their own data (tested by the privacy scenarios).</td></tr>
+	<tr><td>Data protection</td><td>Sign Hetzner's data processing agreement (DPA). Privacy and terms pages are on the website; they get Hatix sh.p.k.'s details in January.</td></tr>
+</table>
+
+<h1><span class="num">6</span>Monitoring</h1>
+<ul>
+	<li><b>Uptime</b>: an outside check (UptimeRobot or Better Stack, free) calls <code>app.hatix.al/api/method/ping</code> every minute and emails Neritan when it fails.</li>
+	<li><b>Server</b>: Hetzner alerts on CPU, disk and traffic; a warning at 80% disk.</li>
+	<li><b>Jobs</b>: an email when the nightly backup or the scheduler (reminders, expiries) did not run.</li>
+	<li><b>Errors</b>: Frappe's Error Log checked every day in the first two weeks, then weekly.</li>
+	<li><b>Email</b>: Google's sending limit is about 2,000 emails a day per account, far above the expected volume; the relay is allowed only from the production server's address.</li>
+</ul>
+
+<h1><span class="num">7</span>Data at launch</h1>
+<ul>
+	<li>Production starts from a <b>clean site</b>, not a copy of dev (dev is full of test data).</li>
+	<li>Loaded by one script, tried first on the rehearsal server:
+		<ul>
+			<li>settings: Hatix Settings, commission rates, badge, contract templates;</li>
+			<li>the product categories and catalogue items;</li>
+			<li>the real distributors and clients with their users (Neritan provides the list).</li>
+		</ul></li>
+	<li>Pilot data stays: there is no reset between the pilot and the launch.</li>
+	<li><b>Require an Active Contract</b> stays off during the pilot (Hatix sh.p.k. can't sign before it is registered) and is turned on after the contracts are signed.</li>
+</ul>
+</div>
+
+<!-- 8 -->
+<div class="section">
+<h1><span class="num">8</span>Timeline</h1>
+<p><span class="tag you">Neritan</span> decides, buys and configures accounts. <span class="tag dev">Development</span> builds, tests and deploys. <span class="tag both">Both</span> together.</p>
+<table>
+	<tr><th style="width:85px">When</th><th>What</th><th style="width:90px">Who</th></tr>
+	<tr><td rowspan="6"><b>18–22 Dec</b><br>Prepare</td><td>Fix the order-number bug found by the stress test</td><td><span class="tag dev">Development</span></td></tr>
+	<tr><td>Production setup: compose file, nightly backups, <i>Deploy production</i> workflow with approval, release tags</td><td><span class="tag dev">Development</span></td></tr>
+	<tr><td>Order the CX33 server and an Object Storage bucket in another location; sign Hetzner's DPA</td><td><span class="tag you">Neritan</span></td></tr>
+	<tr><td>DNS at Host.al: <code>app.hatix.al</code>, <code>dev.hatix.al</code>, SPF / DKIM / DMARC (exact values provided)</td><td><span class="tag you">Neritan</span></td></tr>
+	<tr><td>Google Workspace: <code>noreply@hatix.al</code> alias and SMTP relay allowed from the server's address</td><td><span class="tag you">Neritan</span></td></tr>
+	<tr><td>Launch data script; list of pilot distributors and clients</td><td><span class="tag both">Both</span></td></tr>
+	<tr><td rowspan="3"><b>22–23 Dec</b><br>Rehearse</td><td>Full trial on the new server: install, load data, restore a backup, short stress test</td><td><span class="tag dev">Development</span></td></tr>
+	<tr><td>Click through the main flows with the user manuals (client, distributor, Hatix staff)</td><td><span class="tag both">Both</span></td></tr>
+	<tr><td>Go / no-go for the pilot</td><td><span class="tag you">Neritan</span></td></tr>
+	<tr><td rowspan="2"><b>~27 Dec</b><br>Pilot</td><td>Release v1.0.0-pilot; create the pilot users; welcome emails with the manuals</td><td><span class="tag both">Both</span></td></tr>
+	<tr><td>Daily check of errors and feedback; fixes released after approval</td><td><span class="tag both">Both</span></td></tr>
+	<tr><td rowspan="3"><b>Early Jan</b><br>Company</td><td>Hatix sh.p.k. registered: NUIS and address into the contract template, the legal pages and Hatix Settings (legal entity)</td><td><span class="tag both">Both</span></td></tr>
+	<tr><td>Contract text: payment days (6.7), hours to confirm an order (7.3), article 15.2 (automatic renewal)</td><td><span class="tag you">Neritan</span></td></tr>
+	<tr><td>Contracts made and signed with the pilot distributors</td><td><span class="tag you">Neritan</span></td></tr>
+	<tr><td rowspan="3"><b>10 Jan 2027</b><br>Launch</td><td>Release v1.0.0 (approved); turn on <i>Require an Active Contract</i> once contracts are signed</td><td><span class="tag both">Both</span></td></tr>
+	<tr><td>Invite the next distributors and clients</td><td><span class="tag you">Neritan</span></td></tr>
+	<tr><td>First week: daily checks of errors, emails, backups and response times</td><td><span class="tag both">Both</span></td></tr>
+</table>
+
+<h1><span class="num">9</span>Go-live checklist</h1>
+<h2>Before the pilot</h2>
+<ul class="check">
+	<li>Order-number bug fixed and on dev</li>
+	<li><code>app.hatix.al</code> answers over HTTPS with a valid certificate</li>
+	<li>A test email from Hatix arrives in Gmail and Outlook, not in spam (SPF, DKIM, DMARC pass)</li>
+	<li>Nightly backup ran; a restore was tested on a fresh server</li>
+	<li>Uptime check and alerts send to Neritan</li>
+	<li>No demo users; Administrator password changed; two-factor login on</li>
+	<li>Hatix Settings filled in: commission, badge, website contact details</li>
+	<li>Pilot users created; manuals sent</li>
+</ul>
+<h2>Before the launch</h2>
+<ul class="check">
+	<li>Hatix sh.p.k. details in the contract template, legal pages and Hatix Settings</li>
+	<li>Contracts signed with the active distributors; <i>Require an Active Contract</i> on</li>
+	<li>Pilot feedback handled or planned</li>
+	<li>Release v1.0.0 approved and deployed; smoke test passed</li>
+</ul>
+</div>
+
+<!-- 10 -->
+<div>
+<h1><span class="num">10</span>Risks</h1>
+<table>
+	<tr><th>Risk</th><th>What we do</th></tr>
+	<tr><td>Company registration is late, so contracts can't be signed by 10 January</td><td>Launch with <i>Require an Active Contract</i> off; turn it on when the contracts are signed.</td></tr>
+	<tr><td>Hatix emails land in spam</td><td>SPF, DKIM and DMARC before the pilot; test with Gmail and Outlook; a dedicated sending service if needed.</td></tr>
+	<tr><td>CX33 sold out at Hetzner</td><td>Order in another location, or take CPX32 for the first months.</td></tr>
+	<tr><td>Hetzner Object Storage outage (it happened in July 2026)</td><td>Hetzner server backups as a second copy; uploads are retried by users.</td></tr>
+	<tr><td>A release breaks something</td><td>Tested on dev first; approval; backup before each release; one-click rollback.</td></tr>
+	<tr><td>One person holds all access</td><td>Credentials in a password manager; the setup guide and this plan describe how to rebuild everything.</td></tr>
+</table>
+
+<h1><span class="num">11</span>After launch</h1>
+<ul>
+	<li><b>Hypercare</b>: two weeks of daily checks, then weekly.</li>
+	<li><b>DocuSign</b>: open an account when distributors sign electronically; built and ready.</li>
+	<li><b>Frappe v17</b>: upgrade as a separate, tested release.</li>
+	<li><b>Second approver</b> for releases after the first year.</li>
+</ul>
+
+<h1><span class="num">12</span>Decisions</h1>
+<table>
+	<tr><th>Decision</th><th>Choice</th></tr>
+	<tr><td>Hosting</td><td>Hetzner Cloud, separate production server (CX33)</td></tr>
+	<tr><td>Domain</td><td>hatix.al, managed by Neritan at Host.al; <code>app.hatix.al</code> for production</td></tr>
+	<tr><td>Email</td><td>Google Workspace SMTP relay, <code>noreply@hatix.al</code>; no other service for now</td></tr>
+	<tr><td>Release approval</td><td>Neritan, during the first year</td></tr>
+	<tr><td>Dates</td><td>Pilot before the new year (~27 Dec); launch 10 January 2027</td></tr>
+	<tr><td>Company</td><td>Hatix sh.p.k. registered at the start of January</td></tr>
+</table>
+</div>
+
+</body>
+</html>

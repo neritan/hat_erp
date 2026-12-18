@@ -134,6 +134,8 @@ has_permission = {
 	"HAT Quote Request": "hat.hatix.doctype.hat_quote_request.hat_quote_request.has_permission",
 	"HAT Quote": "hat.hatix.doctype.hat_quote_request.hat_quote_request.has_quote_permission",
 	"HAT Distributor Contract": "hat.contracts.has_permission",
+	# HAT staff change marketplace users only (hat/users.py)
+	"User": "hat.users.has_permission",
 	"Number Card": "hat.hatix.doctype.hat_partnership.hat_partnership.number_card_permission",
 	# Hotels and distributors only see Hatix, and can't add workspaces (hat/navigation.py)
 	"Workspace": "hat.navigation.desk_layout_permission",
