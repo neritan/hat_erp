@@ -701,6 +701,8 @@ WORKFLOWS = {
 			("Quoted", "Reject Quote", "Rejected", ("Hotel", "HAT Staff"), None),
 			("Accepted", "Mark Delivered", "Delivered", ("Distributor", "HAT Staff"), None),
 			("Delivered", "Confirm Receipt", "Completed", ("Hotel", "HAT Staff"), None),
+			# Something came short: the client enters what arrived (hat_order_request.confirm_receipt)
+			("Delivered", "Delivered in Part", "Completed", ("Hotel", "HAT Staff"), None),
 			("Draft", "Cancel", "Cancelled", ("Hotel", "HAT Staff"), None),
 			("Sent", "Cancel", "Cancelled", ("Hotel", "HAT Staff"), None),
 			("Quoted", "Cancel", "Cancelled", ("Hotel", "HAT Staff"), None),

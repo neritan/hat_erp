@@ -15,6 +15,7 @@ hat.patches.add_construction_categories
 hat.patches.clients_beyond_hotels #2026-12-16 sector customer groups
 hat.patches.draft_distributor_contracts
 hat.patches.structure_permission_default
+hat.patches.order_received_quantities
 
 [post_fixture_sync]
 # Patches added in this section will be executed after fixtures and customizations

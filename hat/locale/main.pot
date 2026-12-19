@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hatix Marketplace VERSION\n"
 "Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
-"POT-Creation-Date: 2026-12-17 15:38+0000\n"
-"PO-Revision-Date: 2026-12-17 15:38+0000\n"
+"POT-Creation-Date: 2026-12-19 08:52+0000\n"
+"PO-Revision-Date: 2026-12-19 08:52+0000\n"
 "Last-Translator: neritan.milaqi@gmail.com\n"
 "Language-Team: neritan.milaqi@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -1065,6 +1065,10 @@ msgstr ""
 msgid "Complete listings come first on the marketplace."
 msgstr ""
 
+#: hat/hatix/doctype/hat_order_request/hat_order_request.js:101
+msgid "Complete the Order"
+msgstr ""
+
 #. Option for the 'Status' (Select) field in DocType 'HAT Order Request'
 #: hat/hatix/doctype/hat_order_request/hat_order_request.json
 #: hat/public/js/hat.bundle.js:1320
@@ -1292,6 +1296,15 @@ msgstr ""
 
 #: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:85
 msgid "Delivered / Completed"
+msgstr ""
+
+#. Label of the delivered_in_part (Check) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Delivered in Part"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.js:42
+msgid "Delivered in part: {0}"
 msgstr ""
 
 #: hat/public/js/hat.bundle.js:538 hat/public/js/hat.bundle.js:1460
@@ -1712,7 +1725,7 @@ msgstr ""
 msgid "Enter a price, or set Price Type to Price on Request"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:207
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:239
 msgid "Enter a rate for item rows {0} before the request is quoted"
 msgstr ""
 
@@ -2554,6 +2567,10 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
+#: hat/hatix/doctype/hat_order_request/hat_order_request.js:47
+msgid "Lower the Received quantity of each product that came short and add a note. The order is completed and marked Delivered in Part, and its total is on what you received."
+msgstr ""
+
 #: hat/hatix/report/hatix_quote_requests/hatix_quote_requests.py:103
 msgid "Lowest Quote"
 msgstr ""
@@ -2734,7 +2751,7 @@ msgstr ""
 msgid "New request to join as {0}: {1}"
 msgstr ""
 
-#: hat/notifications.py:118
+#: hat/notifications.py:120
 msgid "New review from {hotel}: {stars}/5"
 msgstr ""
 
@@ -2762,7 +2779,7 @@ msgstr ""
 msgid "No longer available"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:174
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:178
 msgid "No longer available on the marketplace: {0}"
 msgstr ""
 
@@ -2882,6 +2899,7 @@ msgid "Not yet"
 msgstr ""
 
 #. Label of the note (Data) field in DocType 'HAT Verification Document'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.js:94
 #: hat/hatix/doctype/hat_verification_document/hat_verification_document.json
 msgid "Note"
 msgstr ""
@@ -2910,6 +2928,15 @@ msgstr ""
 
 #: hat/hatix/page/hat_cart/hat_cart.js:272
 msgid "Notes for the distributors"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.js:106
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:284
+msgid "Nothing came short. Lower the Received quantity, or use Confirm Receipt."
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:203
+msgid "Nothing was received. Don't confirm the order: write to the distributor, or contact Hatix."
 msgstr ""
 
 #. Label of the number_of_rooms (Int) field in DocType 'HAT Join Request'
@@ -3193,8 +3220,14 @@ msgstr ""
 msgid "Order: a rating of one completed order. Overall: the client's general review of the distributor (one per client)."
 msgstr ""
 
+#: hat/hatix/doctype/hat_order_request/hat_order_request.js:71
 #: hat/public/js/hat.bundle.js:1321 hat/public/js/hat.bundle.js:1523
 msgid "Ordered"
+msgstr ""
+
+#. Label of the ordered_total (Currency) field in DocType 'HAT Order Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Ordered Total"
 msgstr ""
 
 #: hat/hatix/report/hatix_orders_by_hotel/hatix_orders_by_hotel.py:87
@@ -3597,6 +3630,7 @@ msgstr ""
 #. Label of the item (Link) field in DocType 'HAT Quote Item'
 #. Label of the item (Link) field in DocType 'HAT Quote Request Item'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.js:63
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 #: hat/hatix/doctype/hat_quote_request/hat_quote_request.js:289
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
@@ -3938,6 +3972,18 @@ msgstr ""
 msgid "Reason"
 msgstr ""
 
+#. Label of the receipt_note (Small Text) field in DocType 'HAT Order Request
+#. Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "Receipt Note"
+msgstr ""
+
+#. Label of the received_qty (Float) field in DocType 'HAT Order Request Item'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.js:87
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "Received"
+msgstr ""
+
 #. Label of the coefficient (Float) field in DocType 'HAT Commission Reduction'
 #. Label of the commission_coefficient (Float) field in DocType 'HAT Order
 #. Request'
@@ -4235,12 +4281,16 @@ msgstr ""
 msgid "Row {0}: the file is larger than 10 MB."
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:148
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:152
 msgid "Row {0}: the minimum order for {1} is {2}"
 msgstr ""
 
 #: hat/hatix/doctype/hat_quote/hat_quote.py:139
 msgid "Row {0}: the minimum order for {1} is {2}, the client asks for {3}"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:195
+msgid "Row {0}: the quantity received must be between 0 and the {1} ordered"
 msgstr ""
 
 #: hat/hatix/doctype/hatix_verification_request/hatix_verification_request.py:161
@@ -4259,8 +4309,8 @@ msgstr ""
 msgid "Row {0}: {1} is a category; choose one of its product groups"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:114
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:140
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:118
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:144
 msgid "Row {0}: {1} is not a listing of {2}"
 msgstr ""
 
@@ -4607,6 +4657,12 @@ msgstr ""
 msgid "Some orders were not placed"
 msgstr ""
 
+#. Description of the 'Delivered in Part' (Check) field in DocType 'HAT Order
+#. Request'
+#: hat/hatix/doctype/hat_order_request/hat_order_request.json
+msgid "Some products arrived in smaller quantities than ordered. The total and the commission are on what was received."
+msgstr ""
+
 #. Label of the sort_order (Int) field in DocType 'HAT Client Sector'
 #. Label of the sort_order (Int) field in DocType 'HAT Client Type'
 #: hat/hatix/doctype/hat_client_sector/hat_client_sector.json
@@ -4913,7 +4969,7 @@ msgstr ""
 msgid "The discount must be more than 0% and less than 100%"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:155
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:159
 msgid "The discount on {0} has ended or has too few units left, so the price is updated."
 msgstr ""
 
@@ -5213,6 +5269,7 @@ msgstr ""
 #. Label of the uom (Link) field in DocType 'HAT Quote Request Part'
 #: hat/hatix/doctype/hat_listing/hat_listing.js:255
 #: hat/hatix/doctype/hat_listing/hat_listing.json
+#: hat/hatix/doctype/hat_order_request/hat_order_request.js:79
 #: hat/hatix/doctype/hat_quote_item/hat_quote_item.json
 #: hat/hatix/doctype/hat_quote_part/hat_quote_part.json
 #: hat/hatix/doctype/hat_quote_request_item/hat_quote_request_item.json
@@ -5442,6 +5499,12 @@ msgstr ""
 #. Listing'
 #: hat/hatix/doctype/hat_listing/hat_listing.json
 msgid "What makes this offer one variant of the product, e.g. Type = Burger Plus, Weight = 92 g. Leave empty if the listing is the product itself."
+msgstr ""
+
+#. Description of the 'Received' (Float) field in DocType 'HAT Order Request
+#. Item'
+#: hat/hatix/doctype/hat_order_request_item/hat_order_request_item.json
+msgid "What the client confirmed it received. The amount is on this quantity."
 msgstr ""
 
 #. Description of the 'Brief' (Text Editor) field in DocType 'HAT Quote
@@ -5812,7 +5875,7 @@ msgstr ""
 msgid "{0} distributors"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:219
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:251
 msgid "{0} does not list {1} in its delivery coverage"
 msgstr ""
 
@@ -5986,7 +6049,7 @@ msgstr ""
 msgid "{0}: your site visit request was answered"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:231
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:263
 msgid "{0}: {1} is below the minimum order of {2}"
 msgstr ""
 
@@ -5998,23 +6061,27 @@ msgstr ""
 msgid "{distributor} sent a quote for {order}"
 msgstr ""
 
-#: hat/notifications.py:94
+#: hat/notifications.py:96
 msgid "{hotel} cancelled {order}"
 msgstr ""
 
-#: hat/notifications.py:92
+#: hat/notifications.py:94
 msgid "{hotel} confirmed receipt of {order}"
 msgstr ""
 
-#: hat/notifications.py:116
+#: hat/notifications.py:92
+msgid "{hotel} confirmed receipt of {order}, delivered in part"
+msgstr ""
+
+#: hat/notifications.py:118
 msgid "{hotel} rated order {order}: {stars}/5"
 msgstr ""
 
-#: hat/notifications.py:114
+#: hat/notifications.py:116
 msgid "{hotel} updated its review: {stars}/5"
 msgstr ""
 
-#: hat/notifications.py:95
+#: hat/notifications.py:97
 msgid "{order} is now {status}"
 msgstr ""
 
@@ -6022,7 +6089,7 @@ msgstr ""
 msgid "{order} was accepted"
 msgstr ""
 
-#: hat/notifications.py:93
+#: hat/notifications.py:95
 msgid "{order} was declined"
 msgstr ""
 

@@ -25,6 +25,8 @@ class HATOrderRequestItem(Document):
 		parenttype: DF.Data
 		qty: DF.Float
 		rate: DF.Currency
+		receipt_note: DF.SmallText | None
+		received_qty: DF.Float
 		uom: DF.Link | None
 	# end: auto-generated types
 

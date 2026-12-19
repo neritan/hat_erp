@@ -89,7 +89,9 @@ def order_status_changed(doc):
 		"Quoted": _("{distributor} sent a quote for {order}"),
 		"Accepted": _("{order} was accepted"),
 		"Delivered": _("{distributor} delivered {order}"),
-		"Completed": _("{hotel} confirmed receipt of {order}"),
+		"Completed": _("{hotel} confirmed receipt of {order}, delivered in part")
+		if doc.get("delivered_in_part")
+		else _("{hotel} confirmed receipt of {order}"),
 		"Rejected": _("{order} was declined"),
 		"Cancelled": _("{hotel} cancelled {order}"),
 	}.get(doc.status, _("{order} is now {status}"))

@@ -12,10 +12,12 @@
   "item",
   "description",
   "qty",
+  "received_qty",
   "uom",
   "rate",
   "listing_discount",
   "amount",
+  "receipt_note",
   "commission_section",
   "commission_base_rate",
   "commission_source",
@@ -62,6 +64,15 @@
    "reqd": 1
   },
   {
+   "fieldname": "received_qty",
+   "fieldtype": "Float",
+   "label": "Received",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "eval:parent.delivered_in_part",
+   "description": "What the client confirmed it received. The amount is on this quantity."
+  },
+  {
    "fieldname": "uom",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -89,6 +100,14 @@
    "in_list_view": 1,
    "label": "Amount",
    "read_only": 1
+  },
+  {
+   "fieldname": "receipt_note",
+   "fieldtype": "Small Text",
+   "label": "Receipt Note",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "eval:doc.receipt_note"
   },
   {
    "fieldname": "commission_section",
@@ -137,7 +156,7 @@
  "grid_page_length": 50,
  "istable": 1,
  "links": [],
- "modified": "2026-12-11 19:00:00.000000",
+ "modified": "2026-12-19 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Order Request Item",
