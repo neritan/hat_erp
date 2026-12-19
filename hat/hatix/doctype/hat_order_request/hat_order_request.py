@@ -33,6 +33,7 @@ class HATOrderRequest(Document):
 		client_type: DF.Link | None
 		commission_amount: DF.Currency
 		commission_type: DF.Data | None
+		delivered_in_part: DF.Check
 		delivery_address: DF.Link | None
 		distributor: DF.Link
 		distributor_name: DF.Data | None
@@ -40,6 +41,7 @@ class HATOrderRequest(Document):
 		hotel_name: DF.Data | None
 		items: DF.Table[HATOrderRequestItem]
 		notes: DF.Text | None
+		ordered_total: DF.Currency
 		partnership: DF.Link | None
 		quote: DF.Link | None
 		quote_request: DF.Link | None
@@ -62,6 +64,8 @@ class HATOrderRequest(Document):
 				check_serves(self.distributor, self.hotel)
 				check_can_sell(self.distributor)
 			self.validate_listings()
+		if self.status == "Completed" and self.has_value_changed("status"):
+			self.set_received()
 		self.calculate_totals()
 		self.set_partnership_and_commission()
 		if self.status in ("Quoted", "Accepted", "Delivered", "Completed"):
@@ -176,9 +180,37 @@ class HATOrderRequest(Document):
 				alert=True,
 			)
 
-	def calculate_totals(self):
+	def set_received(self):
+		"""Confirming receipt: what arrived of each line (Delivered in Part, confirm_receipt), else
+		all of it (Confirm Receipt).
+
+		When something is missing the order is Delivered in Part, and its amounts, total and
+		commission are on what was received."""
+		received = frappe.flags.hat_received or {}
 		for item in self.items:
-			item.amount = flt(item.qty) * flt(item.rate)
+			line = received.get(item.name) or {}
+			qty = flt(line.get("received_qty", item.qty))
+			if qty < 0 or qty > flt(item.qty):
+				frappe.throw(
+					_("Row {0}: the quantity received must be between 0 and the {1} ordered").format(
+						item.idx, frappe.format(item.qty, {"fieldtype": "Float"})
+					)
+				)
+			item.received_qty = qty
+			item.receipt_note = (line.get("receipt_note") or "").strip() or None
+		if not any(flt(item.received_qty) for item in self.items):
+			frappe.throw(
+				_(
+					"Nothing was received. Don't confirm the order: write to the distributor, or contact Hatix."
+				)
+			)
+		self.delivered_in_part = int(any(flt(i.received_qty) < flt(i.qty) for i in self.items))
+
+	def calculate_totals(self):
+		self.ordered_total = sum(flt(item.qty) * flt(item.rate) for item in self.items)
+		for item in self.items:
+			qty = item.received_qty if self.delivered_in_part else item.qty
+			item.amount = flt(qty) * flt(item.rate)
 		self.total_amount = sum(flt(item.amount) for item in self.items)
 
 	def set_partnership_and_commission(self):
@@ -233,3 +265,24 @@ def minimum_order_warning(order):
 			frappe.format(order.total_amount, "Currency"),
 			frappe.format(minimum, "Currency"),
 		)
+
+
+@frappe.whitelist()
+def confirm_receipt(order: str, lines: str | list | None = None):
+	"""Delivered in Part: the client enters what arrived. `lines` is [{name, received_qty,
+	receipt_note}] (a line left out arrived in full). Then the order is Completed."""
+	from frappe.model.workflow import apply_workflow
+
+	doc = frappe.get_doc("HAT Order Request", order)
+	doc.check_permission("write")
+	frappe.flags.hat_received = {line["name"]: line for line in frappe.parse_json(lines or "[]")}
+	if not any(
+		flt(frappe.flags.hat_received.get(item.name, {}).get("received_qty", item.qty)) < flt(item.qty)
+		for item in doc.items
+	):
+		frappe.flags.hat_received = None
+		frappe.throw(_("Nothing came short. Lower the Received quantity, or use Confirm Receipt."))
+	try:
+		return apply_workflow(doc.as_dict(), "Delivered in Part")
+	finally:
+		frappe.flags.hat_received = None

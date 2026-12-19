@@ -26,6 +26,8 @@
   "items_section",
   "items",
   "total_amount",
+  "delivered_in_part",
+  "ordered_total",
   "commission_section",
   "commission_type",
   "column_break_2",
@@ -170,6 +172,24 @@
    "read_only": 1
   },
   {
+   "fieldname": "delivered_in_part",
+   "fieldtype": "Check",
+   "label": "Delivered in Part",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_standard_filter": 1,
+   "depends_on": "eval:doc.delivered_in_part",
+   "description": "Some products arrived in smaller quantities than ordered. The total and the commission are on what was received."
+  },
+  {
+   "fieldname": "ordered_total",
+   "fieldtype": "Currency",
+   "label": "Ordered Total",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "eval:doc.delivered_in_part"
+  },
+  {
    "fieldname": "commission_section",
    "fieldtype": "Section Break",
    "label": "HAT Commission",
@@ -217,7 +237,7 @@
  ],
  "grid_page_length": 50,
  "links": [],
- "modified": "2026-12-16 12:00:00.000000",
+ "modified": "2026-12-19 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Hatix",
  "name": "HAT Order Request",
