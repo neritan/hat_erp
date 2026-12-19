@@ -24,6 +24,10 @@ class TestOrderReceipt(IntegrationTestCase):
 		frappe.set_user("Administrator")
 		cls.hotel = make_hotel(f"{PREFIX} Hotel")
 		cls.dist = make_distributor(f"{PREFIX} Distributor")
+		# Its own commission rate, so the commission doesn't depend on the site's settings
+		dist = frappe.get_doc("Supplier", cls.dist)
+		dist.set("hat_commission_rates", [{"item_group": "Birra", "commission_rate": 5}])
+		dist.save(ignore_permissions=True)
 		cls.wine = make_listing(cls.dist, f"{PREFIX} Wine", "Birra", 1000)
 		cls.beer = make_listing(cls.dist, f"{PREFIX} Beer", "Birra", 500)
 		cls.hotel_user = make_user(f"{EMAIL}.hotel@example.com", "Hotel", cls.hotel)
@@ -73,7 +77,10 @@ class TestOrderReceipt(IntegrationTestCase):
 		self.assertEqual(flt(self.line(order, self.beer).received_qty), 2, "a line left out came in full")
 		self.assertEqual(flt(order.ordered_total), 5000)
 		self.assertEqual(flt(order.total_amount), 4000, "the total is on what was received")
-		self.assertLess(flt(order.commission_amount), full_commission, "and so is the commission")
+		self.assertGreater(full_commission, 0)
+		self.assertAlmostEqual(
+			flt(order.commission_amount), full_commission * 4000 / 5000, 2, "and so is the commission"
+		)
 
 		# Saving it again later keeps the amounts on what was received
 		frappe.set_user("Administrator")
