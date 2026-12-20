@@ -256,6 +256,8 @@ class TestCommission(IntegrationTestCase):
 		self.settings(categories={FOOD: 5})
 		self.agree(self.distributor, {FOOD: 4})
 		order = self.order([(self.coffee, 10, 1000)])
+		# distributors see an order once it is sent, never the client's cart (HAT-136)
+		frappe.db.set_value("HAT Order Request", order.name, "status", "Sent")
 		frappe.set_user(self.distributor_user)
 		doc = frappe.get_doc("HAT Order Request", order.name)
 		self.assertTrue(doc.has_permlevel_access_to("commission_amount"))

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hatix Marketplace VERSION\n"
 "Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
-"POT-Creation-Date: 2026-12-19 08:52+0000\n"
+"POT-Creation-Date: 2026-12-20 18:16+0000\n"
 "PO-Revision-Date: 2026-12-15 11:46+0000\n"
 "Last-Translator: neritan.milaqi@gmail.com\n"
 "Language: sq\n"
@@ -1779,7 +1779,7 @@ msgstr "Vendosni një çmim për të paktën një artikull ose pjesë që mund t
 msgid "Enter a price, or set Price Type to Price on Request"
 msgstr "Vendosni një çmim, ose zgjidhni Lloji i çmimit: Çmim me kërkesë"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:239
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:310
 msgid "Enter a rate for item rows {0} before the request is quoted"
 msgstr "Vendosni çmimin për rreshtat e artikujve {0} para se kërkesa të marrë ofertë"
 
@@ -2873,7 +2873,7 @@ msgstr "Pa kontratë"
 msgid "No longer available"
 msgstr "Nuk ofrohet më"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:178
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:249
 msgid "No longer available on the marketplace: {0}"
 msgstr "Nuk ofrohet më në Marketplace: {0}"
 
@@ -3037,11 +3037,11 @@ msgid "Notes for the distributors"
 msgstr "Shënime për distributorët"
 
 #: hat/hatix/doctype/hat_order_request/hat_order_request.js:106
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:284
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:390
 msgid "Nothing came short. Lower the Received quantity, or use Confirm Receipt."
 msgstr "Nuk mungon asgjë. Ulni sasinë e Marrë, ose përdorni Konfirmo marrjen."
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:203
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:274
 msgid ""
 "Nothing was received. Don't confirm the order: write to the distributor, or "
 "contact Hatix."
@@ -3355,6 +3355,14 @@ msgstr ""
 #: hat/cart.py:301
 msgid "Order {0} has already been sent"
 msgstr "Porosia {0} është dërguar tashmë"
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:102
+msgid "Order {0} has been sent to the distributor: cancel it instead of deleting it"
+msgstr "Porosia {0} i është dërguar distributorit: anulojeni në vend që ta fshini"
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:130
+msgid "Order {0} is {1}: only its actions can change it now"
+msgstr "Porosia {0} është {1}: tani ndryshon vetëm me veprimet e saj"
 
 #. Description of the 'Review Type' (Select) field in DocType 'HAT Distributor
 #. Rating'
@@ -4455,7 +4463,7 @@ msgstr "Rreshti {0}: produkti {1} nuk është {2}"
 msgid "Row {0}: the file is larger than 10 MB."
 msgstr "Rreshti {0}: skedari është më i madh se 10 MB."
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:152
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:223
 msgid "Row {0}: the minimum order for {1} is {2}"
 msgstr "Rreshti {0}: porosia minimale për {1} është {2}"
 
@@ -4463,7 +4471,7 @@ msgstr "Rreshti {0}: porosia minimale për {1} është {2}"
 msgid "Row {0}: the minimum order for {1} is {2}, the client asks for {3}"
 msgstr "Rreshti {0}: porosia minimale për {1} është {2}, klienti kërkon {3}"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:195
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:266
 msgid "Row {0}: the quantity received must be between 0 and the {1} ordered"
 msgstr "Rreshti {0}: sasia e marrë duhet të jetë nga 0 deri te {1} e porositur"
 
@@ -4487,8 +4495,8 @@ msgstr ""
 msgid "Row {0}: {1} is a category; choose one of its product groups"
 msgstr "Rreshti {0}: {1} është kategori; zgjidhni një nga grupet e saj të produkteve"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:118
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:144
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:189
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:215
 msgid "Row {0}: {1} is not a listing of {2}"
 msgstr "Rreshti {0}: {1} nuk është produkt i {2}"
 
@@ -5221,7 +5229,7 @@ msgstr ""
 msgid "The discount must be more than 0% and less than 100%"
 msgstr "Zbritja duhet të jetë më shumë se 0% dhe më pak se 100%"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:159
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:230
 msgid ""
 "The discount on {0} has ended or has too few units left, so the price is "
 "updated."
@@ -6257,7 +6265,7 @@ msgstr "{0} ditë"
 msgid "{0} distributors"
 msgstr "{0} distributorë"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:251
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:322
 msgid "{0} does not list {1} in its delivery coverage"
 msgstr "{0} nuk e ka {1} në mbulimin e dorëzimit"
 
@@ -6443,7 +6451,7 @@ msgstr "{0}: oferta juaj nuk u zgjodh"
 msgid "{0}: your site visit request was answered"
 msgstr "{0}: kërkesa juaj për vizitë në vend mori përgjigje"
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:263
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:369
 msgid "{0}: {1} is below the minimum order of {2}"
 msgstr "{0}: {1} është nën porosinë minimale prej {2}"
 
