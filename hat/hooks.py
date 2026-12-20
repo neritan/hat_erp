@@ -127,6 +127,7 @@ permission_query_conditions = {
 	"HAT Quote Request": "hat.hatix.doctype.hat_quote_request.hat_quote_request.get_permission_query_conditions",
 	"HAT Quote": "hat.hatix.doctype.hat_quote_request.hat_quote_request.get_quote_permission_query_conditions",
 	"HAT Distributor Contract": "hat.contracts.get_permission_query_conditions",
+	"HAT Order Request": "hat.hatix.doctype.hat_order_request.hat_order_request.get_permission_query_conditions",
 }
 
 has_permission = {
@@ -134,6 +135,7 @@ has_permission = {
 	"HAT Quote Request": "hat.hatix.doctype.hat_quote_request.hat_quote_request.has_permission",
 	"HAT Quote": "hat.hatix.doctype.hat_quote_request.hat_quote_request.has_quote_permission",
 	"HAT Distributor Contract": "hat.contracts.has_permission",
+	"HAT Order Request": "hat.hatix.doctype.hat_order_request.hat_order_request.has_permission",
 	# HAT staff change marketplace users only (hat/users.py)
 	"User": "hat.users.has_permission",
 	"Number Card": "hat.hatix.doctype.hat_partnership.hat_partnership.number_card_permission",

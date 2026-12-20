@@ -4,7 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, today
+from frappe.utils import cstr, flt, getdate, today
 
 from hat.clients import check_serves, validate_client
 from hat.commission import clear_line_commissions, set_line_commissions
@@ -14,6 +14,20 @@ from hat.hatix.doctype.hat_partnership.hat_partnership import (
 	validate_party_group,
 )
 from hat.notifications import order_status_changed
+
+# What people choose on an order; the rest (amounts, commission, what was received) is worked out
+ORDER_INPUTS = (
+	"request_type",
+	"hotel",
+	"distributor",
+	"transaction_date",
+	"required_by",
+	"delivery_address",
+	"notes",
+	"quote_request",
+	"quote",
+)
+LINE_INPUTS = ("listing", "item_group", "item", "description", "qty", "uom", "rate")
 
 
 class HATOrderRequest(Document):
@@ -57,6 +71,7 @@ class HATOrderRequest(Document):
 	_DOCTYPE_NAME = "HAT Order Request"
 
 	def validate(self):
+		self.check_edit_allowed()
 		validate_client(self.hotel)
 		validate_party_group("Supplier", self.distributor, "Distributor")
 		if self.status == "Draft" or (self.status == "Sent" and self.has_value_changed("status")):
@@ -80,6 +95,62 @@ class HATOrderRequest(Document):
 
 	def on_update(self):
 		order_status_changed(self)
+
+	def on_trash(self):
+		if self.status != "Draft" and not self.flags.ignore_permissions and not is_staff():
+			frappe.throw(
+				_("Order {0} has been sent to the distributor: cancel it instead of deleting it").format(
+					self.name
+				),
+				frappe.PermissionError,
+			)
+
+	def check_edit_allowed(self):
+		"""Outside the workflow actions a saved order changes only as its state allows (HAT-136): the
+		client its Draft, the distributor the prices on request of a Sent order, HAT staff anything
+		(the order's history keeps their changes). A workflow action reloads the order before it
+		changes the state, so it brings no other change with it."""
+		if self.is_new() or self.flags.ignore_permissions or is_staff():
+			return
+		before = self.get_doc_before_save()
+		if not before:
+			return
+		roles = set(frappe.get_roles())
+		if before.status == "Draft" and "Hotel" in roles:
+			return
+		changed = self.changed_inputs(before)
+		if before.status == "Sent" and "Distributor" in roles:
+			changed = [
+				(field, line)
+				for field, line in changed
+				if not (field == "rate" and self.priced_on_request(line))
+			]
+		if changed:
+			frappe.throw(
+				_("Order {0} is {1}: only its actions can change it now").format(self.name, _(before.status)),
+				frappe.PermissionError,
+			)
+
+	def changed_inputs(self, before):
+		"""(field, line) for every input that differs from the saved order; line is None for the order."""
+		changed = [(field, None) for field in ORDER_INPUTS if same(self, field) != same(before, field)]
+		saved = {line.name: line for line in before.items}
+		if {line.name for line in self.items} != set(saved):
+			changed.append(("items", None))
+		for line in self.items:
+			old = saved.get(line.name)
+			if old:
+				changed += [(field, line) for field in LINE_INPUTS if same(line, field) != same(old, field)]
+		return changed
+
+	def priced_on_request(self, line):
+		"""A line the distributor prices: a listing priced on request, or a line without a listing.
+		Prices awarded from a quote stand."""
+		if self.quote:
+			return False
+		return not line.listing or (
+			frappe.db.get_value("HAT Listing", line.listing, "price_type") == "Price on Request"
+		)
 
 	def validate_listings(self):
 		"""Marketplace lines: listing must belong to the distributor and meet its minimum quantity.
@@ -254,6 +325,41 @@ class HATOrderRequest(Document):
 				indicator="orange",
 				alert=True,
 			)
+
+
+def is_staff(user=None):
+	from hat.hatix.doctype.hat_listing.hat_listing import STAFF_ROLES
+
+	user = user or frappe.session.user
+	return user == "Administrator" or bool(set(frappe.get_roles(user)) & STAFF_ROLES)
+
+
+def same(doc, field):
+	"""A field's value as stored, to compare what the browser sends with what is saved."""
+	value = doc.get(field)
+	fieldtype = doc.meta.get_field(field).fieldtype
+	if fieldtype in ("Float", "Currency", "Int", "Percent"):
+		return flt(value)
+	if fieldtype == "Date":
+		return str(getdate(value)) if value else ""
+	return cstr(value).strip()
+
+
+# Distributors never see a client's cart (docs/specs/hotel-cart.md): its orders are Draft
+
+
+def get_permission_query_conditions(user=None):
+	from hat.hatix.doctype.hat_quote_request.hat_quote_request import is_distributor_only
+
+	if not is_distributor_only(user or frappe.session.user):
+		return ""
+	return "`tabHAT Order Request`.status != 'Draft'"
+
+
+def has_permission(doc, ptype=None, user=None):
+	from hat.hatix.doctype.hat_quote_request.hat_quote_request import is_distributor_only
+
+	return not (doc.status == "Draft" and is_distributor_only(user or frappe.session.user))
 
 
 def minimum_order_warning(order):

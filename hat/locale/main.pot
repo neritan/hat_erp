@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hatix Marketplace VERSION\n"
 "Report-Msgid-Bugs-To: neritan.milaqi@gmail.com\n"
-"POT-Creation-Date: 2026-12-19 08:52+0000\n"
-"PO-Revision-Date: 2026-12-19 08:52+0000\n"
+"POT-Creation-Date: 2026-12-20 18:16+0000\n"
+"PO-Revision-Date: 2026-12-20 18:16+0000\n"
 "Last-Translator: neritan.milaqi@gmail.com\n"
 "Language-Team: neritan.milaqi@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -1725,7 +1725,7 @@ msgstr ""
 msgid "Enter a price, or set Price Type to Price on Request"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:239
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:310
 msgid "Enter a rate for item rows {0} before the request is quoted"
 msgstr ""
 
@@ -2779,7 +2779,7 @@ msgstr ""
 msgid "No longer available"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:178
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:249
 msgid "No longer available on the marketplace: {0}"
 msgstr ""
 
@@ -2931,11 +2931,11 @@ msgid "Notes for the distributors"
 msgstr ""
 
 #: hat/hatix/doctype/hat_order_request/hat_order_request.js:106
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:284
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:390
 msgid "Nothing came short. Lower the Received quantity, or use Confirm Receipt."
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:203
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:274
 msgid "Nothing was received. Don't confirm the order: write to the distributor, or contact Hatix."
 msgstr ""
 
@@ -3212,6 +3212,14 @@ msgstr ""
 
 #: hat/cart.py:301
 msgid "Order {0} has already been sent"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:102
+msgid "Order {0} has been sent to the distributor: cancel it instead of deleting it"
+msgstr ""
+
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:130
+msgid "Order {0} is {1}: only its actions can change it now"
 msgstr ""
 
 #. Description of the 'Review Type' (Select) field in DocType 'HAT Distributor
@@ -4281,7 +4289,7 @@ msgstr ""
 msgid "Row {0}: the file is larger than 10 MB."
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:152
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:223
 msgid "Row {0}: the minimum order for {1} is {2}"
 msgstr ""
 
@@ -4289,7 +4297,7 @@ msgstr ""
 msgid "Row {0}: the minimum order for {1} is {2}, the client asks for {3}"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:195
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:266
 msgid "Row {0}: the quantity received must be between 0 and the {1} ordered"
 msgstr ""
 
@@ -4309,8 +4317,8 @@ msgstr ""
 msgid "Row {0}: {1} is a category; choose one of its product groups"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:118
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:144
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:189
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:215
 msgid "Row {0}: {1} is not a listing of {2}"
 msgstr ""
 
@@ -4969,7 +4977,7 @@ msgstr ""
 msgid "The discount must be more than 0% and less than 100%"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:159
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:230
 msgid "The discount on {0} has ended or has too few units left, so the price is updated."
 msgstr ""
 
@@ -5875,7 +5883,7 @@ msgstr ""
 msgid "{0} distributors"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:251
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:322
 msgid "{0} does not list {1} in its delivery coverage"
 msgstr ""
 
@@ -6049,7 +6057,7 @@ msgstr ""
 msgid "{0}: your site visit request was answered"
 msgstr ""
 
-#: hat/hatix/doctype/hat_order_request/hat_order_request.py:263
+#: hat/hatix/doctype/hat_order_request/hat_order_request.py:369
 msgid "{0}: {1} is below the minimum order of {2}"
 msgstr ""
 
